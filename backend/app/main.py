@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
+import csv
+from io import StringIO
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -9,7 +11,7 @@ from app.core.config import settings
 from app.db import Base, engine, get_db
 from app.auth import AdminUser, authenticate, issue_access_token
 from app.models import KnowledgeItem, ReviewHistory, Source
-from app.schemas import KnowledgeCreate, KnowledgeRead, KnowledgeUpdate, LoginRequest, ReviewDecision, SourceCreate, SourceRead, TokenResponse
+from app.schemas import ImportIssue, ImportResult, KnowledgeCreate, KnowledgeImportRequest, KnowledgeRead, KnowledgeUpdate, LoginRequest, ReviewDecision, SourceCreate, SourceRead, TokenResponse
 
 
 @asynccontextmanager
@@ -141,3 +143,83 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
     db.commit()
     db.refresh(item)
     return item
+
+
+def _import_items(payloads: list[KnowledgeCreate], db: Session) -> ImportResult:
+    existing = set(db.scalars(select(KnowledgeItem.normalized_title)))
+    pending: set[str] = set()
+    additions: list[KnowledgeItem] = []
+    issues: list[ImportIssue] = []
+    skipped = 0
+    for row_number, payload in enumerate(payloads, start=1):
+        normalized = " ".join(payload.title.casefold().split())
+        if normalized in existing or normalized in pending:
+            skipped += 1
+            issues.append(ImportIssue(row=row_number, message="Duplicate title"))
+            continue
+        if payload.source_id and db.get(Source, payload.source_id) is None:
+            skipped += 1
+            issues.append(ImportIssue(row=row_number, message="Source not found"))
+            continue
+        additions.append(
+            KnowledgeItem(
+                **payload.model_dump(),
+                title=payload.title.strip(),
+                normalized_title=normalized,
+            )
+        )
+        pending.add(normalized)
+    db.add_all(additions)
+    db.commit()
+    return ImportResult(imported=len(additions), skipped=skipped, issues=issues)
+
+
+@app.post("/api/v1/import/json", response_model=ImportResult)
+def import_json(payload: KnowledgeImportRequest, db: DbSession, _: AdminUser):
+    return _import_items(payload.items, db)
+
+
+@app.post("/api/v1/import/csv", response_model=ImportResult)
+async def import_csv(request: Request, db: DbSession, _: AdminUser):
+    raw = await request.body()
+    if len(raw) > 2_000_000:
+        raise HTTPException(status_code=413, detail="CSV import exceeds the 2 MB limit")
+    try:
+        content = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="CSV must use UTF-8 encoding") from None
+    reader = csv.DictReader(StringIO(content))
+    required = {"title", "category", "summary"}
+    if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+        raise HTTPException(status_code=422, detail="CSV requires title, category, and summary columns")
+    payloads: list[KnowledgeCreate] = []
+    issues: list[ImportIssue] = []
+    for row_number, row in enumerate(reader, start=2):
+        if row_number > 502:
+            raise HTTPException(status_code=413, detail="CSV import is limited to 500 rows")
+        try:
+            payloads.append(KnowledgeCreate.model_validate(row))
+        except Exception as exc:
+            issues.append(ImportIssue(row=row_number, message=f"Invalid row: {exc.__class__.__name__}"))
+    result = _import_items(payloads, db) if payloads else ImportResult(imported=0, skipped=0, issues=[])
+    result.skipped += len(issues)
+    result.issues = issues + [issue.model_copy(update={"row": issue.row + 1}) for issue in result.issues]
+    return result
+
+
+@app.get("/api/v1/export/approved.csv")
+def export_approved_csv(db: DbSession, _: AdminUser):
+    items = db.scalars(
+        select(KnowledgeItem).where(KnowledgeItem.review_status == "approved").order_by(KnowledgeItem.title)
+    )
+    output = StringIO(newline="")
+    fields = ["id", "title", "knowledge_type", "category", "summary", "details", "source_id", "created_at", "updated_at"]
+    writer = csv.DictWriter(output, fieldnames=fields)
+    writer.writeheader()
+    for item in items:
+        writer.writerow({field: getattr(item, field) for field in fields})
+    return Response(
+        content=output.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=approved-knowledge.csv"},
+    )

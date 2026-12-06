@@ -47,11 +47,12 @@
 - Added a local password-hash helper; it prompts without echoing the password and prints only the hash for manual placement in `.env`.
 - Added authenticated knowledge editing and review decisions with a persistent review-history record.
 - Added an initial Alembic migration for sources, knowledge records, and review history; application startup no longer creates schema implicitly.
+- Added bounded JSON and CSV import routes with Pydantic validation, duplicate checks, source checks, row issue reporting, and approved-only CSV export.
 - SQLite is the local default so the API can be developed without Docker or a hosted database; `DATABASE_URL` can select PostgreSQL later.
 
 ### Not complete
 
 - Python syntax compilation passed. Backend dependencies installed into `.venv`; runtime verification currently fails when Windows Application Control blocks SQLAlchemy's compiled extension. No application runtime/API test has passed yet.
-- No import/export workflow or frontend dashboard has been implemented yet.
+- No frontend dashboard has been implemented yet.
 - The authentication implementation is an MVP single-admin mechanism. Login rate limiting, multi-user roles, account recovery, MFA, HTTPS deployment configuration, and security review are still required before public exposure.
 - No database, cloud service, or paid API was provisioned.

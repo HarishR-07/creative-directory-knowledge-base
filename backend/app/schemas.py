@@ -57,3 +57,18 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: Literal["bearer"] = "bearer"
     expires_in: int
+
+
+class KnowledgeImportRequest(BaseModel):
+    items: list[KnowledgeCreate] = Field(min_length=1, max_length=500)
+
+
+class ImportIssue(BaseModel):
+    row: int
+    message: str
+
+
+class ImportResult(BaseModel):
+    imported: int
+    skipped: int
+    issues: list[ImportIssue]
