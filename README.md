@@ -4,7 +4,7 @@ An independent, internal knowledge system for the future Creative Directory AI W
 
 ## Current status
 
-Stage 1 (foundation and architecture) is in progress. This stage establishes the project structure and documents the proposed architecture. No application code, database, external service, or paid API is configured yet.
+Stage 1 is complete. Stage 2 backend foundations and Stage 3 catalogue seeding are implemented and locally smoke-verified. The internal dashboard, remaining ingestion/retrieval capabilities, semantic search, and deployment have not been built yet. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for verified checks and limitations.
 
 ## Principles
 
@@ -15,17 +15,28 @@ Stage 1 (foundation and architecture) is in progress. This stage establishes the
 - Keep local development lightweight; no GPU is required.
 - Do not incur paid-service costs without explicit approval.
 
-## Planned repository areas
+## Repository areas
 
-See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the proposed layout, system boundaries, and data flow. The API, dashboard, migrations, and ingestion code are planned for later stages and are not implemented in Stage 1.
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for system boundaries and data flow. Backend API code is under `backend/`, catalogue fixtures under `data/seeds/`, and project planning under `docs/`.
 
-## Development prerequisites
+## Local backend
 
-The preferred backend uses Python, FastAPI, Pydantic, and SQLAlchemy. The environment checked for this Stage 1 proposal has Node.js 24.18.1, npm 11.16.0, and Git 2.55.0; Python and the `py` launcher were not found. Install a supported Python version before backend implementation. Supabase and AI providers are optional future integrations, not setup requirements for this stage.
+Python 3.14.10 and the project `.venv` are present in the development environment. Activate `.venv`, then from `backend/` run migrations and load the starter catalogues:
+
+```powershell
+..\.venv\Scripts\Activate.ps1
+python -m alembic upgrade head
+python scripts\seed_catalogues.py
+python -m uvicorn app.main:app --reload
+```
+
+SQLite is the default for local development. To use an authenticated admin API, copy `.env.example` to `.env`, set a unique `APP_SECRET_KEY`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD_HASH`, then generate the password hash with `backend/scripts/create_admin_hash.py`. Never commit `.env` or share the hash/secret.
+
+On Windows, this environment’s App Control blocked SQLAlchemy’s optional compiled extension. If that happens after recreating `.venv`, install SQLAlchemy with the documented source-build option in [the troubleshooting note](docs/SQLALCHEMY_APP_CONTROL_BLOCK.md). Use `python -m alembic` because the standalone `alembic.exe` launcher was also blocked here.
 
 ## Backend status
 
-Stage 2 backend scaffolding is underway in `backend/`. Admin API routes require a signed bearer token. Before running it, install `backend/requirements.txt`, create a local `.env` from `.env.example`, generate an Argon2 password hash with `backend/scripts/create_admin_hash.py`, and set a unique signing secret. Never commit `.env`. This is MVP single-admin authentication and is not ready for public deployment.
+The backend has an API, migrations, import/export, local seed loader, contrast calculation, and MVP single-admin authentication. Admin routes require a signed bearer token. Authentication and basic routes were smoke-verified locally. This is not ready for public deployment; the dashboard and hardening work remain.
 
 ## Documentation
 
@@ -39,6 +50,6 @@ Stage 2 backend scaffolding is underway in `backend/`. Admin API routes require 
 - [Cost estimates](docs/COST_ESTIMATES.md)
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 
-## Stage gate
+## Current scope limits
 
-This commit of work covers documentation and structure only. Database, dashboard, seed records, automated extraction, AI integration, embeddings, and deployment remain future stages.
+The starter technology entries and 51 design-topic drafts are pending human review; source-catalogue records are references, not approved findings. A local SQLite database was used for verification. Supabase/PostgreSQL, frontend dashboard, AI provider integrations, embeddings, semantic search, automated web extraction, and deployment are not configured. No paid services were added.

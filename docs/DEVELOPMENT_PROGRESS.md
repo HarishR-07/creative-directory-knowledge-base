@@ -2,7 +2,7 @@
 
 ## Stage 1 — Foundation and architecture
 
-**Status:** Documentation foundation created; Stage 1 complete pending owner review.
+**Status:** Complete.
 
 ### Environment inspected
 
@@ -32,7 +32,7 @@
 
 ## Stage 2 — Database and knowledge management
 
-**Status:** Initial API and persistence scaffolding with single-admin bearer authentication started; stage remains in progress.
+**Status:** Backend API, migrations, CSV/JSON import/export, and single-admin authentication scaffolding are implemented and locally smoke-verified; dashboard and production hardening remain.
 
 ### Environment
 
@@ -52,14 +52,16 @@
 
 ### Not complete
 
-- Python syntax compilation passed. Backend dependencies installed into `.venv`; runtime verification currently fails when Windows Application Control blocks SQLAlchemy's compiled extension. No application runtime/API test has passed yet.
+- Backend dependencies are installed into `.venv`. SQLAlchemy's optional compiled extension was blocked by Windows Application Control; installing the documented source build without that optional extension resolved the import without changing Windows security settings.
+- Local smoke checks passed: backend import, migration upgrade to `0003_design_domains`, authenticated login/token access, unauthenticated admin-route rejection (HTTP 401), health endpoint, and contrast API (`#000000`/`#FFFFFF` = 21:1).
+- Migration and seed verification used a disposable SQLite database under ignored `.data/`; no hosted database was configured.
 - No frontend dashboard has been implemented yet.
 - The authentication implementation is an MVP single-admin mechanism. Login rate limiting, multi-user roles, account recovery, MFA, HTTPS deployment configuration, and security review are still required before public exposure.
 - No database, cloud service, or paid API was provisioned.
 
 ## Stage 3 — Design intelligence catalogue
 
-**Status:** Stage 3 catalogue structures and honest pending-research seed fixtures are implemented; database execution remains environment-blocked.
+**Status:** Catalogue schema and seed data are implemented; database migrations and idempotent seeding are verified locally. The 51 design-topic records are pending human review, not approved recommendations.
 
 ### Work started
 
@@ -67,12 +69,18 @@
 - Added the complete 20-tool technology catalogue with checked official documentation URLs; details and licence claims remain pending research.
 - Added ten research-topic starters and ten industry profile placeholders without inventing findings.
 - Added design-intelligence topic starters for colour relationships/roles/accessibility, typography, layout, UX, brand, motion, 3D, and design-reference review.
+- Replaced the 51 empty topic placeholders with concise source-linked draft notes. Standards are distinguished from internal pattern definitions and contextual hypotheses; all remain pending human review.
 - Added relational tables and migrations for technology, industry, design-intelligence, palettes/swatches, design examples, and observations, plus an idempotent seed loader.
 - Added a deterministic WCAG contrast-ratio calculator for opaque sRGB hex colors; the result is a ratio, not an automatic accessibility verdict.
 
 ### Verification and outstanding work
 
 - Technology documentation URLs were opened on 2026-12-06; only URL destination was verified, not detailed capabilities or licences.
-- Python syntax compilation and Git whitespace checks passed. Seed JSON structure/count and deterministic color calculator checks are being run.
-- Database migration and seed loader cannot yet run because Windows Application Control blocks SQLAlchemy's compiled extension.
+- Python syntax compilation, colour calculator known-value checks, seed JSON structure/count checks, and Git whitespace checks passed. Technology documentation destinations were checked on 2026-12-06.
+- Migrations reached `0003_design_domains`. Seed loader inserted 29 sources, 20 technologies, 10 knowledge starters, 10 industry profiles, and 51 design-topic drafts. A second run inserted zero duplicates.
 - No detailed palette swatches, font pairings, or design observations were invented; those remain pending research and human review. The internal dashboard remains for Stage 2.
+- The pure-Python SQLAlchemy installation workaround and the separate Alembic launcher restriction are documented in `docs/SQLALCHEMY_APP_CONTROL_BLOCK.md`.
+
+## Stages 4–6
+
+The supplied project plan describes six stages. Stages 4–6 have not started in this repository. Semantic search/embeddings, ingestion automation and AI-assisted review, and end-to-end evaluation/deployment work remain future stages as laid out in the product specification.

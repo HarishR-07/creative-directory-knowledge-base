@@ -6,13 +6,18 @@ Run from backend/ after applying migrations:
 
 import json
 from pathlib import Path
+import sys
+
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+if str(BACKEND_ROOT) not in sys.path:
+    sys.path.insert(0, str(BACKEND_ROOT))
 
 from sqlalchemy import select
 
 from app.db import SessionLocal
 from app.models import DesignIntelligenceRecord, IndustryProfile, KnowledgeItem, Source, Technology
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = BACKEND_ROOT.parent
 SEEDS = ROOT / "data" / "seeds"
 
 
@@ -93,14 +98,17 @@ def seed() -> tuple[int, int, int, int]:
                 )
             )
             if exists is not None:
+                if not exists.record_data and exists.review_status in {"pending_research", "pending_review"}:
+                    exists.record_data = row.get("record_data", {})
+                    exists.review_status = "pending_review"
                 continue
             db.add(
                 DesignIntelligenceRecord(
                     domain=row["domain"],
                     title=row["title"],
                     normalized_title=normalized,
-                    record_data={},
-                    review_status="pending_research",
+                    record_data=row.get("record_data", {}),
+                    review_status="pending_review",
                 )
             )
             created["design_topics"] += 1
