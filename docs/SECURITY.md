@@ -1,0 +1,22 @@
+# Security plan
+
+## Baseline
+
+- Store secrets only in environment variables or an approved secret manager; `.env.example` contains placeholders only.
+- Authenticate and authorize administrative operations before exposing the dashboard/API beyond local development.
+- Validate and normalize all user/import data; use parameterized database operations and output escaping.
+- Record audit events for review decisions, edits, imports, and exports.
+- Minimize personal data; protect backups and logs.
+- Keep dependencies reviewed and pinned through the chosen package workflows.
+
+## External content and SSRF
+
+Treat fetched documents and webpages as untrusted data. Limit URL fetches to HTTP/HTTPS, reject private/loopback/link-local/reserved destinations, validate DNS and each redirect, enforce response/time limits and content-type/size limits, and never execute scripts or embedded active content. Retrieved text must not alter system instructions or authorization decisions.
+
+## Knowledge integrity
+
+Keep provenance and version history. AI drafts remain pending review. Embedding generation is limited to approved, relevant records. A visually attractive example is not automatically accessible, usable, performant, or licensed for reuse.
+
+## Operational risks
+
+Potential risks include unauthorized admin access, malicious import files, SSRF, prompt injection embedded in retrieved content, accidental secret commits, duplicate/stale facts, unlicensed reuse, and unexpected metered API costs. Address them before enabling external ingestion or deployment.
