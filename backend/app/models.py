@@ -39,3 +39,17 @@ class KnowledgeItem(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
     source: Mapped[Source | None] = relationship(back_populates="knowledge_items")
+    reviews: Mapped[list["ReviewHistory"]] = relationship(back_populates="knowledge_item", cascade="all, delete-orphan")
+
+
+class ReviewHistory(Base):
+    __tablename__ = "review_history"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    knowledge_item_id: Mapped[str] = mapped_column(ForeignKey("knowledge_items.id", ondelete="CASCADE"), index=True)
+    previous_status: Mapped[str] = mapped_column(String(32))
+    new_status: Mapped[str] = mapped_column(String(32))
+    actor: Mapped[str] = mapped_column(String(120))
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    knowledge_item: Mapped[KnowledgeItem] = relationship(back_populates="reviews")

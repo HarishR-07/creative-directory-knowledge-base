@@ -34,6 +34,15 @@ class KnowledgeRead(KnowledgeCreate):
     model_config = ConfigDict(from_attributes=True)
 
 
+class KnowledgeUpdate(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=300)
+    knowledge_type: str | None = Field(default=None, max_length=64)
+    category: str | None = Field(default=None, min_length=1, max_length=120)
+    summary: str | None = Field(default=None, min_length=1)
+    details: str | None = None
+    source_id: str | None = None
+
+
 class ReviewDecision(BaseModel):
     status: Literal["approved", "rejected", "archived"]
     note: str | None = None

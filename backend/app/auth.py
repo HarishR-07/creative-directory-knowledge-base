@@ -22,9 +22,12 @@ def authenticate(username: str, password: str) -> bool:
     if not _configuration_ready():
         return False
     assert settings.admin_username and settings.admin_password_hash
-    return compare_digest(username, settings.admin_username) and password_hash.verify(
-        password, settings.admin_password_hash
-    )
+    if not compare_digest(username, settings.admin_username):
+        return False
+    try:
+        return password_hash.verify(password, settings.admin_password_hash)
+    except (ValueError, TypeError):
+        return False
 
 
 def issue_access_token(username: str) -> str:
