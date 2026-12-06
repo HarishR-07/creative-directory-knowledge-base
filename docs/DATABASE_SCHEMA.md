@@ -31,6 +31,8 @@ Model color palettes and swatches separately, with HEX as canonical input and co
 
 Typography pairings, layout patterns, UX patterns, brand patterns, motion/3D patterns, and industry profiles can initially extend `knowledge_items` through typed structured payloads only where their fields differ substantially; keep stable, query-critical fields relational. Avoid one table per speculative concept.
 
+The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Current color palette fixtures intentionally contain no invented swatches.
+
 ## Integrity and review
 
 - UUID primary keys; foreign keys with deliberate delete behavior.

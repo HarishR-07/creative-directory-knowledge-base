@@ -72,3 +72,14 @@ class ImportResult(BaseModel):
     imported: int
     skipped: int
     issues: list[ImportIssue]
+
+
+class ContrastRequest(BaseModel):
+    foreground: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
+    background: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
+
+
+class ContrastResponse(BaseModel):
+    foreground: str
+    background: str
+    ratio: float

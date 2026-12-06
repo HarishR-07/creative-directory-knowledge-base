@@ -10,8 +10,9 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.db import Base, engine, get_db
 from app.auth import AdminUser, authenticate, issue_access_token
+from app.intelligence.colors import contrast_ratio
 from app.models import KnowledgeItem, ReviewHistory, Source
-from app.schemas import ImportIssue, ImportResult, KnowledgeCreate, KnowledgeImportRequest, KnowledgeRead, KnowledgeUpdate, LoginRequest, ReviewDecision, SourceCreate, SourceRead, TokenResponse
+from app.schemas import ContrastRequest, ContrastResponse, ImportIssue, ImportResult, KnowledgeCreate, KnowledgeImportRequest, KnowledgeRead, KnowledgeUpdate, LoginRequest, ReviewDecision, SourceCreate, SourceRead, TokenResponse
 
 
 @asynccontextmanager
@@ -26,6 +27,19 @@ DbSession = Annotated[Session, Depends(get_db)]
 @app.get("/health")
 def health():
     return {"status": "ok", "environment": settings.app_env}
+
+
+@app.post("/api/v1/colors/contrast", response_model=ContrastResponse)
+def calculate_color_contrast(payload: ContrastRequest):
+    try:
+        ratio = contrast_ratio(payload.foreground, payload.background)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    return ContrastResponse(
+        foreground=payload.foreground.upper(),
+        background=payload.background.upper(),
+        ratio=round(ratio, 4),
+    )
 
 
 @app.post("/api/v1/auth/token", response_model=TokenResponse)

@@ -59,18 +59,20 @@
 
 ## Stage 3 — Design intelligence catalogue
 
-**Status:** Initial seed fixtures and catalogue schema created; verification and additional domain structures remain in progress.
+**Status:** Stage 3 catalogue structures and honest pending-research seed fixtures are implemented; database execution remains environment-blocked.
 
 ### Work started
 
 - Added source-catalogue fixtures for the requested discovery and primary documentation sources.
 - Added the complete 20-tool technology catalogue with checked official documentation URLs; details and licence claims remain pending research.
 - Added ten research-topic starters and ten industry profile placeholders without inventing findings.
-- Added relational tables and migration for technology and industry records, plus an idempotent seed loader.
+- Added design-intelligence topic starters for colour relationships/roles/accessibility, typography, layout, UX, brand, motion, 3D, and design-reference review.
+- Added relational tables and migrations for technology, industry, design-intelligence, palettes/swatches, design examples, and observations, plus an idempotent seed loader.
+- Added a deterministic WCAG contrast-ratio calculator for opaque sRGB hex colors; the result is a ratio, not an automatic accessibility verdict.
 
 ### Verification and outstanding work
 
 - Technology documentation URLs were opened on 2026-12-06; only URL destination was verified, not detailed capabilities or licences.
-- Python syntax compilation, JSON parsing/count checks (20 technologies, 29 sources, 10 topics, 10 industries), and Git whitespace checks passed on 2026-12-06.
+- Python syntax compilation and Git whitespace checks passed. Seed JSON structure/count and deterministic color calculator checks are being run.
 - Database migration and seed loader cannot yet run because Windows Application Control blocks SQLAlchemy's compiled extension.
-- Structured palette/swatches, typography pairings, reusable layout/UX/brand patterns, and the dashboard remain to be added.
+- No detailed palette swatches, font pairings, or design observations were invented; those remain pending research and human review. The internal dashboard remains for Stage 2.

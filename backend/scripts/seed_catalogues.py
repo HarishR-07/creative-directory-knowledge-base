@@ -10,7 +10,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from app.db import SessionLocal
-from app.models import IndustryProfile, KnowledgeItem, Source, Technology
+from app.models import DesignIntelligenceRecord, IndustryProfile, KnowledgeItem, Source, Technology
 
 ROOT = Path(__file__).resolve().parents[2]
 SEEDS = ROOT / "data" / "seeds"
@@ -26,7 +26,8 @@ def seed() -> tuple[int, int, int, int]:
     technology_data = read_seed("technology_catalogue.json")["technologies"]
     knowledge_data = read_seed("knowledge_starters.json")["records"]
     industry_data = read_seed("industry_profiles.json")["profiles"]
-    created = {"sources": 0, "technologies": 0, "knowledge": 0, "industries": 0}
+    design_data = read_seed("design_intelligence_starters.json")["records"]
+    created = {"sources": 0, "technologies": 0, "knowledge": 0, "industries": 0, "design_topics": 0}
 
     with SessionLocal() as db:
         source_by_url: dict[str, Source] = {}
@@ -82,8 +83,29 @@ def seed() -> tuple[int, int, int, int]:
                 )
             )
             created["industries"] += 1
+
+        for row in design_data:
+            normalized = " ".join(row["title"].casefold().split())
+            exists = db.scalar(
+                select(DesignIntelligenceRecord).where(
+                    DesignIntelligenceRecord.domain == row["domain"],
+                    DesignIntelligenceRecord.normalized_title == normalized,
+                )
+            )
+            if exists is not None:
+                continue
+            db.add(
+                DesignIntelligenceRecord(
+                    domain=row["domain"],
+                    title=row["title"],
+                    normalized_title=normalized,
+                    record_data={},
+                    review_status="pending_research",
+                )
+            )
+            created["design_topics"] += 1
         db.commit()
-    return created["sources"], created["technologies"], created["knowledge"], created["industries"]
+    return tuple(created.values())
 
 
 if __name__ == "__main__":
