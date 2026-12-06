@@ -3,7 +3,9 @@
 ## Baseline
 
 - Store secrets only in environment variables or an approved secret manager; `.env.example` contains placeholders only.
-- Authenticate and authorize administrative operations before exposing the dashboard/API beyond local development.
+- Require signed, short-lived bearer tokens for all administrative API routes. The health endpoint is the only unauthenticated route.
+- Keep the administrator password as an Argon2 hash and the JWT signing key in environment variables. Do not use sample values from `.env.example` in a live environment.
+- Configure HTTPS, a strong unique signing secret, secret rotation, backups, and network restrictions before deployment. Current MVP auth is a single administrator identity; multi-user accounts, recovery, MFA, and login rate limiting remain future hardening work.
 - Validate and normalize all user/import data; use parameterized database operations and output escaping.
 - Record audit events for review decisions, edits, imports, and exports.
 - Minimize personal data; protect backups and logs.

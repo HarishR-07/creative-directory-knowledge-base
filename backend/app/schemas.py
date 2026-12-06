@@ -1,0 +1,50 @@
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+
+
+class SourceCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=240)
+    url: HttpUrl | None = None
+    source_type: str = Field(default="other", max_length=64)
+    usage_notes: str | None = None
+
+
+class SourceRead(SourceCreate):
+    id: str
+    created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class KnowledgeCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=300)
+    knowledge_type: str = Field(default="ai_draft", max_length=64)
+    category: str = Field(min_length=1, max_length=120)
+    summary: str = Field(min_length=1)
+    details: str | None = None
+    review_status: Literal["draft", "pending_review"] = "pending_review"
+    source_id: str | None = None
+
+
+class KnowledgeRead(KnowledgeCreate):
+    id: str
+    created_at: datetime
+    updated_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ReviewDecision(BaseModel):
+    status: Literal["approved", "rejected", "archived"]
+    note: str | None = None
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=120)
+    password: str = Field(min_length=1, max_length=1024)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in: int

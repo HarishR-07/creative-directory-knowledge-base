@@ -23,6 +23,10 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the proposed layout, system boun
 
 The preferred backend uses Python, FastAPI, Pydantic, and SQLAlchemy. The environment checked for this Stage 1 proposal has Node.js 24.18.1, npm 11.16.0, and Git 2.55.0; Python and the `py` launcher were not found. Install a supported Python version before backend implementation. Supabase and AI providers are optional future integrations, not setup requirements for this stage.
 
+## Backend status
+
+Stage 2 backend scaffolding is underway in `backend/`. Admin API routes require a signed bearer token. Before running it, install `backend/requirements.txt`, create a local `.env` from `.env.example`, generate an Argon2 password hash with `backend/scripts/create_admin_hash.py`, and set a unique signing secret. Never commit `.env`. This is MVP single-admin authentication and is not ready for public deployment.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
