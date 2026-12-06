@@ -47,3 +47,7 @@ Use tags/relationships for industry, audience, brand characteristics, device/con
 5. Review for duplicates/conflicts and resolve with explicit relationships.
 6. Human reviewer approves or sends back for revision.
 7. Embed only approved relevant content; keep model/version metadata.
+
+## Seed files
+
+The initial catalogue fixtures live in `data/seeds/`. Technology documentation URLs were opened and checked on 2026-12-06; this verifies the URL destination only, not every capability, compatibility statement, or licence. Technology records therefore remain `pending_research`. Industry profiles contain only owner-supplied names/slugs and are `pending_research`. The ten knowledge starters are research topics, not asserted findings, and remain pending review.

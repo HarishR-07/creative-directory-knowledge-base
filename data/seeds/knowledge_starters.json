@@ -1,0 +1,16 @@
+{
+  "catalogue_version": 1,
+  "review_status": "pending_review",
+  "records": [
+    {"title":"Basic colour theory","knowledge_type":"research_topic","category":"colour/fundamentals","summary":"Starter research topic. Add sourced, versioned definitions and scope before approval."},
+    {"title":"Colour harmony","knowledge_type":"research_topic","category":"colour/relationships","summary":"Starter research topic. Verify terminology and contextual limitations before approval."},
+    {"title":"Contrast","knowledge_type":"research_topic","category":"colour/accessibility","summary":"Starter research topic. Derive numeric results programmatically and cite the applicable WCAG version and criterion."},
+    {"title":"Typography classifications","knowledge_type":"research_topic","category":"typography/classification","summary":"Starter research topic. Add sourced classification guidance and acknowledge classification systems may vary."},
+    {"title":"Typography hierarchy","knowledge_type":"research_topic","category":"typography/hierarchy","summary":"Starter research topic. Add context-specific guidance with readability and responsive considerations."},
+    {"title":"Website layout patterns","knowledge_type":"research_topic","category":"layout/patterns","summary":"Starter research topic. Document patterns with use cases, limitations, responsive and accessibility considerations."},
+    {"title":"Visual hierarchy","knowledge_type":"research_topic","category":"ux/visual-hierarchy","summary":"Starter research topic. Add sourced principles and distinguish empirical findings from design hypotheses."},
+    {"title":"UX fundamentals","knowledge_type":"research_topic","category":"ux/fundamentals","summary":"Starter research topic. Ground claims in established standards or attributable research."},
+    {"title":"Accessibility principles","knowledge_type":"research_topic","category":"accessibility/fundamentals","summary":"Starter research topic. Cite current standards, versions, criteria, and exceptions."},
+    {"title":"Responsive design","knowledge_type":"research_topic","category":"layout/responsive","summary":"Starter research topic. Add sourced guidance and note device, content, and interaction context."}
+  ]
+}

@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -53,3 +53,24 @@ class ReviewHistory(Base):
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     knowledge_item: Mapped[KnowledgeItem] = relationship(back_populates="reviews")
+
+
+class Technology(Base):
+    __tablename__ = "technologies"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    name: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    category: Mapped[str] = mapped_column(String(100), index=True)
+    official_documentation_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
+    review_status: Mapped[str] = mapped_column(String(32), default="pending_research", index=True)
+    source_id: Mapped[str | None] = mapped_column(ForeignKey("sources.id", ondelete="SET NULL"), nullable=True)
+
+
+class IndustryProfile(Base):
+    __tablename__ = "industry_profiles"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    name: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    slug: Mapped[str] = mapped_column(String(180), unique=True, index=True)
+    review_status: Mapped[str] = mapped_column(String(32), default="pending_research", index=True)
+    profile_data: Mapped[dict] = mapped_column(JSON, default=dict)

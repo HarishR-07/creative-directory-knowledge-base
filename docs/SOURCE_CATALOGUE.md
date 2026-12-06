@@ -2,6 +2,8 @@
 
 A source entry describes where material may be found; it is not itself verified knowledge. Record source type, canonical URL, publisher/author when known, quality notes, usage restrictions, access method, retrieval and verification dates, and whether permitted automated access is known.
 
+The initial machine-readable catalogue is [`data/seeds/source_catalogue.json`](../data/seeds/source_catalogue.json). Technology records and their current documentation URLs are in [`data/seeds/technology_catalogue.json`](../data/seeds/technology_catalogue.json). A checked documentation URL is not evidence that all technical or licence fields have been researched.
+
 ## Initial discovery sources
 
 | Source | URL | Type | Intended use |

@@ -1,0 +1,26 @@
+{
+  "catalogue_version": 1,
+  "catalogue_note": "Names and groups are supplied by the product owner. A documentation URL was checked on 2026-12-06 where present. Technical details, compatibility, licensing, trade-offs, and examples remain pending research; no unverified claims are asserted.",
+  "technologies": [
+    {"name":"Three.js","category":"3D and web graphics","official_documentation_url":"https://threejs.org/docs/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Spline","category":"3D and web graphics","official_documentation_url":"https://docs.spline.design/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"React Three Fiber","category":"3D and web graphics","official_documentation_url":"https://r3f.docs.pmnd.rs/getting-started/introduction","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"WebGL","category":"3D and web graphics","official_documentation_url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Shaders","category":"3D and web graphics","official_documentation_url":"https://threejs.org/docs/","source_url_checked":"2026-12-06","review_status":"pending_research","documentation_note":"Generic topic rather than a single vendor product; Three.js documentation includes shader-related API references. Add standards/tutorial sources during research."},
+    {"name":"OGL","category":"3D and web graphics","official_documentation_url":"https://oframe.github.io/ogl/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Babylon.js","category":"3D and web graphics","official_documentation_url":"https://doc.babylonjs.com/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"GSAP","category":"Animation and motion","official_documentation_url":"https://gsap.com/docs/v3/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Rive","category":"Animation and motion","official_documentation_url":"https://rive.app/docs/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Motion","category":"Animation and motion","official_documentation_url":"https://motion.dev/docs","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Lenis","category":"Animation and motion","official_documentation_url":"https://lenis.dev/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Lottie","category":"Animation and motion","official_documentation_url":"https://lottie.airbnb.tech/","source_url_checked":"2026-12-06","review_status":"pending_research","documentation_note":"Legacy Airbnb documentation URL redirects to this location."},
+    {"name":"Theatre.js","category":"Animation and motion","official_documentation_url":"https://www.theatrejs.com/docs/latest","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Anime.js","category":"Animation and motion","official_documentation_url":"https://animejs.com/documentation/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"React Bits","category":"UI component libraries","official_documentation_url":"https://reactbits.dev/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Aceternity UI","category":"UI component libraries","official_documentation_url":"https://ui.aceternity.com/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"Magic UI","category":"UI component libraries","official_documentation_url":"https://magicui.design/docs","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"shadcn/ui","category":"UI component libraries","official_documentation_url":"https://ui.shadcn.com/docs","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"PixiJS","category":"Creative coding and graphics","official_documentation_url":"https://pixijs.com/8.x/guides/","source_url_checked":"2026-12-06","review_status":"pending_research"},
+    {"name":"p5.js","category":"Creative coding and graphics","official_documentation_url":"https://p5js.org/reference/","source_url_checked":"2026-12-06","review_status":"pending_research"}
+  ]
+}

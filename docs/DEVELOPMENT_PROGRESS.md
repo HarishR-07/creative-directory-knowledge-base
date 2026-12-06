@@ -56,3 +56,21 @@
 - No frontend dashboard has been implemented yet.
 - The authentication implementation is an MVP single-admin mechanism. Login rate limiting, multi-user roles, account recovery, MFA, HTTPS deployment configuration, and security review are still required before public exposure.
 - No database, cloud service, or paid API was provisioned.
+
+## Stage 3 — Design intelligence catalogue
+
+**Status:** Initial seed fixtures and catalogue schema created; verification and additional domain structures remain in progress.
+
+### Work started
+
+- Added source-catalogue fixtures for the requested discovery and primary documentation sources.
+- Added the complete 20-tool technology catalogue with checked official documentation URLs; details and licence claims remain pending research.
+- Added ten research-topic starters and ten industry profile placeholders without inventing findings.
+- Added relational tables and migration for technology and industry records, plus an idempotent seed loader.
+
+### Verification and outstanding work
+
+- Technology documentation URLs were opened on 2026-12-06; only URL destination was verified, not detailed capabilities or licences.
+- Python syntax compilation, JSON parsing/count checks (20 technologies, 29 sources, 10 topics, 10 industries), and Git whitespace checks passed on 2026-12-06.
+- Database migration and seed loader cannot yet run because Windows Application Control blocks SQLAlchemy's compiled extension.
+- Structured palette/swatches, typography pairings, reusable layout/UX/brand patterns, and the dashboard remain to be added.

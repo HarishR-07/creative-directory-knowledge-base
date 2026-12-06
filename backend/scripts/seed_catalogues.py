@@ -1,0 +1,90 @@
+"""Load the reviewed source and pending-research catalogue fixtures idempotently.
+
+Run from backend/ after applying migrations:
+    python scripts/seed_catalogues.py
+"""
+
+import json
+from pathlib import Path
+
+from sqlalchemy import select
+
+from app.db import SessionLocal
+from app.models import IndustryProfile, KnowledgeItem, Source, Technology
+
+ROOT = Path(__file__).resolve().parents[2]
+SEEDS = ROOT / "data" / "seeds"
+
+
+def read_seed(name: str) -> dict:
+    with (SEEDS / name).open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def seed() -> tuple[int, int, int, int]:
+    source_data = read_seed("source_catalogue.json")["sources"]
+    technology_data = read_seed("technology_catalogue.json")["technologies"]
+    knowledge_data = read_seed("knowledge_starters.json")["records"]
+    industry_data = read_seed("industry_profiles.json")["profiles"]
+    created = {"sources": 0, "technologies": 0, "knowledge": 0, "industries": 0}
+
+    with SessionLocal() as db:
+        source_by_url: dict[str, Source] = {}
+        for row in source_data:
+            source = db.scalar(select(Source).where(Source.url == row["url"]))
+            if source is None:
+                source = Source(**row)
+                db.add(source)
+                db.flush()
+                created["sources"] += 1
+            source_by_url[row["url"]] = source
+
+        for row in technology_data:
+            if db.scalar(select(Technology).where(Technology.name == row["name"])) is not None:
+                continue
+            source = source_by_url.get(row.get("official_documentation_url"))
+            db.add(
+                Technology(
+                    name=row["name"],
+                    category=row["category"],
+                    official_documentation_url=row.get("official_documentation_url"),
+                    review_status=row.get("review_status", "pending_research"),
+                    source_id=source.id if source else None,
+                )
+            )
+            created["technologies"] += 1
+
+        for row in knowledge_data:
+            normalized = " ".join(row["title"].casefold().split())
+            if db.scalar(select(KnowledgeItem).where(KnowledgeItem.normalized_title == normalized)) is not None:
+                continue
+            db.add(
+                KnowledgeItem(
+                    title=row["title"],
+                    normalized_title=normalized,
+                    knowledge_type=row["knowledge_type"],
+                    category=row["category"],
+                    summary=row["summary"],
+                    review_status="pending_review",
+                )
+            )
+            created["knowledge"] += 1
+
+        for row in industry_data:
+            if db.scalar(select(IndustryProfile).where(IndustryProfile.slug == row["slug"])) is not None:
+                continue
+            db.add(
+                IndustryProfile(
+                    name=row["name"],
+                    slug=row["slug"],
+                    review_status="pending_research",
+                    profile_data={},
+                )
+            )
+            created["industries"] += 1
+        db.commit()
+    return created["sources"], created["technologies"], created["knowledge"], created["industries"]
+
+
+if __name__ == "__main__":
+    print("Created sources, technologies, knowledge topics, industries:", seed())

@@ -1,0 +1,17 @@
+{
+  "catalogue_version": 1,
+  "profile_status": "pending_research",
+  "profiles": [
+    {"name":"Luxury and jewellery","slug":"luxury-jewellery"},
+    {"name":"Fashion and apparel","slug":"fashion-apparel"},
+    {"name":"Beauty and skincare","slug":"beauty-skincare"},
+    {"name":"Food and restaurants","slug":"food-restaurants"},
+    {"name":"Technology and SaaS","slug":"technology-saas"},
+    {"name":"Healthcare","slug":"healthcare"},
+    {"name":"Education","slug":"education"},
+    {"name":"Finance and fintech","slug":"finance-fintech"},
+    {"name":"Real estate","slug":"real-estate"},
+    {"name":"Travel and hospitality","slug":"travel-hospitality"}
+  ],
+  "note":"These are placeholders only. Objectives, audience claims, design conventions, UX requirements, and technology recommendations require research and human review for each context. Do not treat an industry profile as a universal design prescription."
+}
