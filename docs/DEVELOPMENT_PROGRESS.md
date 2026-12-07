@@ -113,4 +113,23 @@
 
 ## Stage 6 — Security and deployment preparation
 
-Stage 6 security review and deployment preparation have not started. Remaining Stage 5 tasks are listed in `docs/RETRIEVAL.md`. No embedding or LLM provider, cloud database, or paid service is configured. The full migration chain reaches `0006_semantic_retrieval`; `alembic check` reports no model/schema differences on local SQLite.
+**Status:** Local safeguards and a deployment readiness checklist are implemented; public deployment remains out of scope until its checklist is completed.
+
+- Authentication now fails closed unless the signing key is at least 32 UTF-8 bytes, admin credentials exist, and token lifetime is 5–60 minutes. Bearer token checks use the same configuration gate.
+- Added a 2 MB ASGI request-body cap that rejects oversized `Content-Length` requests early and stops buffering oversized chunked bodies.
+- Bounded knowledge text/review fields and neutralized spreadsheet formula prefixes in approved CSV exports.
+- Removed environment details from the public health response and disabled interactive docs/OpenAPI when `APP_ENV=production`.
+- Corrected settings to load the documented root `.env` regardless of whether commands run from the repository root or `backend/`.
+- Added same-transaction audit records for source/knowledge creation, imports, exports, and other write/review actions. Added regression tests that also exposed and fixed duplicate keyword arguments in source creation and knowledge import.
+- Added `docs/DEPLOYMENT_CHECKLIST.md` for HTTPS, proxy rate limiting, secret storage, database access, backups, and validation.
+- Added ignores for local SQLite files so development data is less likely to be committed accidentally.
+
+### Stage 6 still pending
+
+- Login rate limiting, multi-user roles, MFA/account recovery, production audit-retention policy, and formal security review.
+- Actual HTTPS/reverse-proxy configuration and deployment.
+- PostgreSQL/pgvector integration testing against a live database; this project has only verified migrations on local SQLite and compiled the vector query for PostgreSQL.
+- SSRF-safe web/document ingestion and a human review dashboard remain Stage 4 work.
+- Remaining Stage 5 work is listed in `docs/RETRIEVAL.md`. No embedding or LLM provider, cloud database, or paid service is configured.
+
+The full migration chain reaches `0006_semantic_retrieval`; `alembic check` reports no model/schema differences on local SQLite.

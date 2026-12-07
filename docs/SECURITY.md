@@ -3,11 +3,13 @@
 ## Baseline
 
 - Store secrets only in environment variables or an approved secret manager; `.env.example` contains placeholders only.
-- Require signed, short-lived bearer tokens for all administrative API routes. The health endpoint is the only unauthenticated route.
+- Require signed, short-lived bearer tokens for all administrative API routes. Health, token login, and the stateless contrast calculator are the only unauthenticated API operations; none reads or changes stored knowledge.
+- Refuse authentication unless the JWT secret has at least 32 UTF-8 bytes, the admin username/hash are configured, and token lifetime is within 5–60 minutes. Production mode disables interactive API docs/OpenAPI.
 - Keep the administrator password as an Argon2 hash and the JWT signing key in environment variables. Do not use sample values from `.env.example` in a live environment.
 - Configure HTTPS, a strong unique signing secret, secret rotation, backups, and network restrictions before deployment. Current MVP auth is a single administrator identity; multi-user accounts, recovery, MFA, and login rate limiting remain future hardening work.
-- Validate and normalize all user/import data; use parameterized database operations and output escaping.
-- Record audit events for review decisions, edits, imports, and exports.
+- Cap HTTP request bodies at 2 MB, bound knowledge text fields, validate and normalize imports, and use parameterized database operations.
+- Neutralize spreadsheet formula prefixes in approved CSV exports.
+- Record audit events for source/knowledge creation, edits, facets, review decisions, ingestion, embeddings, imports, and exports.
 - Stage 4 manual ingestion accepts admin-supplied text tied to a registered source; it does not issue network requests. Keep URL fetching disabled until SSRF protections are implemented and verified.
 - Minimize personal data; protect backups and logs.
 - Keep dependencies reviewed and pinned through the chosen package workflows.
@@ -23,3 +25,7 @@ Keep provenance and version history. AI drafts remain pending review. Embedding 
 ## Operational risks
 
 Potential risks include unauthorized admin access, malicious import files, SSRF, prompt injection embedded in retrieved content, accidental secret commits, duplicate/stale facts, unlicensed reuse, and unexpected metered API costs. Address them before enabling external ingestion or deployment.
+
+## Deployment gate
+
+This repository is not production-ready. Authentication is single-admin and has no application-level login rate limiter. Require HTTPS and rate limiting at a trusted reverse proxy, use a managed secret store, configure database backups and least-privilege credentials, and run migration/security checks against the actual PostgreSQL/pgvector service before deployment. See `DEPLOYMENT_CHECKLIST.md`.

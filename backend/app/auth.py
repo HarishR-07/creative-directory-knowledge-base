@@ -15,7 +15,20 @@ bearer = HTTPBearer(auto_error=False)
 
 
 def _configuration_ready() -> bool:
-    return bool(settings.app_secret_key and settings.admin_username and settings.admin_password_hash)
+    secret = settings.app_secret_key or ""
+    return bool(
+        len(secret.encode("utf-8")) >= 32
+        and secret.strip()
+        and settings.admin_username
+        and settings.admin_username.strip()
+        and settings.admin_password_hash
+        and settings.admin_password_hash.strip()
+        and 5 <= settings.access_token_minutes <= 60
+    )
+
+
+def authentication_configured() -> bool:
+    return _configuration_ready()
 
 
 def authenticate(username: str, password: str) -> bool:
@@ -31,8 +44,11 @@ def authenticate(username: str, password: str) -> bool:
 
 
 def issue_access_token(username: str) -> str:
-    if not settings.app_secret_key:
-        raise HTTPException(status_code=503, detail="Authentication is not configured")
+    if not _configuration_ready():
+        raise HTTPException(status_code=503, detail="Authentication is not configured securely")
+    assert settings.admin_username
+    if not compare_digest(username, settings.admin_username):
+        raise HTTPException(status_code=403, detail="Token subject must match the configured administrator")
     now = datetime.now(timezone.utc)
     claims = {
         "sub": username,
@@ -50,7 +66,7 @@ def require_admin(credentials: Annotated[HTTPAuthorizationCredentials | None, De
         detail="Valid administrator credentials are required",
         headers={"WWW-Authenticate": "Bearer"},
     )
-    if credentials is None or not settings.app_secret_key or not settings.admin_username:
+    if credentials is None or not _configuration_ready():
         raise unauthorized
     try:
         claims = jwt.decode(

@@ -8,13 +8,14 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.db import Base, engine, get_db
-from app.auth import AdminUser, authenticate, issue_access_token
+from app.db import get_db
+from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
 from app.intelligence.colors import contrast_ratio
 from app.ingestion.manual import ingest_manual_text
 from app.models import AuditLog, IngestionJob, KnowledgeFacet, KnowledgeItem, ReviewHistory, Source
 from app.retrieval.providers import EmbeddingProviderUnavailable, get_embedding_provider
 from app.retrieval.service import generate_item_embeddings, search_knowledge
+from app.security.middleware import RequestBodyLimitMiddleware
 from app.schemas import ContrastRequest, ContrastResponse, EmbeddingGenerationResult, ImportIssue, ImportResult, IngestionJobRead, KnowledgeCreate, KnowledgeFacetUpdate, KnowledgeImportRequest, KnowledgeRead, KnowledgeSearchResponse, KnowledgeUpdate, LoginRequest, ManualIngestionCreate, ReviewDecision, SourceCreate, SourceRead, TokenResponse
 
 
@@ -23,13 +24,31 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+production_mode = settings.app_env.casefold() == "production"
+app = FastAPI(
+    title=settings.app_name,
+    version="0.1.0",
+    lifespan=lifespan,
+    docs_url=None if production_mode else "/docs",
+    redoc_url=None if production_mode else "/redoc",
+    openapi_url=None if production_mode else "/openapi.json",
+)
+app.add_middleware(RequestBodyLimitMiddleware, max_bytes=2_000_000)
 DbSession = Annotated[Session, Depends(get_db)]
+
+
+def spreadsheet_safe_cell(value):
+    if not isinstance(value, str):
+        return value
+    trimmed = value.lstrip("\ufeff \t\r\n")
+    if value.startswith(("\t", "\r", "\n")) or trimmed[:1] in {"=", "+", "-", "@"}:
+        return "'" + value
+    return value
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "environment": settings.app_env}
+    return {"status": "ok"}
 
 
 @app.post("/api/v1/colors/contrast", response_model=ContrastResponse)
@@ -47,6 +66,8 @@ def calculate_color_contrast(payload: ContrastRequest):
 
 @app.post("/api/v1/auth/token", response_model=TokenResponse)
 def login(payload: LoginRequest):
+    if not authentication_configured():
+        raise HTTPException(status_code=503, detail="Authentication is not configured securely")
     if not authenticate(payload.username, payload.password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -61,11 +82,23 @@ def login(payload: LoginRequest):
 
 
 @app.post("/api/v1/sources", response_model=SourceRead, status_code=201)
-def create_source(payload: SourceCreate, db: DbSession, _: AdminUser):
+def create_source(payload: SourceCreate, db: DbSession, actor: AdminUser):
     if db.scalar(select(Source).where(Source.name == payload.name.strip())):
         raise HTTPException(status_code=409, detail="A source with this name already exists")
-    source = Source(**payload.model_dump(mode="json"), name=payload.name.strip())
+    source_data = payload.model_dump(mode="json")
+    source_data["name"] = payload.name.strip()
+    source = Source(**source_data)
     db.add(source)
+    db.flush()
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="source.created",
+            entity_type="source",
+            entity_id=source.id,
+            details={"source_type": source.source_type},
+        )
+    )
     db.commit()
     db.refresh(source)
     return source
@@ -77,14 +110,26 @@ def list_sources(db: DbSession, _: AdminUser):
 
 
 @app.post("/api/v1/knowledge", response_model=KnowledgeRead, status_code=201)
-def create_knowledge(payload: KnowledgeCreate, db: DbSession, _: AdminUser):
+def create_knowledge(payload: KnowledgeCreate, db: DbSession, actor: AdminUser):
     if payload.source_id and db.get(Source, payload.source_id) is None:
         raise HTTPException(status_code=404, detail="Source not found")
     normalized = " ".join(payload.title.casefold().split())
     if db.scalar(select(KnowledgeItem).where(KnowledgeItem.normalized_title == normalized)):
         raise HTTPException(status_code=409, detail="A knowledge item with this title already exists")
-    item = KnowledgeItem(**payload.model_dump(), title=payload.title.strip(), normalized_title=normalized)
+    item_data = payload.model_dump()
+    item_data.update(title=payload.title.strip(), normalized_title=normalized)
+    item = KnowledgeItem(**item_data)
     db.add(item)
+    db.flush()
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="knowledge.created",
+            entity_type="knowledge_item",
+            entity_id=item.id,
+            details={"category": item.category, "review_status": item.review_status},
+        )
+    )
     db.commit()
     db.refresh(item)
     return item
@@ -321,26 +366,33 @@ def _import_items(payloads: list[KnowledgeCreate], db: Session) -> ImportResult:
             skipped += 1
             issues.append(ImportIssue(row=row_number, message="Source not found"))
             continue
-        additions.append(
-            KnowledgeItem(
-                **payload.model_dump(),
-                title=payload.title.strip(),
-                normalized_title=normalized,
-            )
-        )
+        item_data = payload.model_dump()
+        item_data.update(title=payload.title.strip(), normalized_title=normalized)
+        additions.append(KnowledgeItem(**item_data))
         pending.add(normalized)
     db.add_all(additions)
-    db.commit()
+    db.flush()
     return ImportResult(imported=len(additions), skipped=skipped, issues=issues)
 
 
 @app.post("/api/v1/import/json", response_model=ImportResult)
-def import_json(payload: KnowledgeImportRequest, db: DbSession, _: AdminUser):
-    return _import_items(payload.items, db)
+def import_json(payload: KnowledgeImportRequest, db: DbSession, actor: AdminUser):
+    result = _import_items(payload.items, db)
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="knowledge.imported.json",
+            entity_type="import",
+            entity_id="json_import",
+            details={"imported": result.imported, "skipped": result.skipped},
+        )
+    )
+    db.commit()
+    return result
 
 
 @app.post("/api/v1/import/csv", response_model=ImportResult)
-async def import_csv(request: Request, db: DbSession, _: AdminUser):
+async def import_csv(request: Request, db: DbSession, actor: AdminUser):
     raw = await request.body()
     if len(raw) > 2_000_000:
         raise HTTPException(status_code=413, detail="CSV import exceeds the 2 MB limit")
@@ -364,20 +416,40 @@ async def import_csv(request: Request, db: DbSession, _: AdminUser):
     result = _import_items(payloads, db) if payloads else ImportResult(imported=0, skipped=0, issues=[])
     result.skipped += len(issues)
     result.issues = issues + [issue.model_copy(update={"row": issue.row + 1}) for issue in result.issues]
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="knowledge.imported.csv",
+            entity_type="import",
+            entity_id="csv_import",
+            details={"imported": result.imported, "skipped": result.skipped},
+        )
+    )
+    db.commit()
     return result
 
 
 @app.get("/api/v1/export/approved.csv")
-def export_approved_csv(db: DbSession, _: AdminUser):
-    items = db.scalars(
+def export_approved_csv(db: DbSession, actor: AdminUser):
+    items = list(db.scalars(
         select(KnowledgeItem).where(KnowledgeItem.review_status == "approved").order_by(KnowledgeItem.title)
-    )
+    ))
     output = StringIO(newline="")
     fields = ["id", "title", "knowledge_type", "category", "summary", "details", "source_id", "created_at", "updated_at"]
     writer = csv.DictWriter(output, fieldnames=fields)
     writer.writeheader()
     for item in items:
-        writer.writerow({field: getattr(item, field) for field in fields})
+        writer.writerow({field: spreadsheet_safe_cell(getattr(item, field)) for field in fields})
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="knowledge.exported.approved_csv",
+            entity_type="export",
+            entity_id="approved_csv",
+            details={"record_count": len(items)},
+        )
+    )
+    db.commit()
     return Response(
         content=output.getvalue(),
         media_type="text/csv; charset=utf-8",

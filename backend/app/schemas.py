@@ -8,7 +8,7 @@ class SourceCreate(BaseModel):
     name: str = Field(min_length=1, max_length=240)
     url: HttpUrl | None = None
     source_type: str = Field(default="other", max_length=64)
-    usage_notes: str | None = None
+    usage_notes: str | None = Field(default=None, max_length=4000)
 
 
 class SourceRead(SourceCreate):
@@ -21,8 +21,8 @@ class KnowledgeCreate(BaseModel):
     title: str = Field(min_length=1, max_length=300)
     knowledge_type: str = Field(default="ai_draft", max_length=64)
     category: str = Field(min_length=1, max_length=120)
-    summary: str = Field(min_length=1)
-    details: str | None = None
+    summary: str = Field(min_length=1, max_length=8000)
+    details: str | None = Field(default=None, max_length=50000)
     review_status: Literal["draft", "pending_review"] = "pending_review"
     source_id: str | None = None
 
@@ -39,14 +39,14 @@ class KnowledgeUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=300)
     knowledge_type: str | None = Field(default=None, max_length=64)
     category: str | None = Field(default=None, min_length=1, max_length=120)
-    summary: str | None = Field(default=None, min_length=1)
-    details: str | None = None
+    summary: str | None = Field(default=None, min_length=1, max_length=8000)
+    details: str | None = Field(default=None, max_length=50000)
     source_id: str | None = None
 
 
 class ReviewDecision(BaseModel):
     status: Literal["approved", "rejected", "archived"]
-    note: str | None = None
+    note: str | None = Field(default=None, max_length=4000)
 
 
 class LoginRequest(BaseModel):

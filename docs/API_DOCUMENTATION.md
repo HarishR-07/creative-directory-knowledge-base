@@ -23,6 +23,8 @@
 
 Administrative writes must require authentication and authorization. Validate all request bodies with Pydantic and return stable error formats. Never expose secrets, raw internal exception details, or unreviewed knowledge through the future consumer retrieval API by default. Add OpenAPI documentation through FastAPI and keep this file aligned when endpoints are implemented.
 
+The application rejects request bodies larger than 2 MB before buffering them, including chunked bodies. Interactive docs and the OpenAPI document are disabled when `APP_ENV=production`.
+
 Current knowledge import routes accept JSON objects or UTF-8 CSV text, not multipart file uploads. Imported records remain pending review unless an allowed draft status is explicitly supplied. Export includes approved records only. Administrative routes require the configured admin bearer token.
 
 `POST /api/v1/colors/contrast` computes the WCAG contrast ratio in code. It returns a numeric ratio only; callers must select the applicable WCAG criterion and text-size context rather than treating the ratio alone as an accessibility verdict.
