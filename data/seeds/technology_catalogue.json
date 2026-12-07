@@ -95,7 +95,8 @@
         "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
         "licensing": "pending separate review",
         "complexity": "assess per project"
-      }
+      },
+      "source_url": "https://developer.mozilla.org/"
     },
     {
       "name": "Shaders",
@@ -298,7 +299,8 @@
         "verification_note": "Capabilities summarized from linked official technical documentation. Performance and project fit not independently tested.",
         "licensing": "browser platform feature; no separate library licence applies",
         "complexity": "low for basic use; assess integration"
-      }
+      },
+      "source_url": "https://developer.mozilla.org/"
     },
     {
       "name": "Intersection Observer",
@@ -321,7 +323,8 @@
         "verification_note": "Capabilities summarized from linked official technical documentation. Performance and project fit not independently tested.",
         "licensing": "browser platform feature; no separate library licence applies",
         "complexity": "low for basic use; assess integration"
-      }
+      },
+      "source_url": "https://developer.mozilla.org/"
     }
   ]
 }

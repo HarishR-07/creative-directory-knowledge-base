@@ -691,7 +691,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -734,7 +735,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -777,7 +779,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -820,7 +823,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -863,7 +867,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -905,7 +910,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -948,7 +954,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -991,7 +998,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -1034,7 +1042,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     },
     {
       "domain": "motion_pattern",
@@ -1077,7 +1086,8 @@
         "validation_status": "not_independently_tested",
         "limitations": "Human review must verify claims, implementation, and context.",
         "research_status": "pending_review"
-      }
+      },
+      "source_url": "https://github.com/WoYun520/continuity-craft"
     }
   ]
 }

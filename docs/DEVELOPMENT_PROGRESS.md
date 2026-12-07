@@ -132,25 +132,27 @@
 - SSRF-safe web/document ingestion and a human review dashboard remain Stage 4 work.
 - Remaining Stage 5 work is listed in `docs/RETRIEVAL.md`. No embedding or LLM provider, cloud database, or paid service is configured.
 
-The full migration chain reaches `0006_semantic_retrieval`; `alembic check` reports no model/schema differences on local SQLite.
+The repository contains seven sequential migrations through `0007_source_research_metadata`. The prior `alembic check` and migration verification applied only through `0006_semantic_retrieval`; migration 0007 has not yet been run against SQLite.
 
-## Stage A — Internal knowledge-management dashboard (in progress)
+## Stage A — Internal knowledge-management dashboard (implemented; runtime verification pending)
 
-**Status:** First functional dashboard and real-database read APIs are implemented locally; frontend dependency installation and browser/build verification are blocked by npm registry DNS access in this environment.
+**Status:** Dashboard source and APIs are committed and pushed in `610979541941711c4fd8eec4d4128552118d1142`. Frontend installation, actual package typecheck/build, and browser/API integration are not verified.
 
 - Added an authenticated overview endpoint with live counts by knowledge state/category, sources, catalogue, examples, jobs and embeddings.
 - Added read-only projections over existing technology, industry, color, design-intelligence, example, and ingestion-job tables. Draft/research statuses are preserved; empty collections remain empty rather than using fabricated sample data.
 - Added a Next.js dashboard with a server-side FastAPI proxy, a short-lived HTTP-only `SameSite=Strict` token cookie, origin checks on state-changing browser requests, and request-size limits.
 - Added screens for overview, knowledge browse/detail/edit/create, review decisions, source catalogue, industry/design/technology catalogues, CSV/JSON import, approved CSV export, ingestion-job monitoring and retrieval search filters.
-- Added dashboard query unit tests for live counts, catalogue projections (including color topics), and empty jobs. All 22 backend tests pass after correcting a direct test call that had used FastAPI's `Query` default object.
+- Added dashboard query unit tests for live counts, catalogue projections, motion filters, review decisions, and empty jobs. A previous development report recorded 22 passing tests before the motion additions; that result was not reproduced at commit 6109795.
 - Added `docs/REMAINING_WORK.md` with the inspected implementation inventory, ordered stages, dependencies and blockers.
 
-### Stage A still pending
+### Current verification status at commit 6109795
 
-- npm install failed because `registry.npmjs.org` DNS is unavailable; no package lockfile exists yet. React/TypeScript packages were partially present, but Next.js itself was not installed.
-- The React dashboard page type-checks independently. A broader TypeScript check using temporary Next.js declaration stubs passed; this is not a substitute for checking against the real Next.js package.
-- Frontend TypeScript compilation, Next.js production build, browser/responsive review, and frontend-to-backend smoke testing remain unverified.
+- Miniconda base is Python 3.14.10 and does not contain the declared backend packages. A project `backend/.venv` was created; installing `requirements.txt` failed because `pypi.org` DNS lookup failed. No Windows security settings were changed.
+- Frontend `npm install --no-audit --no-fund` failed because `registry.npmjs.org` returned `ENOTFOUND`; no lockfile was generated. The existing `node_modules` directory is incomplete and lacks the `next` package manifest and local `tsc` binary.
+- Backend suite, migration 0007 upgrade/downgrade, disposable database seeding/idempotency, frontend typecheck/build, and browser/API checks remain unverified. Python static compilation and seed JSON checks passed earlier, but do not verify runtime behavior.
 - Catalogue-specific editing/version history and URL-based record detail routes remain future dashboard work.
+
+The current local branch is `master`, tracking `origin/main`; both resolve to commit `610979541941711c4fd8eec4d4128552118d1142` with a clean working tree at the start of the verification milestone. The existing ignored `backend/creative_directory.db` was not used or modified for verification.
 
 See `docs/REMAINING_WORK.md` for the remaining Stage A–F checklist.
 
@@ -161,4 +163,17 @@ See `docs/REMAINING_WORK.md` for the remaining Stage A–F checklist.
 - Defined 18 motion categories and added ten source-linked pilot drafts. All drafts remain pending review and explicitly state they were not independently tested.
 - Added source-backed technology notes for GSAP, Motion, Three.js, React Three Fiber, WebGL, Spline, Rive, Lottie, CSS animation, and Intersection Observer. Licensing and project-specific performance remain pending where not verified.
 - Added migration `0007_source_research_metadata`, motion category/technology filters, source metadata presentation, technology research notes, and audited approve/reject decisions for motion records.
-- Static Python compilation, JSON parsing/count checks, and `git diff --check` pass. Backend unit tests cannot currently import because this Miniconda environment lacks SQLAlchemy and FastAPI. Frontend typecheck/build commands were attempted but the installed `node_modules` is incomplete (`tsc` and `next` are unavailable). No dependency installation, paid service, or deployment was attempted.
+- Static Python compilation, JSON parsing/count checks, and `git diff --check` passed at that milestone. Dependency installation was not attempted then; the following verification milestone records later installation attempts and their DNS failures.
+
+## Verification and stabilisation attempt (2026-12-07)
+
+**Starting revision:** `610979541941711c4fd8eec4d4128552118d1142`, clean local `master` tracking the same `origin/main` commit.
+
+- Environment: Miniconda Python 3.14.10, Node.js v24.18.1, npm 11.16.0. Miniconda base does not have FastAPI/SQLAlchemy. A project `backend/.venv` was created.
+- Backend dependency install failed at `https://pypi.org/simple/fastapi/` with Windows name-resolution error `getaddrinfo failed`; the venv therefore lacks FastAPI, SQLAlchemy, and Alembic.
+- Frontend install failed fetching `https://registry.npmjs.org/next` with `ENOTFOUND`. No `package-lock.json` was produced. `next` and `tsc` executables are unavailable.
+- The full unittest command was attempted in `backend/.venv`: six modules failed to import because the declared dependencies are unavailable. No tests ran. A migration 0007 upgrade/downgrade test was added but could not be imported because Alembic is absent.
+- A disposable SQLite migration attempt also stopped immediately with `No module named alembic`; no verification database was created. The existing ignored `backend/creative_directory.db` was not touched.
+- `npm run typecheck` stopped because `tsc` was not recognized; `npm run build` stopped because `next` was not recognized. No browser or API integration test ran.
+- Static Python compilation, JSON validation, catalogue uniqueness/count checks (34 sources, 22 technologies, 11 motion records including 10 pilot drafts), migration-chain source inspection (seven revisions, one head at 0007), and `git diff --check` passed. These checks do not prove runtime migration/seed behavior.
+- No paid API, hosted service, production database, public deployment, or Windows security setting was used or changed.

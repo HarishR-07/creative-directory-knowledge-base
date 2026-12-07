@@ -59,11 +59,13 @@ def seed() -> tuple[int, int, int, int]:
 
         for row in technology_data:
             existing_technology = db.scalar(select(Technology).where(Technology.name == row["name"]))
+            source = source_by_url.get(row.get("source_url") or row.get("official_documentation_url"))
             if existing_technology is not None:
                 if row.get("research_data"):
                     existing_technology.research_data = row["research_data"]
+                if existing_technology.source_id is None and source is not None:
+                    existing_technology.source_id = source.id
                 continue
-            source = source_by_url.get(row.get("official_documentation_url"))
             db.add(
                 Technology(
                     name=row["name"],
@@ -107,6 +109,7 @@ def seed() -> tuple[int, int, int, int]:
 
         for row in design_data:
             normalized = " ".join(row["title"].casefold().split())
+            source = source_by_url.get(row.get("source_url"))
             exists = db.scalar(
                 select(DesignIntelligenceRecord).where(
                     DesignIntelligenceRecord.domain == row["domain"],
@@ -117,6 +120,8 @@ def seed() -> tuple[int, int, int, int]:
                 if not exists.record_data and exists.review_status in {"pending_research", "pending_review"}:
                     exists.record_data = row.get("record_data", {})
                     exists.review_status = "pending_review"
+                if exists.source_id is None and source is not None:
+                    exists.source_id = source.id
                 continue
             db.add(
                 DesignIntelligenceRecord(
@@ -125,6 +130,7 @@ def seed() -> tuple[int, int, int, int]:
                     normalized_title=normalized,
                     record_data=row.get("record_data", {}),
                     review_status="pending_review",
+                    source_id=source.id if source else None,
                 )
             )
             created["design_topics"] += 1
