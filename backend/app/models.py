@@ -55,6 +55,45 @@ class ReviewHistory(Base):
     knowledge_item: Mapped[KnowledgeItem] = relationship(back_populates="reviews")
 
 
+class SourceVersion(Base):
+    __tablename__ = "source_versions"
+    __table_args__ = (UniqueConstraint("source_id", "content_hash", name="uq_source_version_hash"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    source_id: Mapped[str] = mapped_column(ForeignKey("sources.id", ondelete="CASCADE"), index=True)
+    original_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
+    content_type: Mapped[str] = mapped_column(String(120), default="text/plain")
+    extraction_method: Mapped[str] = mapped_column(String(80), default="admin_supplied_text")
+    content_hash: Mapped[str] = mapped_column(String(64), index=True)
+    extracted_text: Mapped[str] = mapped_column(Text)
+    retrieved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class IngestionJob(Base):
+    __tablename__ = "ingestion_jobs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    source_id: Mapped[str | None] = mapped_column(ForeignKey("sources.id", ondelete="SET NULL"), nullable=True, index=True)
+    job_type: Mapped[str] = mapped_column(String(64), default="manual_text")
+    status: Mapped[str] = mapped_column(String(32), default="completed", index=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(128), unique=True, nullable=True)
+    result_data: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_by: Mapped[str] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    actor: Mapped[str] = mapped_column(String(120), index=True)
+    action: Mapped[str] = mapped_column(String(100), index=True)
+    entity_type: Mapped[str] = mapped_column(String(80), index=True)
+    entity_id: Mapped[str] = mapped_column(String(36), index=True)
+    details: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
 class Technology(Base):
     __tablename__ = "technologies"
 

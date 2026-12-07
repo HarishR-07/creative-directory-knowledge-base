@@ -4,7 +4,7 @@ An independent, internal knowledge system for the future Creative Directory AI W
 
 ## Current status
 
-Stage 1 is complete. Stage 2 backend foundations and Stage 3 catalogue seeding are implemented and locally smoke-verified. The internal dashboard, remaining ingestion/retrieval capabilities, semantic search, and deployment have not been built yet. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for verified checks and limitations.
+Stage 1 is complete. Stage 2 backend foundations, Stage 3 catalogue seeding, and a safe slice of Stage 4 manual ingestion are implemented and locally verified. The internal dashboard, URL extraction, AI-assisted ingestion, semantic retrieval, and deployment are not complete. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for verified checks and limitations.
 
 ## Principles
 

@@ -3,7 +3,7 @@ import csv
 from io import StringIO
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -11,8 +11,9 @@ from app.core.config import settings
 from app.db import Base, engine, get_db
 from app.auth import AdminUser, authenticate, issue_access_token
 from app.intelligence.colors import contrast_ratio
-from app.models import KnowledgeItem, ReviewHistory, Source
-from app.schemas import ContrastRequest, ContrastResponse, ImportIssue, ImportResult, KnowledgeCreate, KnowledgeImportRequest, KnowledgeRead, KnowledgeUpdate, LoginRequest, ReviewDecision, SourceCreate, SourceRead, TokenResponse
+from app.ingestion.manual import ingest_manual_text
+from app.models import AuditLog, IngestionJob, KnowledgeItem, ReviewHistory, Source
+from app.schemas import ContrastRequest, ContrastResponse, ImportIssue, ImportResult, IngestionJobRead, KnowledgeCreate, KnowledgeImportRequest, KnowledgeRead, KnowledgeUpdate, LoginRequest, ManualIngestionCreate, ReviewDecision, SourceCreate, SourceRead, TokenResponse
 
 
 @asynccontextmanager
@@ -154,9 +155,41 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
     )
     item.review_status = decision.status
     db.add(review)
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="knowledge.reviewed",
+            entity_type="knowledge_item",
+            entity_id=item.id,
+            details={"previous_status": review.previous_status, "new_status": decision.status},
+        )
+    )
     db.commit()
     db.refresh(item)
     return item
+
+
+@app.post("/api/v1/ingestion/manual-text", response_model=IngestionJobRead, status_code=201)
+def create_manual_ingestion(
+    payload: ManualIngestionCreate,
+    db: DbSession,
+    actor: AdminUser,
+    idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key", min_length=1, max_length=128)] = None,
+):
+    try:
+        return ingest_manual_text(payload, db, actor, idempotency_key)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from None
+
+
+@app.get("/api/v1/ingestion/jobs/{job_id}", response_model=IngestionJobRead)
+def get_ingestion_job(job_id: str, db: DbSession, _: AdminUser):
+    job = db.get(IngestionJob, job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Ingestion job not found")
+    return job
 
 
 def _import_items(payloads: list[KnowledgeCreate], db: Session) -> ImportResult:

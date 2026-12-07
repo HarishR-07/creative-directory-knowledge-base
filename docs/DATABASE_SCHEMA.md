@@ -1,6 +1,6 @@
 # Database schema proposal
 
-This is a logical Stage 1 design. It does not create a database or migrations. Use PostgreSQL, relational constraints, and migrations when Stage 2 is approved.
+This document describes the current relational design and its planned expansions. The implemented backend uses SQLAlchemy models and Alembic migrations, with SQLite as the no-cost local default and PostgreSQL available through configuration.
 
 ## Core entities
 
@@ -31,7 +31,7 @@ Model color palettes and swatches separately, with HEX as canonical input and co
 
 Typography pairings, layout patterns, UX patterns, brand patterns, motion/3D patterns, and industry profiles can initially extend `knowledge_items` through typed structured payloads only where their fields differ substantially; keep stable, query-critical fields relational. Avoid one table per speculative concept.
 
-The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Current color palette fixtures intentionally contain no invented swatches.
+The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Stage 4 adds `source_versions`, `ingestion_jobs`, and `audit_logs`. Current color palette fixtures intentionally contain no invented swatches.
 
 ## Integrity and review
 

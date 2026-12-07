@@ -8,6 +8,7 @@
 - Configure HTTPS, a strong unique signing secret, secret rotation, backups, and network restrictions before deployment. Current MVP auth is a single administrator identity; multi-user accounts, recovery, MFA, and login rate limiting remain future hardening work.
 - Validate and normalize all user/import data; use parameterized database operations and output escaping.
 - Record audit events for review decisions, edits, imports, and exports.
+- Stage 4 manual ingestion accepts admin-supplied text tied to a registered source; it does not issue network requests. Keep URL fetching disabled until SSRF protections are implemented and verified.
 - Minimize personal data; protect backups and logs.
 - Keep dependencies reviewed and pinned through the chosen package workflows.
 

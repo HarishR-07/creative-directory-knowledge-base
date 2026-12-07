@@ -59,6 +59,25 @@ class TokenResponse(BaseModel):
     expires_in: int
 
 
+class ManualIngestionCreate(BaseModel):
+    source_id: str
+    title: str = Field(min_length=1, max_length=300)
+    category: str = Field(min_length=1, max_length=120)
+    summary: str = Field(min_length=1, max_length=8000)
+    extracted_text: str = Field(min_length=1, max_length=50000)
+
+
+class IngestionJobRead(BaseModel):
+    id: str
+    source_id: str | None
+    job_type: str
+    status: str
+    result_data: dict
+    created_by: str
+    created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
 class KnowledgeImportRequest(BaseModel):
     items: list[KnowledgeCreate] = Field(min_length=1, max_length=500)
 

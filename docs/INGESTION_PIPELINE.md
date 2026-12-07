@@ -25,6 +25,17 @@ Source registration / manual entry
 - Approval, rejection, edit, and archive actions create review history and audit events.
 - Only approved knowledge is eligible for embedding by default.
 
+### Implemented Stage 4 slice
+
+- Authenticated manual-text ingestion accepts an excerpt supplied by an administrator and linked to an existing registered source. It does not fetch URLs or invoke an LLM.
+- Text line endings and trailing whitespace are normalized; a SHA-256 content hash and source-version record are stored with the excerpt.
+- New knowledge records are created only as `pending_review` drafts. A repeated content hash is reported as a duplicate. A repeated normalized title with different content is surfaced as a possible conflict rather than silently overwriting or duplicating the knowledge item.
+- Optional `Idempotency-Key` values make retries safe and reject reuse with a different request fingerprint.
+- Ingestion jobs and audit events retain the outcome, actor, and source identifiers without copying the submitted text into audit details.
+- The five service tests cover provenance/review status, retries, conflicting key reuse, duplicate/conflict handling, and unknown sources.
+
+AI-assisted classification, arbitrary URL fetching, document parsing, retry queues, and background workers remain unimplemented. Before URL fetching is enabled, implement and test the SSRF and redirect controls in the section below.
+
 ## Safe URL ingestion requirements
 
 When implemented, allow only HTTP/HTTPS; reject credentials in URLs and unsafe schemes; resolve and block loopback, private, link-local, and reserved IPs; revalidate redirect targets; apply connection/read timeouts and response byte limits; restrict content types; do not execute scripts; and treat returned text as untrusted data. Respect robots rules, terms, and API limits. Prefer registered trusted documentation sources and manual curation.

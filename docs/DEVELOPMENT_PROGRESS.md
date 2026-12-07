@@ -77,10 +77,28 @@
 
 - Technology documentation URLs were opened on 2026-12-06; only URL destination was verified, not detailed capabilities or licences.
 - Python syntax compilation, colour calculator known-value checks, seed JSON structure/count checks, and Git whitespace checks passed. Technology documentation destinations were checked on 2026-12-06.
-- Migrations reached `0003_design_domains`. Seed loader inserted 29 sources, 20 technologies, 10 knowledge starters, 10 industry profiles, and 51 design-topic drafts. A second run inserted zero duplicates.
+- Stage 3 migrations reached `0003_design_domains`; the current schema advances through `0004_ingestion_audit`. Seed loader inserted 29 sources, 20 technologies, 10 knowledge starters, 10 industry profiles, and 51 design-topic drafts. A second run inserted zero duplicates.
 - No detailed palette swatches, font pairings, or design observations were invented; those remain pending research and human review. The internal dashboard remains for Stage 2.
 - The pure-Python SQLAlchemy installation workaround and the separate Alembic launcher restriction are documented in `docs/SQLALCHEMY_APP_CONTROL_BLOCK.md`.
 
-## Stages 4–6
+## Stage 4 — Safe ingestion and review
 
-The supplied project plan describes six stages. Stages 4–6 have not started in this repository. Semantic search/embeddings, ingestion automation and AI-assisted review, and end-to-end evaluation/deployment work remain future stages as laid out in the product specification.
+**Status:** A safe manual-ingestion slice is implemented; broader extraction and AI-assisted workflows remain pending.
+
+- Added source-version, ingestion-job, and audit-log tables in migration `0004_ingestion_audit`.
+- Added authenticated manual-text ingestion for excerpts linked to registered sources. It never fetches URLs or calls an AI service.
+- Added deterministic text normalization and hashing, idempotency-key checks, exact-content duplicate detection, and possible-conflict detection by normalized title.
+- New knowledge remains `pending_review`; audit entries capture actor, action, outcome, and entity references.
+- Fixed the Alembic logging configuration that previously produced formatting errors on migrations.
+- Five standard-library unit tests pass for provenance/review state, idempotent retries, key-reuse rejection, duplicates/conflicts, and unknown sources.
+
+### Stage 4 still pending
+
+- Safe, permitted URL/document extraction with SSRF and redirect defenses.
+- AI-provider interface and structured draft classification/summarization (requires provider choice and cost review before any paid integration).
+- Durable asynchronous job retries, failure recovery, and end-to-end API integration tests.
+- Human review UI and full audit coverage for all administrative changes.
+
+## Stages 5–6
+
+Semantic embeddings/retrieval/evaluation, broader automated knowledge ingestion, full security review, and deployment preparation have not started. No embedding or LLM provider, cloud database, or paid service is configured.
