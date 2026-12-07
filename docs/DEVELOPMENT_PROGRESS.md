@@ -77,7 +77,7 @@
 
 - Technology documentation URLs were opened on 2026-12-06; only URL destination was verified, not detailed capabilities or licences.
 - Python syntax compilation, colour calculator known-value checks, seed JSON structure/count checks, and Git whitespace checks passed. Technology documentation destinations were checked on 2026-12-06.
-- Stage 3 migrations reached `0003_design_domains`; the current schema advances through `0004_ingestion_audit`. Seed loader inserted 29 sources, 20 technologies, 10 knowledge starters, 10 industry profiles, and 51 design-topic drafts. A second run inserted zero duplicates.
+- Stage 3 migrations reached `0003_design_domains`. Seed loader inserted 29 sources, 20 technologies, 10 knowledge starters, 10 industry profiles, and 51 design-topic drafts. A second run inserted zero duplicates.
 - No detailed palette swatches, font pairings, or design observations were invented; those remain pending research and human review. The internal dashboard remains for Stage 2.
 - The pure-Python SQLAlchemy installation workaround and the separate Alembic launcher restriction are documented in `docs/SQLALCHEMY_APP_CONTROL_BLOCK.md`.
 
@@ -92,6 +92,18 @@
 - Fixed the Alembic logging configuration that previously produced formatting errors on migrations.
 - Five standard-library unit tests pass for provenance/review state, idempotent retries, key-reuse rejection, duplicates/conflicts, and unknown sources.
 
+## Stage 5 — Semantic retrieval and evaluation
+
+**Status:** Retrieval foundations and local verification are implemented; a real embedding provider and hosted PostgreSQL validation remain pending.
+
+- Added provider-neutral embedding protocol/registry. No provider is configured by default and no external embedding calls are made.
+- Added chunk and embedding tables, PostgreSQL pgvector `VECTOR` storage with cosine-distance ordering, and JSON/Python cosine fallback for local SQLite development.
+- Added approved-only embedding generation, vector validation, category/industry/technology filters, keyword/hybrid retrieval, and reciprocal-rank fusion.
+- Edits to approved knowledge or its facets invalidate chunks/embeddings and move the record back to `pending_review`.
+- Added offline precision@k, recall@k, and reciprocal-rank evaluation helpers.
+- Added a migration to align the source-name index with ORM metadata after the schema audit found drift.
+- Ten standard-library tests pass across Stage 4 and Stage 5; fresh migrations and `alembic check` pass on SQLite.
+
 ### Stage 4 still pending
 
 - Safe, permitted URL/document extraction with SSRF and redirect defenses.
@@ -99,6 +111,6 @@
 - Durable asynchronous job retries, failure recovery, and end-to-end API integration tests.
 - Human review UI and full audit coverage for all administrative changes.
 
-## Stages 5–6
+## Stage 6 — Security and deployment preparation
 
-Semantic embeddings/retrieval/evaluation, broader automated knowledge ingestion, full security review, and deployment preparation have not started. No embedding or LLM provider, cloud database, or paid service is configured.
+Stage 6 security review and deployment preparation have not started. Remaining Stage 5 tasks are listed in `docs/RETRIEVAL.md`. No embedding or LLM provider, cloud database, or paid service is configured. The full migration chain reaches `0006_semantic_retrieval`; `alembic check` reports no model/schema differences on local SQLite.

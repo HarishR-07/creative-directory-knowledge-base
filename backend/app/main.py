@@ -12,8 +12,10 @@ from app.db import Base, engine, get_db
 from app.auth import AdminUser, authenticate, issue_access_token
 from app.intelligence.colors import contrast_ratio
 from app.ingestion.manual import ingest_manual_text
-from app.models import AuditLog, IngestionJob, KnowledgeItem, ReviewHistory, Source
-from app.schemas import ContrastRequest, ContrastResponse, ImportIssue, ImportResult, IngestionJobRead, KnowledgeCreate, KnowledgeImportRequest, KnowledgeRead, KnowledgeUpdate, LoginRequest, ManualIngestionCreate, ReviewDecision, SourceCreate, SourceRead, TokenResponse
+from app.models import AuditLog, IngestionJob, KnowledgeFacet, KnowledgeItem, ReviewHistory, Source
+from app.retrieval.providers import EmbeddingProviderUnavailable, get_embedding_provider
+from app.retrieval.service import generate_item_embeddings, search_knowledge
+from app.schemas import ContrastRequest, ContrastResponse, EmbeddingGenerationResult, ImportIssue, ImportResult, IngestionJobRead, KnowledgeCreate, KnowledgeFacetUpdate, KnowledgeImportRequest, KnowledgeRead, KnowledgeSearchResponse, KnowledgeUpdate, LoginRequest, ManualIngestionCreate, ReviewDecision, SourceCreate, SourceRead, TokenResponse
 
 
 @asynccontextmanager
@@ -136,6 +138,29 @@ def update_knowledge(item_id: str, payload: KnowledgeUpdate, db: DbSession, _: A
             raise HTTPException(status_code=409, detail="A knowledge item with this title already exists")
     for key, value in changes.items():
         setattr(item, key, value)
+    if changes:
+        previous_status = item.review_status
+        item.chunks.clear()
+        if previous_status == "approved":
+            item.review_status = "pending_review"
+            db.add(
+                ReviewHistory(
+                    knowledge_item_id=item.id,
+                    previous_status=previous_status,
+                    new_status="pending_review",
+                    actor=_,
+                    note="Edited content requires review before retrieval or re-embedding.",
+                )
+            )
+        db.add(
+            AuditLog(
+                actor=_,
+                action="knowledge.updated",
+                entity_type="knowledge_item",
+                entity_id=item.id,
+                details={"fields": sorted(changes)},
+            )
+        )
     db.commit()
     db.refresh(item)
     return item
@@ -167,6 +192,94 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
     db.commit()
     db.refresh(item)
     return item
+
+
+@app.put("/api/v1/knowledge/{item_id}/facets")
+def update_knowledge_facets(item_id: str, payload: KnowledgeFacetUpdate, db: DbSession, actor: AdminUser):
+    item = db.get(KnowledgeItem, item_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Knowledge item not found")
+    item.facets.clear()
+    facets = payload.model_dump()
+    for facet_type, values in facets.items():
+        seen: set[str] = set()
+        for value in values:
+            normalized = " ".join(value.casefold().split())
+            if normalized in seen:
+                continue
+            seen.add(normalized)
+            item.facets.append(
+                KnowledgeFacet(facet_type=facet_type, value=value, normalized_value=normalized)
+            )
+    previous_status = item.review_status
+    item.chunks.clear()
+    if previous_status == "approved":
+        item.review_status = "pending_review"
+        db.add(
+            ReviewHistory(
+                knowledge_item_id=item.id,
+                previous_status=previous_status,
+                new_status="pending_review",
+                actor=actor,
+                note="Retrieval facets changed; review required before retrieval or re-embedding.",
+            )
+        )
+    db.add(
+        AuditLog(
+            actor=actor,
+            action="knowledge.facets_updated",
+            entity_type="knowledge_item",
+            entity_id=item.id,
+            details={"facet_types": sorted(facets)},
+        )
+    )
+    db.commit()
+    return {"knowledge_item_id": item.id, "review_status": item.review_status, "facets": facets}
+
+
+@app.get("/api/v1/search", response_model=KnowledgeSearchResponse)
+def search_endpoint(
+    db: DbSession,
+    _: AdminUser,
+    q: str = Query(min_length=1, max_length=1000),
+    category: str | None = None,
+    industry: str | None = None,
+    technology: str | None = None,
+    limit: int = Query(default=20, ge=1, le=100),
+):
+    try:
+        provider = get_embedding_provider(settings.embedding_provider)
+        results, mode = search_knowledge(
+            db,
+            q,
+            category=category,
+            industry=industry,
+            technology=technology,
+            provider=provider,
+            limit=limit,
+        )
+    except EmbeddingProviderUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=502, detail=f"Embedding provider returned invalid data: {exc}") from None
+    return {"retrieval_mode": mode, "results": results}
+
+
+@app.post("/api/v1/knowledge/{item_id}/embeddings", response_model=EmbeddingGenerationResult)
+def create_item_embeddings(item_id: str, db: DbSession, actor: AdminUser):
+    try:
+        provider = get_embedding_provider(settings.embedding_provider)
+        if provider is None:
+            raise HTTPException(status_code=503, detail="No embedding provider is configured")
+        return generate_item_embeddings(db, item_id, provider, actor)
+    except EmbeddingProviderUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from None
+    except PermissionError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=502, detail=f"Embedding provider returned invalid data: {exc}") from None
 
 
 @app.post("/api/v1/ingestion/manual-text", response_model=IngestionJobRead, status_code=201)

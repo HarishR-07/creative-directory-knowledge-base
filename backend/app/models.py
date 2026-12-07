@@ -1,10 +1,11 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import DateTime, ForeignKey, JSON, String, Text, UniqueConstraint
+from sqlalchemy import DateTime, Float, ForeignKey, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
+from app.retrieval.types import VectorData
 
 
 def utc_now() -> datetime:
@@ -13,9 +14,10 @@ def utc_now() -> datetime:
 
 class Source(Base):
     __tablename__ = "sources"
+    __table_args__ = (UniqueConstraint("name", name="uq_sources_name"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
-    name: Mapped[str] = mapped_column(String(240), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(240), index=True)
     url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     source_type: Mapped[str] = mapped_column(String(64), default="other")
     usage_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -40,6 +42,52 @@ class KnowledgeItem(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
     source: Mapped[Source | None] = relationship(back_populates="knowledge_items")
     reviews: Mapped[list["ReviewHistory"]] = relationship(back_populates="knowledge_item", cascade="all, delete-orphan")
+    facets: Mapped[list["KnowledgeFacet"]] = relationship(back_populates="knowledge_item", cascade="all, delete-orphan")
+    chunks: Mapped[list["KnowledgeChunk"]] = relationship(back_populates="knowledge_item", cascade="all, delete-orphan")
+
+
+class KnowledgeFacet(Base):
+    __tablename__ = "knowledge_facets"
+    __table_args__ = (
+        UniqueConstraint("knowledge_item_id", "facet_type", "normalized_value", name="uq_knowledge_facet_value"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    knowledge_item_id: Mapped[str] = mapped_column(ForeignKey("knowledge_items.id", ondelete="CASCADE"), index=True)
+    facet_type: Mapped[str] = mapped_column(String(32), index=True)
+    value: Mapped[str] = mapped_column(String(180))
+    normalized_value: Mapped[str] = mapped_column(String(180), index=True)
+    knowledge_item: Mapped[KnowledgeItem] = relationship(back_populates="facets")
+
+
+class KnowledgeChunk(Base):
+    __tablename__ = "knowledge_chunks"
+    __table_args__ = (UniqueConstraint("knowledge_item_id", "chunk_index", name="uq_knowledge_chunk_position"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    knowledge_item_id: Mapped[str] = mapped_column(ForeignKey("knowledge_items.id", ondelete="CASCADE"), index=True)
+    chunk_index: Mapped[int] = mapped_column()
+    content: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    knowledge_item: Mapped[KnowledgeItem] = relationship(back_populates="chunks")
+    embeddings: Mapped[list["KnowledgeEmbedding"]] = relationship(back_populates="chunk", cascade="all, delete-orphan")
+
+
+class KnowledgeEmbedding(Base):
+    __tablename__ = "embeddings"
+    __table_args__ = (
+        UniqueConstraint("knowledge_chunk_id", "provider_name", "model_name", name="uq_embedding_chunk_provider_model"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
+    knowledge_chunk_id: Mapped[str] = mapped_column(ForeignKey("knowledge_chunks.id", ondelete="CASCADE"), index=True)
+    provider_name: Mapped[str] = mapped_column(String(80), index=True)
+    model_name: Mapped[str] = mapped_column(String(160), index=True)
+    dimensions: Mapped[int] = mapped_column()
+    vector_data: Mapped[list[float]] = mapped_column(VectorData())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    chunk: Mapped[KnowledgeChunk] = relationship(back_populates="embeddings")
 
 
 class ReviewHistory(Base):
@@ -96,9 +144,10 @@ class AuditLog(Base):
 
 class Technology(Base):
     __tablename__ = "technologies"
+    __table_args__ = (UniqueConstraint("name", name="uq_technologies_name"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
-    name: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(160), index=True)
     category: Mapped[str] = mapped_column(String(100), index=True)
     official_documentation_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     review_status: Mapped[str] = mapped_column(String(32), default="pending_research", index=True)
@@ -107,10 +156,14 @@ class Technology(Base):
 
 class IndustryProfile(Base):
     __tablename__ = "industry_profiles"
+    __table_args__ = (
+        UniqueConstraint("name", name="uq_industry_profiles_name"),
+        UniqueConstraint("slug", name="uq_industry_profiles_slug"),
+    )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
-    name: Mapped[str] = mapped_column(String(160), unique=True, index=True)
-    slug: Mapped[str] = mapped_column(String(180), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(160), index=True)
+    slug: Mapped[str] = mapped_column(String(180), index=True)
     review_status: Mapped[str] = mapped_column(String(32), default="pending_research", index=True)
     profile_data: Mapped[dict] = mapped_column(JSON, default=dict)
 
@@ -130,9 +183,10 @@ class DesignIntelligenceRecord(Base):
 
 class ColorPalette(Base):
     __tablename__ = "color_palettes"
+    __table_args__ = (UniqueConstraint("name"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
-    name: Mapped[str] = mapped_column(String(200), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(200), index=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     industry: Mapped[str | None] = mapped_column(String(120), nullable=True, index=True)
     brand_personality: Mapped[str | None] = mapped_column(String(240), nullable=True)
@@ -151,9 +205,9 @@ class ColorSwatch(Base):
     rgb_r: Mapped[int] = mapped_column()
     rgb_g: Mapped[int] = mapped_column()
     rgb_b: Mapped[int] = mapped_column()
-    hsl_h: Mapped[float | None] = mapped_column(nullable=True)
-    hsl_s: Mapped[float | None] = mapped_column(nullable=True)
-    hsl_l: Mapped[float | None] = mapped_column(nullable=True)
+    hsl_h: Mapped[float | None] = mapped_column(Float, nullable=True)
+    hsl_s: Mapped[float | None] = mapped_column(Float, nullable=True)
+    hsl_l: Mapped[float | None] = mapped_column(Float, nullable=True)
     color_role: Mapped[str] = mapped_column(String(80))
     intended_use: Mapped[str | None] = mapped_column(Text, nullable=True)
     palette: Mapped[ColorPalette] = relationship(back_populates="swatches")
@@ -161,10 +215,11 @@ class ColorSwatch(Base):
 
 class DesignExample(Base):
     __tablename__ = "design_examples"
+    __table_args__ = (UniqueConstraint("url"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid4()))
     name: Mapped[str] = mapped_column(String(240))
-    url: Mapped[str] = mapped_column(String(2048), unique=True)
+    url: Mapped[str] = mapped_column(String(2048), index=True)
     source_id: Mapped[str | None] = mapped_column(ForeignKey("sources.id", ondelete="SET NULL"), nullable=True)
     industry: Mapped[str | None] = mapped_column(String(120), nullable=True, index=True)
     review_status: Mapped[str] = mapped_column(String(32), default="pending_review", index=True)
@@ -179,6 +234,6 @@ class DesignObservation(Base):
     example_id: Mapped[str] = mapped_column(ForeignKey("design_examples.id", ondelete="CASCADE"), index=True)
     observation_type: Mapped[str] = mapped_column(String(80))
     observation: Mapped[str] = mapped_column(Text)
-    confidence: Mapped[float | None] = mapped_column(nullable=True)
+    confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
     verified: Mapped[bool] = mapped_column(default=False)
     example: Mapped[DesignExample] = relationship(back_populates="observations")

@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     admin_username: str | None = None
     admin_password_hash: str | None = None
     access_token_minutes: int = 30
+    embedding_provider: str | None = None
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 

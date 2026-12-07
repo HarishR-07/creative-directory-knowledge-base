@@ -45,6 +45,7 @@ The backend has an API, migrations, import/export, local seed loader, contrast c
 - [Knowledge taxonomy](docs/KNOWLEDGE_TAXONOMY.md)
 - [Source catalogue](docs/SOURCE_CATALOGUE.md)
 - [Ingestion pipeline](docs/INGESTION_PIPELINE.md)
+- [Semantic retrieval](docs/RETRIEVAL.md)
 - [API plan](docs/API_DOCUMENTATION.md)
 - [Security](docs/SECURITY.md)
 - [Cost estimates](docs/COST_ESTIMATES.md)
@@ -52,4 +53,4 @@ The backend has an API, migrations, import/export, local seed loader, contrast c
 
 ## Current scope limits
 
-The starter technology entries and 51 design-topic drafts are pending human review; source-catalogue records are references, not approved findings. A local SQLite database was used for verification. Supabase/PostgreSQL, frontend dashboard, AI provider integrations, embeddings, semantic search, automated web extraction, and deployment are not configured. No paid services were added.
+The starter technology entries and 51 design-topic drafts are pending human review; source-catalogue records are references, not approved findings. SQLite migrations, keyword retrieval, and test-vector search were verified locally. No real embedding provider or embedding data is configured; PostgreSQL/pgvector runtime, frontend dashboard, automated web extraction, and deployment remain unverified. No paid services were added.

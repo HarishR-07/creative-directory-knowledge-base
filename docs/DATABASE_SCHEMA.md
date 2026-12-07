@@ -12,6 +12,7 @@ This document describes the current relational design and its planned expansions
 | `knowledge_categories` | Hierarchical taxonomy | Parent/child categories; many items |
 | `knowledge_tags` | Reusable industry, brand, and technology tags | Many-to-many with items through `knowledge_item_tags` |
 | `knowledge_relations` | Typed links such as supports, qualifies, or implemented_by | Links two knowledge items |
+| `knowledge_facets` | Search facets such as industry, technology, and general tags | Belongs to a knowledge item; indexed by normalized value |
 | `review_history` | Review actions, actor, timestamp, and notes | Belongs to an item |
 | `knowledge_citations` | Claim/item-to-source linkage, locator, and attribution | Joins items and sources, optionally source versions |
 | `technologies` | Catalogue record for each supplied implementation tool | Capabilities, constraints, examples, comparisons, citations |
@@ -20,8 +21,8 @@ This document describes the current relational design and its planned expansions
 | `design_examples` | Manually curated example metadata and review status | Source and observations |
 | `design_observations` | Original analytical observations with confidence and verification scope | Belongs to an example |
 | `ingestion_jobs` | Import/extraction lifecycle, counts, errors, and idempotency key | May create source versions and items |
-| `knowledge_chunks` | Approved searchable text segments and metadata | Belongs to item; source citations preserved |
-| `embeddings` | Vector plus provider/model/version and generation status | Belongs to chunk; unique by chunk/model/version |
+| `knowledge_chunks` | Approved searchable text segments and content hashes | Belongs to item; embeddings cascade with the chunk |
+| `embeddings` | Vector plus provider/model/dimensions and generated time | Belongs to chunk; unique by chunk/provider/model |
 | `audit_logs` | Important administrative changes | Actor and target identifiers |
 | `evaluation_results` | Retrieval test run and result data | References evaluation query and retrieved item IDs |
 
@@ -31,7 +32,7 @@ Model color palettes and swatches separately, with HEX as canonical input and co
 
 Typography pairings, layout patterns, UX patterns, brand patterns, motion/3D patterns, and industry profiles can initially extend `knowledge_items` through typed structured payloads only where their fields differ substantially; keep stable, query-critical fields relational. Avoid one table per speculative concept.
 
-The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Stage 4 adds `source_versions`, `ingestion_jobs`, and `audit_logs`. Current color palette fixtures intentionally contain no invented swatches.
+The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Stage 4 adds `source_versions`, `ingestion_jobs`, and `audit_logs`; Stage 5 adds `knowledge_facets`, `knowledge_chunks`, and provider-aware `embeddings`. PostgreSQL uses pgvector's `VECTOR` type; local SQLite uses JSON for vectors. Current color palette fixtures intentionally contain no invented swatches.
 
 ## Integrity and review
 

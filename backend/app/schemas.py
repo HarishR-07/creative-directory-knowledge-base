@@ -1,7 +1,7 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
 
 
 class SourceCreate(BaseModel):
@@ -31,6 +31,7 @@ class KnowledgeRead(KnowledgeCreate):
     id: str
     created_at: datetime
     updated_at: datetime
+    review_status: Literal["draft", "pending_review", "approved", "rejected", "archived"]
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -76,6 +77,35 @@ class IngestionJobRead(BaseModel):
     created_by: str
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
+
+FacetValue = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=180)]
+
+
+class KnowledgeFacetUpdate(BaseModel):
+    industry: list[FacetValue] = Field(default_factory=list, max_length=30)
+    technology: list[FacetValue] = Field(default_factory=list, max_length=30)
+    tag: list[FacetValue] = Field(default_factory=list, max_length=30)
+
+
+class KnowledgeSearchHit(BaseModel):
+    item: KnowledgeRead
+    score: float
+    match_type: Literal["keyword", "semantic", "hybrid"]
+
+
+class KnowledgeSearchResponse(BaseModel):
+    retrieval_mode: Literal["keyword", "semantic", "hybrid"]
+    results: list[KnowledgeSearchHit]
+
+
+class EmbeddingGenerationResult(BaseModel):
+    knowledge_item_id: str
+    chunks: int
+    provider: str
+    model: str
+    dimensions: int | None = None
+    already_current: bool
 
 
 class KnowledgeImportRequest(BaseModel):

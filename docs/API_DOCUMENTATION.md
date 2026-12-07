@@ -10,10 +10,11 @@
 - Approved knowledge CSV export.
 - Deterministic color contrast calculation for opaque `#RRGGBB` foreground/background pairs.
 - Administrator-supplied text ingestion tied to a registered source, with job status and idempotency support.
+- Approved-only keyword/hybrid search with category, industry, technology, and limit filters.
+- Knowledge facet updates and an embedding-generation endpoint that requires a registered provider.
 
 ### Planned endpoints and capabilities
 
-- Search with keyword/vector options and filters.
 - Technology catalogue and comparisons.
 - Knowledge archive and richer industry/technology/category filters.
 - Source-version browsing and background CSV/JSON import jobs.
@@ -27,3 +28,7 @@ Current knowledge import routes accept JSON objects or UTF-8 CSV text, not multi
 `POST /api/v1/colors/contrast` computes the WCAG contrast ratio in code. It returns a numeric ratio only; callers must select the applicable WCAG criterion and text-size context rather than treating the ratio alone as an accessibility verdict.
 
 `POST /api/v1/ingestion/manual-text` accepts a registered `source_id`, title, category, summary, and a bounded text excerpt. It stores a content hash and source version, creates a knowledge draft pending human review, and records audit events. An optional `Idempotency-Key` header makes request retries safe. Identical source content is reported as a duplicate; a matching title with different content is flagged as a possible conflict and does not create another knowledge item. `GET /api/v1/ingestion/jobs/{job_id}` returns the stored job result. These endpoints do not fetch the source URL or call an AI provider.
+
+`GET /api/v1/search` returns approved knowledge only. Without a registered embedding provider it performs keyword search. With a provider registered under `EMBEDDING_PROVIDER`, it combines keyword and vector rankings with reciprocal-rank fusion. Industry and technology filters use explicit knowledge facets. `PUT /api/v1/knowledge/{item_id}/facets` sets those facets.
+
+`POST /api/v1/knowledge/{item_id}/embeddings` chunks and embeds approved knowledge only. It returns HTTP 503 when no provider is configured/registered; no provider is included by default, so no metered API calls occur. Editing approved content or facets returns the item to `pending_review` and deletes its old chunks/embeddings.

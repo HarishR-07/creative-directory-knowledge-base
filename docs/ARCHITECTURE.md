@@ -65,8 +65,8 @@ Sources and manual entries flow through validation and normalization into draft 
 1. Foundation and architecture (this stage).
 2. PostgreSQL models/migrations, knowledge/source CRUD, dashboard, imports/exports.
 3. Structured design and technology catalogues with sourced starter records.
-4. Safe ingestion, AI-assisted drafts, duplicate/conflict checks, review and audit.
-5. pgvector embeddings, filtered retrieval, and evaluation.
+4. Safe ingestion, AI-assisted drafts, duplicate/conflict checks, review and audit (manual-text ingestion slice is implemented; URL fetching and AI drafts remain pending).
+5. pgvector embeddings, filtered retrieval, and evaluation (provider-neutral foundation and local test path are implemented; provider/PostgreSQL validation remains pending).
 6. Security review, tests, documentation completion, and deployment preparation.
 
-No later-stage implementation is included in this foundation.
+Stages 4 and 5 are in progress as tracked in `DEVELOPMENT_PROGRESS.md`; Stage 6 has not started.
