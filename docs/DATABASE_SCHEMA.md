@@ -34,6 +34,8 @@ Typography pairings, layout patterns, UX patterns, brand patterns, motion/3D pat
 
 The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Stage 4 adds `source_versions`, `ingestion_jobs`, and `audit_logs`; Stage 5 adds `knowledge_facets`, `knowledge_chunks`, and provider-aware `embeddings`. PostgreSQL uses pgvector's `VECTOR` type; local SQLite uses JSON for vectors. Current color palette fixtures intentionally contain no invented swatches.
 
+Migration `0007_source_research_metadata` adds nullable source licence, repository revision, and last-verified date fields plus JSON research metadata. It also adds technology `research_data` JSON for source-backed capability notes and trade-offs while the catalogue evolves. Motion remains `design_intelligence_records` with `domain=motion_pattern`; variable fields stay in `record_data`, avoiding a premature dedicated table. Dashboard filters use category and technology fields in this payload; review decisions are recorded in `audit_logs`.
+
 ## Integrity and review
 
 - UUID primary keys; foreign keys with deliberate delete behavior.

@@ -1,7 +1,7 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import DateTime, Float, ForeignKey, JSON, String, Text, UniqueConstraint
+from sqlalchemy import Date, DateTime, Float, ForeignKey, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -21,6 +21,10 @@ class Source(Base):
     url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     source_type: Mapped[str] = mapped_column(String(64), default="other")
     usage_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    license: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    repository_revision: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    last_verified_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    research_metadata: Mapped[dict | None] = mapped_column(JSON, default=dict, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     knowledge_items: Mapped[list["KnowledgeItem"]] = relationship(back_populates="source")
 
@@ -152,6 +156,7 @@ class Technology(Base):
     official_documentation_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     review_status: Mapped[str] = mapped_column(String(32), default="pending_research", index=True)
     source_id: Mapped[str | None] = mapped_column(ForeignKey("sources.id", ondelete="SET NULL"), nullable=True)
+    research_data: Mapped[dict | None] = mapped_column(JSON, default=dict, nullable=True)
 
 
 class IndustryProfile(Base):

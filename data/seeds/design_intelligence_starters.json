@@ -3,56 +3,1081 @@
   "review_status": "pending_review",
   "note": "Each entry now has a short, sourced research note or an explicitly labeled internal taxonomy definition/hypothesis. Pending review means a human still needs to approve and, where relevant, tailor the claim. Color harmony is a design heuristic, not an accessibility or universal aesthetic rule.",
   "records": [
-    {"domain":"colour_relationship","title":"Complementary colours","record_data":{"summary":"A color-wheel scheme places a base hue opposite its complement. This is a construction rule for exploring palettes, not evidence that the resulting pair is balanced or suitable for a brand.","evidence_type":"design_heuristic","limitations":"Check the actual colors, contrast, use, and cultural context; hue opposition alone does not establish accessibility or harmony.","source_urls":["https://helpx.adobe.com/content/dam/help/en/pdf/illustrator_reference.pdf#page=225"]}},
-    {"domain":"colour_relationship","title":"Analogous colours","record_data":{"summary":"An analogous scheme selects neighboring hues on a color wheel. The spacing and number of hues are design choices rather than a universal formula.","evidence_type":"design_heuristic","limitations":"Evaluate the actual palette and its context; adjacent hues can still produce weak contrast.","source_urls":["https://helpx.adobe.com/content/dam/help/en/pdf/after_effects_reference.pdf#page=65"]}},
-    {"domain":"colour_relationship","title":"Triadic colours","record_data":{"summary":"A triadic scheme selects three hues distributed around a color wheel. It is a palette-generation method, not a rule for assigning equal visual weight.","evidence_type":"design_heuristic","limitations":"Check contrast and hierarchy separately; a three-hue scheme can be visually busy or inappropriate for a given brand.","source_urls":["https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46"]}},
-    {"domain":"colour_relationship","title":"Split-complementary colours","record_data":{"summary":"A split-complementary scheme uses a base hue and hues adjacent to its opposite on a color wheel. Treat this as a palette exploration method.","evidence_type":"design_heuristic","limitations":"Exact offsets vary among color tools and models; test the resulting colors rather than assuming they harmonize.","source_urls":["https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46"]}},
-    {"domain":"colour_relationship","title":"Tetradic colours","record_data":{"summary":"A tetradic scheme selects four hues arranged as two complementary pairs on a color wheel. The scheme identifies relationships, not how the colors should be distributed in a design.","evidence_type":"design_heuristic","limitations":"Use the actual foreground/background pairs for contrast checks and choose roles contextually.","source_urls":["https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46"]}},
-    {"domain":"colour_relationship","title":"Monochromatic colours","record_data":{"summary":"A monochromatic scheme varies values of a selected hue; palette tools may vary saturation or brightness as well. It describes a construction approach, not a guarantee of sufficient contrast.","evidence_type":"design_heuristic","limitations":"Measure each intended text and interface color pair independently.","source_urls":["https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46","https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Color_values"]}},
-    {"domain":"colour_system","title":"Semantic website colour roles","record_data":{"summary":"Represent color by interface role (for example text, surface, border, action, or status) separately from its literal color value. This data model lets themes change values while preserving intended roles.","evidence_type":"implementation_guidance","limitations":"Role names do not prove contrast, meaning, or cultural suitability; validate actual pairs and never use color as the only signal.","source_urls":["https://m3.material.io/","https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html","https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"]}},
-    {"domain":"colour_accessibility","title":"WCAG contrast criteria","record_data":{"summary":"WCAG 2.2 SC 1.4.3 requires 4.5:1 for normal text and 3:1 for large text, with stated exceptions. Its contrast ratio uses relative luminance; calculate it deterministically from the rendered foreground/background colors.","evidence_type":"standard","limitations":"A ratio alone is not a full conformance result. Apply the exact criterion, text-size definition, exceptions, and expected presentation context.","source_urls":["https://www.w3.org/TR/WCAG22/#contrast-minimum","https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"]}},
-    {"domain":"colour_accessibility","title":"Colour-independent communication","record_data":{"summary":"WCAG 2.2 SC 1.4.1 says color must not be the only visual means of conveying information, indicating an action, prompting a response, or distinguishing an element. Pair color with another cue such as text, shape, or pattern where meaning depends on it.","evidence_type":"standard","limitations":"This criterion addresses color perception; other accessibility requirements may also apply to the same content.","source_urls":["https://www.w3.org/TR/WCAG22/#use-of-color","https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"]}},
-    {"domain":"typography","title":"Serif classification","record_data":{"summary":"A serif classification identifies typefaces whose letterforms include finishing strokes on relevant glyphs. Use classification as searchable metadata, not as a prediction of tone or readability.","evidence_type":"taxonomy_definition","limitations":"Classification systems and individual designs vary; assess the actual family, script coverage, size, and use.","source_urls":["https://fonts.google.com/knowledge","https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md"]}},
-    {"domain":"typography","title":"Sans-serif classification","record_data":{"summary":"A sans-serif classification identifies typefaces without the serif finishing strokes characteristic of serif forms. Google Fonts treats classification as a starting point; families within one class can still look quite different.","evidence_type":"taxonomy_definition","limitations":"Do not infer readability, personality, or suitability from this class alone.","source_urls":["https://fonts.google.com/knowledge","https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md"]}},
-    {"domain":"typography","title":"Monospace classification","record_data":{"summary":"A monospace classification describes type where glyphs occupy equal advance widths in the relevant layout. Record it as a type characteristic, not a universal recommendation for code or body text.","evidence_type":"taxonomy_definition","limitations":"Check font metrics, glyph coverage, legibility, and the actual reading context.","source_urls":["https://fonts.google.com/knowledge","https://developer.mozilla.org/en-US/docs/Web/CSS/font-family"]}},
-    {"domain":"typography","title":"Display classification","record_data":{"summary":"Display is a use-oriented classification for typefaces designed or selected to attract attention at prominent sizes. It is not a guarantee that a face works at small sizes.","evidence_type":"taxonomy_definition","limitations":"Check actual legibility, language coverage, weight, and use at the intended size.","source_urls":["https://fonts.google.com/knowledge","https://googlefonts.github.io/gf-guide/metadata.html"]}},
-    {"domain":"typography","title":"Script classification","record_data":{"summary":"Script is a broad classification for typefaces that emulate or derive from handwritten or calligraphic forms. Record the specific family and intended use because the category is broad.","evidence_type":"taxonomy_definition","limitations":"Do not assume script type is suitable for long passages or that all scripts share the same legibility characteristics.","source_urls":["https://fonts.google.com/knowledge","https://googlefonts.github.io/gf-guide/metadata.html"]}},
-    {"domain":"typography","title":"Heading and body font pairings","record_data":{"summary":"Pairing is a design decision about how two families work together across hierarchy, character, language coverage, and sizes. Google Fonts material describes pairing methods but does not establish one universally correct combination.","evidence_type":"contextual_guidance","limitations":"Do not seed a pairing as recommended without checking the actual font files, language glyphs, readability, licence, and brand context.","source_urls":["https://fonts.google.com/knowledge","https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md","https://developer.apple.com/design/human-interface-guidelines/typography"]}},
-    {"domain":"typography","title":"Responsive type hierarchy","record_data":{"summary":"A responsive type hierarchy preserves meaningful distinctions while text and layout adapt to viewport and user text-size settings. Apple advises keeping hierarchy and legibility when people scale text.","evidence_type":"official_guidance","limitations":"Test real font sizes, zoom, long content, and narrow layouts; a fluid scale alone does not establish accessibility.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/typography","https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"]}},
-    {"domain":"layout_pattern","title":"Hero section","record_data":{"summary":"Internal pattern definition: an opening page region that introduces the page or product and may include a heading, supporting content, media, and an action.","evidence_type":"internal_taxonomy_definition","limitations":"Elements and prominence should follow user goals; this name does not imply a required pattern or conversion effect.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Split-screen layout","record_data":{"summary":"Internal pattern definition: a region divided into two coordinated areas, often for content and media or two related choices.","evidence_type":"internal_taxonomy_definition","limitations":"Check reading order, narrow-screen stacking, and whether both areas have clear priority.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout","https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"]}},
-    {"domain":"layout_pattern","title":"Editorial layout","record_data":{"summary":"Internal pattern definition: a content-led composition that organizes long-form text and supporting media using typographic hierarchy and page rhythm.","evidence_type":"internal_taxonomy_definition","limitations":"No single editorial grid is implied; verify reading order, line length in context, zoom, and reflow.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/typography","https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"]}},
-    {"domain":"layout_pattern","title":"Asymmetric grid","record_data":{"summary":"Internal pattern definition: a grid whose tracks or content areas have unequal dimensions or placement while retaining an underlying alignment system.","evidence_type":"internal_taxonomy_definition","limitations":"Check visual order against DOM/reading order and ensure content remains understandable at zoom and small widths.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout","https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"]}},
-    {"domain":"layout_pattern","title":"Bento grid","record_data":{"summary":"Internal pattern label for a card grid with varied card sizes and grouped content. It is a descriptive label, not a standard with one canonical geometry.","evidence_type":"internal_taxonomy_definition","limitations":"Evaluate grouping, scanning order, keyboard flow, and responsive reflow; avoid assuming visual novelty improves usability.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout","https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"]}},
-    {"domain":"layout_pattern","title":"Product grid","record_data":{"summary":"Internal pattern definition: a repeated collection of product summaries arranged in rows or columns, usually linking to product details.","evidence_type":"internal_taxonomy_definition","limitations":"Record sorting/filtering, item names, prices, availability, and keyboard behavior only after observing a specific implementation.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Feature section","record_data":{"summary":"Internal pattern definition: a section that explains one or more product or service capabilities, often with supporting evidence or media.","evidence_type":"internal_taxonomy_definition","limitations":"The content structure should reflect verified product facts; the pattern itself does not prove user benefit.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Testimonial section","record_data":{"summary":"Internal pattern definition: a section presenting attributed customer statements or other testimonial material.","evidence_type":"internal_taxonomy_definition","limitations":"Verify attribution, permission, and accuracy; do not infer broad product outcomes from selected testimonials.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Pricing section","record_data":{"summary":"Internal pattern definition: a section that presents prices, plans, or cost-related options for comparison or selection.","evidence_type":"internal_taxonomy_definition","limitations":"Ensure actual terms, billing intervals, inclusions, and eligibility are accurate and clear; do not imply pricing conventions are universal.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Navigation system","record_data":{"summary":"Internal pattern definition: controls and information that let people move between destinations and understand where they are in a site or application.","evidence_type":"internal_taxonomy_definition","limitations":"Test labels, keyboard operation, focus, and information architecture; navigation needs depend on the product and content.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html","https://developer.apple.com/design/human-interface-guidelines/"]}},
-    {"domain":"layout_pattern","title":"Footer structure","record_data":{"summary":"Internal pattern definition: a page region near the end of content that may contain secondary navigation, organization details, or legal links.","evidence_type":"internal_taxonomy_definition","limitations":"Do not treat the footer as a substitute for needed primary navigation or required disclosures.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Storytelling section","record_data":{"summary":"Internal pattern definition: a sequence of content blocks arranged to communicate a narrative or progression.","evidence_type":"internal_taxonomy_definition","limitations":"Narrative order should remain understandable without motion, color-only cues, or visual position alone.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html","https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"]}},
-    {"domain":"layout_pattern","title":"Portfolio layout","record_data":{"summary":"Internal pattern definition: a collection of selected work with entry points to individual projects or case studies.","evidence_type":"internal_taxonomy_definition","limitations":"Record only observed content and interactions; do not assume a portfolio proves outcomes, ownership, or accessibility.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Product detail layout","record_data":{"summary":"Internal pattern definition: a page centered on one product, its attributes, media, options, and available actions.","evidence_type":"internal_taxonomy_definition","limitations":"The required fields and sequence depend on the product; verify factual claims and accessible control behavior.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout","https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"]}},
-    {"domain":"layout_pattern","title":"Landing-page structure","record_data":{"summary":"Internal pattern definition: a focused page organized around a particular audience task, offer, or campaign.","evidence_type":"internal_taxonomy_definition","limitations":"Do not assume one CTA or a fixed section sequence is appropriate; assess audience intent and content evidence.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"layout_pattern","title":"Ecommerce structure","record_data":{"summary":"Internal pattern definition: connected discovery, product-detail, selection, cart, and transaction content for an online purchase flow.","evidence_type":"internal_taxonomy_definition","limitations":"This is a broad taxonomy label. Evaluate the real flow for keyboard access, labels, status feedback, and truthful transaction terms.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html","https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html","https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"]}},
-    {"domain":"ux_principle","title":"Information architecture","record_data":{"summary":"Organize content, labels, and relationships so people can locate and understand information needed for their tasks. The specific structure should be derived from the product’s content and users.","evidence_type":"contextual_guidance","limitations":"This record does not prescribe a universal navigation tree; validate labels and task paths with the intended audience.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/","https://m3.material.io/"]}},
-    {"domain":"ux_principle","title":"Navigation and wayfinding","record_data":{"summary":"Navigation gives people routes among destinations; wayfinding also communicates location and available next steps. All navigation functionality must be operable through a keyboard interface under WCAG 2.1.1.","evidence_type":"official_guidance_and_standard","limitations":"WCAG keyboard support is one conformance requirement, not a full usability evaluation.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html","https://developer.apple.com/design/human-interface-guidelines/"]}},
-    {"domain":"ux_principle","title":"User journeys","record_data":{"summary":"A journey is a model of steps and touchpoints a person may take toward a goal. Store it as a scenario tied to a defined audience and evidence, not as a universal path.","evidence_type":"research_method","limitations":"A journey map is a hypothesis unless validated with research or observed behavior; do not treat it as a standard.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/design-principles/"]}},
-    {"domain":"ux_principle","title":"Visual hierarchy","record_data":{"summary":"Visual hierarchy is an authored organization of relative prominence among content and controls. Treat claims about what users notice or understand as hypotheses that need evaluation.","evidence_type":"design_hypothesis","limitations":"No specific color, size, or position guarantees attention or comprehension for all audiences.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/typography","https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"ux_principle","title":"Cognitive load","record_data":{"summary":"Use this topic to document demands a particular interface places on memory, attention, and decision-making. Recommendations should point to observed task evidence or cited research.","evidence_type":"research_topic","limitations":"Do not assign a cognitive-load score or claim a design reduces load without a defined method and evidence.","source_urls":["https://developer.apple.com/design/human-interface-guidelines/design-principles/"]}},
-    {"domain":"ux_principle","title":"Form design and validation","record_data":{"summary":"WCAG 2.2 SC 3.3.2 requires labels or instructions when content requires user input. Error identification, suggestions, and status feedback have separate criteria and should be recorded separately.","evidence_type":"standard","limitations":"A visible label alone does not prove a form is understandable or fully conformant; inspect names, errors, keyboard flow, and status announcements.","source_urls":["https://www.w3.org/TR/WCAG22/#labels-or-instructions","https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html","https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"]}},
-    {"domain":"ux_principle","title":"Mobile usability","record_data":{"summary":"Evaluate tasks on narrow viewports and touch-capable devices, including content reflow and access to controls. WCAG 2.2 reflow sets a specific test condition at 320 CSS pixels for vertically scrolling content, subject to exceptions.","evidence_type":"standard_and_evaluation_scope","limitations":"Mobile usability is broader than viewport width; test content, input methods, orientation, and device-specific behavior.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/reflow.html","https://developer.apple.com/design/human-interface-guidelines/layout"]}},
-    {"domain":"accessibility","title":"Keyboard access","record_data":{"summary":"WCAG 2.2 SC 2.1.1 requires all functionality to be operable through a keyboard interface without requiring timed keystrokes, except where the underlying function depends on movement path.","evidence_type":"standard","limitations":"Also check no keyboard trap, focus order, and visible focus; this single criterion is not a complete keyboard audit.","source_urls":["https://www.w3.org/TR/WCAG22/#keyboard","https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"]}},
-    {"domain":"accessibility","title":"Screen-reader semantics","record_data":{"summary":"WCAG 2.2 SC 4.1.2 requires names and roles to be programmatically determinable and user-settable states/properties/values to be exposed and updated for applicable UI components. Prefer native semantic HTML when it provides the needed behavior.","evidence_type":"standard","limitations":"Passing this criterion does not prove the whole experience works with a screen reader; test meaningful reading order and interactions as well.","source_urls":["https://www.w3.org/TR/WCAG22/#name-role-value","https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"]}},
-    {"domain":"accessibility","title":"Reduced motion preferences","record_data":{"summary":"The CSS `prefers-reduced-motion` feature detects a user preference to minimize non-essential motion. WCAG 2.2 SC 2.3.3 is Level AAA and covers disabling interaction-triggered motion unless essential; automatic movement also has separate criteria.","evidence_type":"standard_and_platform_capability","limitations":"Do not claim every motion effect is covered by one criterion. Preserve information/function while reducing or replacing non-essential motion.","source_urls":["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion","https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html","https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"]}},
-    {"domain":"accessibility","title":"Responsive reflow","record_data":{"summary":"WCAG 2.2 SC 1.4.10 requires content to be presentable without loss of information/functionality and without two-dimensional scrolling at a width equivalent to 320 CSS pixels for vertically scrolling content, with defined exceptions.","evidence_type":"standard","limitations":"Apply exceptions only to the parts that require two-dimensional layout; test the rest of the page and preserve functionality.","source_urls":["https://www.w3.org/TR/WCAG22/#reflow","https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"]}},
-    {"domain":"brand_pattern","title":"Brand personality and visual direction","record_data":{"summary":"Store the desired brand traits as owner- or research-supplied inputs, then record visual approaches as hypotheses linked to audience and context. This record makes no universal mapping from a trait to a color, font, or layout.","evidence_type":"contextual_design_hypothesis","limitations":"Validate with the brand owner and intended audience; do not encode personality associations as scientific facts.","source_urls":[]}},
-    {"domain":"brand_pattern","title":"Brand storytelling","record_data":{"summary":"Record the brand’s verified narrative, evidence, and audience relevance separately from visual presentation ideas. The sequence and claims should be specific to the organization.","evidence_type":"contextual_content_framework","limitations":"Do not invent origin stories, impact claims, or customer outcomes; attribute factual statements to approved sources.","source_urls":[]}},
-    {"domain":"brand_pattern","title":"Photography and art direction","record_data":{"summary":"Describe image subject, framing, lighting, treatment, and intended context as a brief or observation tied to a particular brand. Keep factual observations separate from creative proposals.","evidence_type":"creative_brief_template","limitations":"Do not infer audience response or brand authenticity without evidence; verify rights and accessibility text alternatives for selected assets.","source_urls":[]}},
-    {"domain":"brand_pattern","title":"Illustration direction","record_data":{"summary":"Record illustration purpose, visual approach, medium, and usage constraints for a specific project. Treat style recommendations as creative hypotheses.","evidence_type":"creative_brief_template","limitations":"Check consistency, representation, rights, and whether the illustration communicates information that also needs a text equivalent.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"]}},
-    {"domain":"brand_pattern","title":"Contextual colour associations","record_data":{"summary":"Store color associations only as attributed observations or hypotheses with cultural, audience, and situational context. No universal color-to-emotion claim is asserted here.","evidence_type":"contextual_hypothesis","limitations":"Do not convert a survey, trend, or one culture’s convention into a universal rule; accessibility is evaluated separately from symbolism.","source_urls":["https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html","https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"]}},
-    {"domain":"motion_pattern","title":"Motion and interaction pattern","record_data":{"summary":"Describe the trigger, purpose, start/end states, duration, and user control for a specific motion pattern. Check reduced-motion preferences and whether movement is essential to the information or function.","evidence_type":"implementation_and_accessibility_guidance","limitations":"Avoid claiming motion improves engagement without measured evidence; review WCAG criteria for interaction-triggered and automatically moving content separately.","source_urls":["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion","https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html","https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"]}},
-    {"domain":"three_d_pattern","title":"3D experience suitability","record_data":{"summary":"Treat 3D as an option to evaluate against the task: does depth or manipulation add necessary information or interaction? Record a 2D alternative, device/performance constraints, keyboard/accessibility approach, and reduced-motion behavior before recommending it.","evidence_type":"decision_framework","limitations":"No blanket recommendation is made. The topic itself contains no benchmark or evidence that 3D improves conversion or comprehension.","source_urls":["https://threejs.org/docs/","https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"]}},
-    {"domain":"design_reference","title":"Manually reviewed website example","record_data":{"summary":"Capture the site name, URL, review date, source, industry (if verified), and original observations. Mark responsive, accessibility, and performance observations only when those properties were actually checked.","evidence_type":"curated_observation_template","limitations":"Visual appeal is not proof of accessibility, usability, technical quality, or permission to reuse assets. Do not copy protected designs or screenshots.","source_urls":["https://www.awwwards.com/","https://land-book.com/","https://mobbin.com/","https://webflow.com/made-in-webflow","https://www.behance.net/"]}}
+    {
+      "domain": "colour_relationship",
+      "title": "Complementary colours",
+      "record_data": {
+        "summary": "A color-wheel scheme places a base hue opposite its complement. This is a construction rule for exploring palettes, not evidence that the resulting pair is balanced or suitable for a brand.",
+        "evidence_type": "design_heuristic",
+        "limitations": "Check the actual colors, contrast, use, and cultural context; hue opposition alone does not establish accessibility or harmony.",
+        "source_urls": [
+          "https://helpx.adobe.com/content/dam/help/en/pdf/illustrator_reference.pdf#page=225"
+        ]
+      }
+    },
+    {
+      "domain": "colour_relationship",
+      "title": "Analogous colours",
+      "record_data": {
+        "summary": "An analogous scheme selects neighboring hues on a color wheel. The spacing and number of hues are design choices rather than a universal formula.",
+        "evidence_type": "design_heuristic",
+        "limitations": "Evaluate the actual palette and its context; adjacent hues can still produce weak contrast.",
+        "source_urls": [
+          "https://helpx.adobe.com/content/dam/help/en/pdf/after_effects_reference.pdf#page=65"
+        ]
+      }
+    },
+    {
+      "domain": "colour_relationship",
+      "title": "Triadic colours",
+      "record_data": {
+        "summary": "A triadic scheme selects three hues distributed around a color wheel. It is a palette-generation method, not a rule for assigning equal visual weight.",
+        "evidence_type": "design_heuristic",
+        "limitations": "Check contrast and hierarchy separately; a three-hue scheme can be visually busy or inappropriate for a given brand.",
+        "source_urls": [
+          "https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46"
+        ]
+      }
+    },
+    {
+      "domain": "colour_relationship",
+      "title": "Split-complementary colours",
+      "record_data": {
+        "summary": "A split-complementary scheme uses a base hue and hues adjacent to its opposite on a color wheel. Treat this as a palette exploration method.",
+        "evidence_type": "design_heuristic",
+        "limitations": "Exact offsets vary among color tools and models; test the resulting colors rather than assuming they harmonize.",
+        "source_urls": [
+          "https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46"
+        ]
+      }
+    },
+    {
+      "domain": "colour_relationship",
+      "title": "Tetradic colours",
+      "record_data": {
+        "summary": "A tetradic scheme selects four hues arranged as two complementary pairs on a color wheel. The scheme identifies relationships, not how the colors should be distributed in a design.",
+        "evidence_type": "design_heuristic",
+        "limitations": "Use the actual foreground/background pairs for contrast checks and choose roles contextually.",
+        "source_urls": [
+          "https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46"
+        ]
+      }
+    },
+    {
+      "domain": "colour_relationship",
+      "title": "Monochromatic colours",
+      "record_data": {
+        "summary": "A monochromatic scheme varies values of a selected hue; palette tools may vary saturation or brightness as well. It describes a construction approach, not a guarantee of sufficient contrast.",
+        "evidence_type": "design_heuristic",
+        "limitations": "Measure each intended text and interface color pair independently.",
+        "source_urls": [
+          "https://helpx.adobe.com/content/dam/help/en/pdf/photoshop_reference.pdf#page=46",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Color_values"
+        ]
+      }
+    },
+    {
+      "domain": "colour_system",
+      "title": "Semantic website colour roles",
+      "record_data": {
+        "summary": "Represent color by interface role (for example text, surface, border, action, or status) separately from its literal color value. This data model lets themes change values while preserving intended roles.",
+        "evidence_type": "implementation_guidance",
+        "limitations": "Role names do not prove contrast, meaning, or cultural suitability; validate actual pairs and never use color as the only signal.",
+        "source_urls": [
+          "https://m3.material.io/",
+          "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+        ]
+      }
+    },
+    {
+      "domain": "colour_accessibility",
+      "title": "WCAG contrast criteria",
+      "record_data": {
+        "summary": "WCAG 2.2 SC 1.4.3 requires 4.5:1 for normal text and 3:1 for large text, with stated exceptions. Its contrast ratio uses relative luminance; calculate it deterministically from the rendered foreground/background colors.",
+        "evidence_type": "standard",
+        "limitations": "A ratio alone is not a full conformance result. Apply the exact criterion, text-size definition, exceptions, and expected presentation context.",
+        "source_urls": [
+          "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+          "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        ]
+      }
+    },
+    {
+      "domain": "colour_accessibility",
+      "title": "Colour-independent communication",
+      "record_data": {
+        "summary": "WCAG 2.2 SC 1.4.1 says color must not be the only visual means of conveying information, indicating an action, prompting a response, or distinguishing an element. Pair color with another cue such as text, shape, or pattern where meaning depends on it.",
+        "evidence_type": "standard",
+        "limitations": "This criterion addresses color perception; other accessibility requirements may also apply to the same content.",
+        "source_urls": [
+          "https://www.w3.org/TR/WCAG22/#use-of-color",
+          "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Serif classification",
+      "record_data": {
+        "summary": "A serif classification identifies typefaces whose letterforms include finishing strokes on relevant glyphs. Use classification as searchable metadata, not as a prediction of tone or readability.",
+        "evidence_type": "taxonomy_definition",
+        "limitations": "Classification systems and individual designs vary; assess the actual family, script coverage, size, and use.",
+        "source_urls": [
+          "https://fonts.google.com/knowledge",
+          "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Sans-serif classification",
+      "record_data": {
+        "summary": "A sans-serif classification identifies typefaces without the serif finishing strokes characteristic of serif forms. Google Fonts treats classification as a starting point; families within one class can still look quite different.",
+        "evidence_type": "taxonomy_definition",
+        "limitations": "Do not infer readability, personality, or suitability from this class alone.",
+        "source_urls": [
+          "https://fonts.google.com/knowledge",
+          "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Monospace classification",
+      "record_data": {
+        "summary": "A monospace classification describes type where glyphs occupy equal advance widths in the relevant layout. Record it as a type characteristic, not a universal recommendation for code or body text.",
+        "evidence_type": "taxonomy_definition",
+        "limitations": "Check font metrics, glyph coverage, legibility, and the actual reading context.",
+        "source_urls": [
+          "https://fonts.google.com/knowledge",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/font-family"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Display classification",
+      "record_data": {
+        "summary": "Display is a use-oriented classification for typefaces designed or selected to attract attention at prominent sizes. It is not a guarantee that a face works at small sizes.",
+        "evidence_type": "taxonomy_definition",
+        "limitations": "Check actual legibility, language coverage, weight, and use at the intended size.",
+        "source_urls": [
+          "https://fonts.google.com/knowledge",
+          "https://googlefonts.github.io/gf-guide/metadata.html"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Script classification",
+      "record_data": {
+        "summary": "Script is a broad classification for typefaces that emulate or derive from handwritten or calligraphic forms. Record the specific family and intended use because the category is broad.",
+        "evidence_type": "taxonomy_definition",
+        "limitations": "Do not assume script type is suitable for long passages or that all scripts share the same legibility characteristics.",
+        "source_urls": [
+          "https://fonts.google.com/knowledge",
+          "https://googlefonts.github.io/gf-guide/metadata.html"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Heading and body font pairings",
+      "record_data": {
+        "summary": "Pairing is a design decision about how two families work together across hierarchy, character, language coverage, and sizes. Google Fonts material describes pairing methods but does not establish one universally correct combination.",
+        "evidence_type": "contextual_guidance",
+        "limitations": "Do not seed a pairing as recommended without checking the actual font files, language glyphs, readability, licence, and brand context.",
+        "source_urls": [
+          "https://fonts.google.com/knowledge",
+          "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md",
+          "https://developer.apple.com/design/human-interface-guidelines/typography"
+        ]
+      }
+    },
+    {
+      "domain": "typography",
+      "title": "Responsive type hierarchy",
+      "record_data": {
+        "summary": "A responsive type hierarchy preserves meaningful distinctions while text and layout adapt to viewport and user text-size settings. Apple advises keeping hierarchy and legibility when people scale text.",
+        "evidence_type": "official_guidance",
+        "limitations": "Test real font sizes, zoom, long content, and narrow layouts; a fluid scale alone does not establish accessibility.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/typography",
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Hero section",
+      "record_data": {
+        "summary": "Internal pattern definition: an opening page region that introduces the page or product and may include a heading, supporting content, media, and an action.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Elements and prominence should follow user goals; this name does not imply a required pattern or conversion effect.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Split-screen layout",
+      "record_data": {
+        "summary": "Internal pattern definition: a region divided into two coordinated areas, often for content and media or two related choices.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Check reading order, narrow-screen stacking, and whether both areas have clear priority.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout",
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Editorial layout",
+      "record_data": {
+        "summary": "Internal pattern definition: a content-led composition that organizes long-form text and supporting media using typographic hierarchy and page rhythm.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "No single editorial grid is implied; verify reading order, line length in context, zoom, and reflow.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/typography",
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Asymmetric grid",
+      "record_data": {
+        "summary": "Internal pattern definition: a grid whose tracks or content areas have unequal dimensions or placement while retaining an underlying alignment system.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Check visual order against DOM/reading order and ensure content remains understandable at zoom and small widths.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout",
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Bento grid",
+      "record_data": {
+        "summary": "Internal pattern label for a card grid with varied card sizes and grouped content. It is a descriptive label, not a standard with one canonical geometry.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Evaluate grouping, scanning order, keyboard flow, and responsive reflow; avoid assuming visual novelty improves usability.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout",
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Product grid",
+      "record_data": {
+        "summary": "Internal pattern definition: a repeated collection of product summaries arranged in rows or columns, usually linking to product details.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Record sorting/filtering, item names, prices, availability, and keyboard behavior only after observing a specific implementation.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Feature section",
+      "record_data": {
+        "summary": "Internal pattern definition: a section that explains one or more product or service capabilities, often with supporting evidence or media.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "The content structure should reflect verified product facts; the pattern itself does not prove user benefit.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Testimonial section",
+      "record_data": {
+        "summary": "Internal pattern definition: a section presenting attributed customer statements or other testimonial material.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Verify attribution, permission, and accuracy; do not infer broad product outcomes from selected testimonials.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Pricing section",
+      "record_data": {
+        "summary": "Internal pattern definition: a section that presents prices, plans, or cost-related options for comparison or selection.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Ensure actual terms, billing intervals, inclusions, and eligibility are accurate and clear; do not imply pricing conventions are universal.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Navigation system",
+      "record_data": {
+        "summary": "Internal pattern definition: controls and information that let people move between destinations and understand where they are in a site or application.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Test labels, keyboard operation, focus, and information architecture; navigation needs depend on the product and content.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+          "https://developer.apple.com/design/human-interface-guidelines/"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Footer structure",
+      "record_data": {
+        "summary": "Internal pattern definition: a page region near the end of content that may contain secondary navigation, organization details, or legal links.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Do not treat the footer as a substitute for needed primary navigation or required disclosures.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Storytelling section",
+      "record_data": {
+        "summary": "Internal pattern definition: a sequence of content blocks arranged to communicate a narrative or progression.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Narrative order should remain understandable without motion, color-only cues, or visual position alone.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Portfolio layout",
+      "record_data": {
+        "summary": "Internal pattern definition: a collection of selected work with entry points to individual projects or case studies.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Record only observed content and interactions; do not assume a portfolio proves outcomes, ownership, or accessibility.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Product detail layout",
+      "record_data": {
+        "summary": "Internal pattern definition: a page centered on one product, its attributes, media, options, and available actions.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "The required fields and sequence depend on the product; verify factual claims and accessible control behavior.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout",
+          "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Landing-page structure",
+      "record_data": {
+        "summary": "Internal pattern definition: a focused page organized around a particular audience task, offer, or campaign.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "Do not assume one CTA or a fixed section sequence is appropriate; assess audience intent and content evidence.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "layout_pattern",
+      "title": "Ecommerce structure",
+      "record_data": {
+        "summary": "Internal pattern definition: connected discovery, product-detail, selection, cart, and transaction content for an online purchase flow.",
+        "evidence_type": "internal_taxonomy_definition",
+        "limitations": "This is a broad taxonomy label. Evaluate the real flow for keyboard access, labels, status feedback, and truthful transaction terms.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "Information architecture",
+      "record_data": {
+        "summary": "Organize content, labels, and relationships so people can locate and understand information needed for their tasks. The specific structure should be derived from the product’s content and users.",
+        "evidence_type": "contextual_guidance",
+        "limitations": "This record does not prescribe a universal navigation tree; validate labels and task paths with the intended audience.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/",
+          "https://m3.material.io/"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "Navigation and wayfinding",
+      "record_data": {
+        "summary": "Navigation gives people routes among destinations; wayfinding also communicates location and available next steps. All navigation functionality must be operable through a keyboard interface under WCAG 2.1.1.",
+        "evidence_type": "official_guidance_and_standard",
+        "limitations": "WCAG keyboard support is one conformance requirement, not a full usability evaluation.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+          "https://developer.apple.com/design/human-interface-guidelines/"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "User journeys",
+      "record_data": {
+        "summary": "A journey is a model of steps and touchpoints a person may take toward a goal. Store it as a scenario tied to a defined audience and evidence, not as a universal path.",
+        "evidence_type": "research_method",
+        "limitations": "A journey map is a hypothesis unless validated with research or observed behavior; do not treat it as a standard.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/design-principles/"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "Visual hierarchy",
+      "record_data": {
+        "summary": "Visual hierarchy is an authored organization of relative prominence among content and controls. Treat claims about what users notice or understand as hypotheses that need evaluation.",
+        "evidence_type": "design_hypothesis",
+        "limitations": "No specific color, size, or position guarantees attention or comprehension for all audiences.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/typography",
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "Cognitive load",
+      "record_data": {
+        "summary": "Use this topic to document demands a particular interface places on memory, attention, and decision-making. Recommendations should point to observed task evidence or cited research.",
+        "evidence_type": "research_topic",
+        "limitations": "Do not assign a cognitive-load score or claim a design reduces load without a defined method and evidence.",
+        "source_urls": [
+          "https://developer.apple.com/design/human-interface-guidelines/design-principles/"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "Form design and validation",
+      "record_data": {
+        "summary": "WCAG 2.2 SC 3.3.2 requires labels or instructions when content requires user input. Error identification, suggestions, and status feedback have separate criteria and should be recorded separately.",
+        "evidence_type": "standard",
+        "limitations": "A visible label alone does not prove a form is understandable or fully conformant; inspect names, errors, keyboard flow, and status announcements.",
+        "source_urls": [
+          "https://www.w3.org/TR/WCAG22/#labels-or-instructions",
+          "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        ]
+      }
+    },
+    {
+      "domain": "ux_principle",
+      "title": "Mobile usability",
+      "record_data": {
+        "summary": "Evaluate tasks on narrow viewports and touch-capable devices, including content reflow and access to controls. WCAG 2.2 reflow sets a specific test condition at 320 CSS pixels for vertically scrolling content, subject to exceptions.",
+        "evidence_type": "standard_and_evaluation_scope",
+        "limitations": "Mobile usability is broader than viewport width; test content, input methods, orientation, and device-specific behavior.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+          "https://developer.apple.com/design/human-interface-guidelines/layout"
+        ]
+      }
+    },
+    {
+      "domain": "accessibility",
+      "title": "Keyboard access",
+      "record_data": {
+        "summary": "WCAG 2.2 SC 2.1.1 requires all functionality to be operable through a keyboard interface without requiring timed keystrokes, except where the underlying function depends on movement path.",
+        "evidence_type": "standard",
+        "limitations": "Also check no keyboard trap, focus order, and visible focus; this single criterion is not a complete keyboard audit.",
+        "source_urls": [
+          "https://www.w3.org/TR/WCAG22/#keyboard",
+          "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+        ]
+      }
+    },
+    {
+      "domain": "accessibility",
+      "title": "Screen-reader semantics",
+      "record_data": {
+        "summary": "WCAG 2.2 SC 4.1.2 requires names and roles to be programmatically determinable and user-settable states/properties/values to be exposed and updated for applicable UI components. Prefer native semantic HTML when it provides the needed behavior.",
+        "evidence_type": "standard",
+        "limitations": "Passing this criterion does not prove the whole experience works with a screen reader; test meaningful reading order and interactions as well.",
+        "source_urls": [
+          "https://www.w3.org/TR/WCAG22/#name-role-value",
+          "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+        ]
+      }
+    },
+    {
+      "domain": "accessibility",
+      "title": "Reduced motion preferences",
+      "record_data": {
+        "summary": "The CSS `prefers-reduced-motion` feature detects a user preference to minimize non-essential motion. WCAG 2.2 SC 2.3.3 is Level AAA and covers disabling interaction-triggered motion unless essential; automatic movement also has separate criteria.",
+        "evidence_type": "standard_and_platform_capability",
+        "limitations": "Do not claim every motion effect is covered by one criterion. Preserve information/function while reducing or replacing non-essential motion.",
+        "source_urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+        ]
+      }
+    },
+    {
+      "domain": "accessibility",
+      "title": "Responsive reflow",
+      "record_data": {
+        "summary": "WCAG 2.2 SC 1.4.10 requires content to be presentable without loss of information/functionality and without two-dimensional scrolling at a width equivalent to 320 CSS pixels for vertically scrolling content, with defined exceptions.",
+        "evidence_type": "standard",
+        "limitations": "Apply exceptions only to the parts that require two-dimensional layout; test the rest of the page and preserve functionality.",
+        "source_urls": [
+          "https://www.w3.org/TR/WCAG22/#reflow",
+          "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+        ]
+      }
+    },
+    {
+      "domain": "brand_pattern",
+      "title": "Brand personality and visual direction",
+      "record_data": {
+        "summary": "Store the desired brand traits as owner- or research-supplied inputs, then record visual approaches as hypotheses linked to audience and context. This record makes no universal mapping from a trait to a color, font, or layout.",
+        "evidence_type": "contextual_design_hypothesis",
+        "limitations": "Validate with the brand owner and intended audience; do not encode personality associations as scientific facts.",
+        "source_urls": []
+      }
+    },
+    {
+      "domain": "brand_pattern",
+      "title": "Brand storytelling",
+      "record_data": {
+        "summary": "Record the brand’s verified narrative, evidence, and audience relevance separately from visual presentation ideas. The sequence and claims should be specific to the organization.",
+        "evidence_type": "contextual_content_framework",
+        "limitations": "Do not invent origin stories, impact claims, or customer outcomes; attribute factual statements to approved sources.",
+        "source_urls": []
+      }
+    },
+    {
+      "domain": "brand_pattern",
+      "title": "Photography and art direction",
+      "record_data": {
+        "summary": "Describe image subject, framing, lighting, treatment, and intended context as a brief or observation tied to a particular brand. Keep factual observations separate from creative proposals.",
+        "evidence_type": "creative_brief_template",
+        "limitations": "Do not infer audience response or brand authenticity without evidence; verify rights and accessibility text alternatives for selected assets.",
+        "source_urls": []
+      }
+    },
+    {
+      "domain": "brand_pattern",
+      "title": "Illustration direction",
+      "record_data": {
+        "summary": "Record illustration purpose, visual approach, medium, and usage constraints for a specific project. Treat style recommendations as creative hypotheses.",
+        "evidence_type": "creative_brief_template",
+        "limitations": "Check consistency, representation, rights, and whether the illustration communicates information that also needs a text equivalent.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+        ]
+      }
+    },
+    {
+      "domain": "brand_pattern",
+      "title": "Contextual colour associations",
+      "record_data": {
+        "summary": "Store color associations only as attributed observations or hypotheses with cultural, audience, and situational context. No universal color-to-emotion claim is asserted here.",
+        "evidence_type": "contextual_hypothesis",
+        "limitations": "Do not convert a survey, trend, or one culture’s convention into a universal rule; accessibility is evaluated separately from symbolism.",
+        "source_urls": [
+          "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+        ]
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Motion and interaction pattern",
+      "record_data": {
+        "summary": "Describe the trigger, purpose, start/end states, duration, and user control for a specific motion pattern. Check reduced-motion preferences and whether movement is essential to the information or function.",
+        "evidence_type": "implementation_and_accessibility_guidance",
+        "limitations": "Avoid claiming motion improves engagement without measured evidence; review WCAG criteria for interaction-triggered and automatically moving content separately.",
+        "source_urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+          "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+        ]
+      }
+    },
+    {
+      "domain": "three_d_pattern",
+      "title": "3D experience suitability",
+      "record_data": {
+        "summary": "Treat 3D as an option to evaluate against the task: does depth or manipulation add necessary information or interaction? Record a 2D alternative, device/performance constraints, keyboard/accessibility approach, and reduced-motion behavior before recommending it.",
+        "evidence_type": "decision_framework",
+        "limitations": "No blanket recommendation is made. The topic itself contains no benchmark or evidence that 3D improves conversion or comprehension.",
+        "source_urls": [
+          "https://threejs.org/docs/",
+          "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+        ]
+      }
+    },
+    {
+      "domain": "design_reference",
+      "title": "Manually reviewed website example",
+      "record_data": {
+        "summary": "Capture the site name, URL, review date, source, industry (if verified), and original observations. Mark responsive, accessibility, and performance observations only when those properties were actually checked.",
+        "evidence_type": "curated_observation_template",
+        "limitations": "Visual appeal is not proof of accessibility, usability, technical quality, or permission to reuse assets. Do not copy protected designs or screenshots.",
+        "source_urls": [
+          "https://www.awwwards.com/",
+          "https://land-book.com/",
+          "https://mobbin.com/",
+          "https://webflow.com/made-in-webflow",
+          "https://www.behance.net/"
+        ]
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Shared-element transition",
+      "record_data": {
+        "summary": "Carry a visual element identity between related states. Cited skill describes list-to-detail continuity; implementation is framework dependent.",
+        "pattern_category": "shared_element",
+        "user_experience_objective": "Clarify continuity between source and destination.",
+        "visual_behavior": "Carry a visual element identity between related states. Cited skill describes list-to-detail continuity; implementation is framework dependent.",
+        "trigger": "User activates a corresponding item.",
+        "beginning_state": "Element in source layout.",
+        "intermediate_states": "Optional shared geometry interpolates.",
+        "ending_state": "Element in destination layout.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "View Transitions API",
+          "Motion for React",
+          "CSS"
+        ],
+        "alternative_implementation_methods": [
+          "Immediate update with clear focus/context"
+        ],
+        "accessibility_considerations": "Do not make motion necessary to understand destination content; preserve focus and semantic order.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Morphing button",
+      "record_data": {
+        "summary": "A control changes shape as it changes state; the result must remain recognizable and announced.",
+        "pattern_category": "morphing",
+        "user_experience_objective": "Make state change visible while retaining control identity.",
+        "visual_behavior": "A control changes shape as it changes state; the result must remain recognizable and announced.",
+        "trigger": "User activates or state changes.",
+        "beginning_state": "Stable labeled button.",
+        "intermediate_states": "Shape or icon interpolates.",
+        "ending_state": "New state remains operable.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS transition",
+          "Motion for React",
+          "GSAP"
+        ],
+        "alternative_implementation_methods": [
+          "Immediate state update"
+        ],
+        "accessibility_considerations": "Keep accessible name and state independent of shape or movement.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Elastic interaction",
+      "record_data": {
+        "summary": "A spring-style transition responds with physical-like motion. Continuity Craft discusses tactile physics; exact parameters need interface evaluation.",
+        "pattern_category": "spring_physics",
+        "user_experience_objective": "Provide responsive feedback for direct manipulation.",
+        "visual_behavior": "A spring-style transition responds with physical-like motion. Continuity Craft discusses tactile physics; exact parameters need interface evaluation.",
+        "trigger": "Press, drag, or control change.",
+        "beginning_state": "Current position/state.",
+        "intermediate_states": "Bounded spring response.",
+        "ending_state": "Settles in a stable state.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS when adequate",
+          "Motion for React",
+          "GSAP"
+        ],
+        "alternative_implementation_methods": [
+          "Opacity/color feedback"
+        ],
+        "accessibility_considerations": "Avoid disorienting overshoot; reduce displacement under reduced motion.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Magnetic pointer interaction",
+      "record_data": {
+        "summary": "Pointer proximity affects an element. This repo-described pattern is not a universal usability improvement.",
+        "pattern_category": "cursor_responsive",
+        "user_experience_objective": "Optional pointer-responsive visual feedback.",
+        "visual_behavior": "Pointer proximity affects an element. This repo-described pattern is not a universal usability improvement.",
+        "trigger": "Pointer moves in a bounded region.",
+        "beginning_state": "Neutral position.",
+        "intermediate_states": "Element responds to pointer.",
+        "ending_state": "Returns to neutral.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS pointer events",
+          "Motion for React",
+          "GSAP"
+        ],
+        "alternative_implementation_methods": [
+          "Static hover/focus"
+        ],
+        "accessibility_considerations": "Never require pointer precision; provide keyboard/touch paths and reduced-motion behavior.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Scroll-linked motion",
+      "record_data": {
+        "summary": "A visual property maps to scroll progress. Opace discusses native CSS scroll timelines or bounded listeners for progress.",
+        "pattern_category": "scroll_linked",
+        "user_experience_objective": "Communicate progress or narrative relation to scroll.",
+        "visual_behavior": "A visual property maps to scroll progress. Opace discusses native CSS scroll timelines or bounded listeners for progress.",
+        "trigger": "Scroll position changes.",
+        "beginning_state": "Starting progress.",
+        "intermediate_states": "Indicator follows defined mapping.",
+        "ending_state": "Current/completed progress.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS scroll timelines",
+          "Motion for React",
+          "GSAP ScrollTrigger"
+        ],
+        "alternative_implementation_methods": [
+          "Static progress indicator"
+        ],
+        "accessibility_considerations": "Motion is not the only progress signal; avoid large parallax movement.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Product card interaction",
+      "record_data": {
+        "summary": "A product card can respond to focus, hover, or activation. Opace prefers CSS for basic hover/focus feedback; no canonical animation is asserted.",
+        "pattern_category": "micro_interaction",
+        "user_experience_objective": "Expose actions or selection.",
+        "visual_behavior": "A product card can respond to focus, hover, or activation. Opace prefers CSS for basic hover/focus feedback; no canonical animation is asserted.",
+        "trigger": "Focus, hover, or activation.",
+        "beginning_state": "Resting card.",
+        "intermediate_states": "Small optional state change.",
+        "ending_state": "Action and selection clear.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS transition",
+          "Motion for React"
+        ],
+        "alternative_implementation_methods": [
+          "Static card and visible actions"
+        ],
+        "accessibility_considerations": "Do not hide critical actions behind hover; support keyboard/touch.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "3D tilt",
+      "record_data": {
+        "summary": "A surface tilts in response to pointer movement. Treat as decoration unless depth conveys task information.",
+        "pattern_category": "interactive_3d",
+        "user_experience_objective": "Optional spatial feedback.",
+        "visual_behavior": "A surface tilts in response to pointer movement. Treat as decoration unless depth conveys task information.",
+        "trigger": "Pointer moves over surface.",
+        "beginning_state": "Flat, stable surface.",
+        "intermediate_states": "Bounded tilt tracks pointer.",
+        "ending_state": "Returns to neutral.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS transform",
+          "Motion for React",
+          "WebGL when true 3D is needed"
+        ],
+        "alternative_implementation_methods": [
+          "Static surface"
+        ],
+        "accessibility_considerations": "Do not require hover or precision; disable movement for reduced-motion preference.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Liquid glass effect",
+      "record_data": {
+        "summary": "An optical surface may combine blur, transparency, color layers, or distortion. Suitability and performance depend on devices.",
+        "pattern_category": "liquid_glass",
+        "user_experience_objective": "Distinct surface treatment without hiding content.",
+        "visual_behavior": "An optical surface may combine blur, transparency, color layers, or distortion. Suitability and performance depend on devices.",
+        "trigger": "Surface renders; optional interaction.",
+        "beginning_state": "Readable base surface.",
+        "intermediate_states": "Optical layers change if needed.",
+        "ending_state": "Readable stable surface.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS backdrop-filter",
+          "SVG filters",
+          "Canvas/WebGL for custom distortion"
+        ],
+        "alternative_implementation_methods": [
+          "Opaque surface with border/shadow"
+        ],
+        "accessibility_considerations": "Maintain contrast; do not rely on blur for separation; remove animated distortion for reduced motion.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "Page transition",
+      "record_data": {
+        "summary": "A transition visually connects navigation states while preserving route semantics, history, focus, and usable content.",
+        "pattern_category": "page_transition",
+        "user_experience_objective": "Orient people during navigation without delaying access.",
+        "visual_behavior": "A transition visually connects navigation states while preserving route semantics, history, focus, and usable content.",
+        "trigger": "Navigation or route change.",
+        "beginning_state": "Current page remains available.",
+        "intermediate_states": "Optional exit/entry transition.",
+        "ending_state": "Destination and focus ready.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS View Transitions",
+          "Motion for React",
+          "GSAP"
+        ],
+        "alternative_implementation_methods": [
+          "Immediate navigation or brief opacity"
+        ],
+        "accessibility_considerations": "Keep transitions interruptible; avoid focus traps and remove spatial movement for reduced motion.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    },
+    {
+      "domain": "motion_pattern",
+      "title": "AI streaming interface",
+      "record_data": {
+        "summary": "An AI response may arrive incrementally; Continuity Craft presents this as a study. No effect on comprehension is asserted.",
+        "pattern_category": "ai_streaming",
+        "user_experience_objective": "Communicate response progress and expose partial content clearly.",
+        "visual_behavior": "An AI response may arrive incrementally; Continuity Craft presents this as a study. No effect on comprehension is asserted.",
+        "trigger": "Stream starts, updates, completes, or errors.",
+        "beginning_state": "Pending state and conversation context.",
+        "intermediate_states": "Text arrives without displacing unrelated controls unexpectedly.",
+        "ending_state": "Completion/error status exposed.",
+        "timing_and_easing_guidance": "Not specified; verify against product requirements and primary technology docs.",
+        "suitable_contexts": "Pending human review; select only when motion communicates a useful state or relationship.",
+        "unsuitable_contexts": "When motion delays access, obscures content, creates an input barrier, or adds cost without task benefit.",
+        "relevant_industries": [],
+        "recommended_technologies": [
+          "CSS caret/status",
+          "React state updates",
+          "Motion only for optional presentation"
+        ],
+        "alternative_implementation_methods": [
+          "Static progress label and complete response"
+        ],
+        "accessibility_considerations": "Avoid announcing every token; preserve reading order and offer cancellation where supported.",
+        "reduced_motion_behavior": "Provide static or low-motion state while preserving information, operation, and focus; follow user preference.",
+        "mobile_considerations": "Verify touch behavior on target devices; do not assume hover is available.",
+        "performance_considerations": "No benchmark recorded; measure representative devices before production.",
+        "complexity": "pending assessment",
+        "source_urls": [
+          "https://github.com/WoYun520/continuity-craft/blob/main/skills/ui-continuity-craft/SKILL.md",
+          "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine/blob/main/skills/ai-ui-ux-motion-engine/references/motion-patterns.md",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion",
+          "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+        ],
+        "license_and_attribution": "Repository sources are MIT licensed; link to source and preserve notices if reusing covered material. Standards links are not copied content.",
+        "evidence_type": "source_derived_draft",
+        "confidence": "Source-backed draft; not independently tested",
+        "validation_status": "not_independently_tested",
+        "limitations": "Human review must verify claims, implementation, and context.",
+        "research_status": "pending_review"
+      }
+    }
   ]
 }

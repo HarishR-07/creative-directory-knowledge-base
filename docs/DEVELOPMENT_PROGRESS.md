@@ -153,3 +153,12 @@ The full migration chain reaches `0006_semantic_retrieval`; `alembic check` repo
 - Catalogue-specific editing/version history and URL-based record detail routes remain future dashboard work.
 
 See `docs/REMAINING_WORK.md` for the remaining Stage A–F checklist.
+
+## External design intelligence and motion research (2026-12-07)
+
+- Audited five external repositories, relevant skill/reference files, root license texts, and commit metadata. Findings, overlaps, service requirements, use limits, and verification distinctions are recorded in `docs/EXTERNAL_DESIGN_INTELLIGENCE_RESEARCH.md`.
+- Added five source records idempotently with licence, inspected revision, check date, topic metadata, and usage notes.
+- Defined 18 motion categories and added ten source-linked pilot drafts. All drafts remain pending review and explicitly state they were not independently tested.
+- Added source-backed technology notes for GSAP, Motion, Three.js, React Three Fiber, WebGL, Spline, Rive, Lottie, CSS animation, and Intersection Observer. Licensing and project-specific performance remain pending where not verified.
+- Added migration `0007_source_research_metadata`, motion category/technology filters, source metadata presentation, technology research notes, and audited approve/reject decisions for motion records.
+- Static Python compilation, JSON parsing/count checks, and `git diff --check` pass. Backend unit tests cannot currently import because this Miniconda environment lacks SQLAlchemy and FastAPI. Frontend typecheck/build commands were attempted but the installed `node_modules` is incomplete (`tsc` and `next` are unavailable). No dependency installation, paid service, or deployment was attempted.

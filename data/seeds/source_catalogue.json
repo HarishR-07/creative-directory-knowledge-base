@@ -2,34 +2,310 @@
   "catalogue_version": 1,
   "catalogue_note": "A source entry is a place to research, not verified knowledge. Access terms and automated-use permissions must be checked before extraction.",
   "sources": [
-    {"name":"Awwwards","url":"https://www.awwwards.com/","source_type":"design_inspiration_gallery","usage_notes":"Discovery and manually authored observations; not an accessibility, usability, or performance authority."},
-    {"name":"Land-book","url":"https://land-book.com/","source_type":"design_inspiration_gallery","usage_notes":"Discovery and manually authored observations; verify terms before collection."},
-    {"name":"Mobbin","url":"https://mobbin.com/","source_type":"design_reference_library","usage_notes":"Use only metadata and observations allowed by current terms."},
-    {"name":"Webflow Showcase","url":"https://webflow.com/made-in-webflow","source_type":"design_inspiration_gallery","usage_notes":"Discovery; use permitted metadata and original observations."},
-    {"name":"Behance","url":"https://www.behance.net/","source_type":"portfolio_platform","usage_notes":"Discovery; do not copy protected work or assets."},
-    {"name":"W3C WAI / WCAG","url":"https://www.w3.org/WAI/standards-guidelines/wcag/","source_type":"standard_and_guidance","usage_notes":"Primary standards source; record exact WCAG version and criterion when researching claims."},
-    {"name":"Material Design","url":"https://m3.material.io/","source_type":"official_design_guidance","usage_notes":"Official design-system guidance; applicability is contextual."},
-    {"name":"Apple Human Interface Guidelines","url":"https://developer.apple.com/design/human-interface-guidelines/","source_type":"official_design_guidance","usage_notes":"Official Apple platform guidance."},
-    {"name":"Google Fonts Knowledge","url":"https://fonts.google.com/knowledge","source_type":"typography_education","usage_notes":"Education source; verify font licence separately at the specific font/source."},
-    {"name":"MDN Web Docs","url":"https://developer.mozilla.org/","source_type":"technical_documentation","usage_notes":"Technical reference; prefer underlying specifications and browser documentation for normative claims."},
-    {"name":"Three.js documentation","url":"https://threejs.org/docs/","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"GSAP documentation","url":"https://gsap.com/docs/v3/","source_type":"official_technical_documentation","usage_notes":"Official project documentation; check current licence terms independently."},
-    {"name":"React documentation","url":"https://react.dev/","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"Rive documentation","url":"https://rive.app/docs/","source_type":"official_technical_documentation","usage_notes":"Official project documentation; check runtime and asset terms for the intended use."},
-    {"name":"shadcn/ui documentation","url":"https://ui.shadcn.com/docs","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"Spline documentation","url":"https://docs.spline.design/","source_type":"official_technical_documentation","usage_notes":"Official product documentation."},
-    {"name":"React Three Fiber documentation","url":"https://r3f.docs.pmnd.rs/getting-started/introduction","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"OGL documentation","url":"https://oframe.github.io/ogl/","source_type":"official_technical_documentation","usage_notes":"Project documentation; verify repository and license before claims."},
-    {"name":"Babylon.js documentation","url":"https://doc.babylonjs.com/","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"Motion documentation","url":"https://motion.dev/docs","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"Lenis documentation","url":"https://lenis.dev/","source_type":"official_technical_documentation","usage_notes":"Official project documentation; capture limitations and accessibility considerations during review."},
-    {"name":"Lottie documentation","url":"https://lottie.airbnb.tech/","source_type":"official_technical_documentation","usage_notes":"Legacy Airbnb docs redirect here; confirm current project ownership and runtime licensing during review."},
-    {"name":"Theatre.js documentation","url":"https://www.theatrejs.com/docs/latest","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"Anime.js documentation","url":"https://animejs.com/documentation/","source_type":"official_technical_documentation","usage_notes":"Official project documentation."},
-    {"name":"React Bits","url":"https://reactbits.dev/","source_type":"official_project_documentation","usage_notes":"Project site; verify licence and redistribution conditions before recommending components."},
-    {"name":"Aceternity UI","url":"https://ui.aceternity.com/","source_type":"official_project_documentation","usage_notes":"Project site; verify plan-specific licence and redistribution conditions."},
-    {"name":"Magic UI documentation","url":"https://magicui.design/docs","source_type":"official_project_documentation","usage_notes":"Project documentation; verify component licences individually."},
-    {"name":"PixiJS documentation","url":"https://pixijs.com/8.x/guides/","source_type":"official_technical_documentation","usage_notes":"Project documentation; verify guide/version alignment and licence in primary repository."},
-    {"name":"p5.js Reference","url":"https://p5js.org/reference/","source_type":"official_technical_documentation","usage_notes":"Official reference."}
+    {
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com/",
+      "source_type": "design_inspiration_gallery",
+      "usage_notes": "Discovery and manually authored observations; not an accessibility, usability, or performance authority."
+    },
+    {
+      "name": "Land-book",
+      "url": "https://land-book.com/",
+      "source_type": "design_inspiration_gallery",
+      "usage_notes": "Discovery and manually authored observations; verify terms before collection."
+    },
+    {
+      "name": "Mobbin",
+      "url": "https://mobbin.com/",
+      "source_type": "design_reference_library",
+      "usage_notes": "Use only metadata and observations allowed by current terms."
+    },
+    {
+      "name": "Webflow Showcase",
+      "url": "https://webflow.com/made-in-webflow",
+      "source_type": "design_inspiration_gallery",
+      "usage_notes": "Discovery; use permitted metadata and original observations."
+    },
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/",
+      "source_type": "portfolio_platform",
+      "usage_notes": "Discovery; do not copy protected work or assets."
+    },
+    {
+      "name": "W3C WAI / WCAG",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "source_type": "standard_and_guidance",
+      "usage_notes": "Primary standards source; record exact WCAG version and criterion when researching claims."
+    },
+    {
+      "name": "Material Design",
+      "url": "https://m3.material.io/",
+      "source_type": "official_design_guidance",
+      "usage_notes": "Official design-system guidance; applicability is contextual."
+    },
+    {
+      "name": "Apple Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "source_type": "official_design_guidance",
+      "usage_notes": "Official Apple platform guidance."
+    },
+    {
+      "name": "Google Fonts Knowledge",
+      "url": "https://fonts.google.com/knowledge",
+      "source_type": "typography_education",
+      "usage_notes": "Education source; verify font licence separately at the specific font/source."
+    },
+    {
+      "name": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/",
+      "source_type": "technical_documentation",
+      "usage_notes": "Technical reference; prefer underlying specifications and browser documentation for normative claims."
+    },
+    {
+      "name": "Three.js documentation",
+      "url": "https://threejs.org/docs/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "GSAP documentation",
+      "url": "https://gsap.com/docs/v3/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation; check current licence terms independently."
+    },
+    {
+      "name": "React documentation",
+      "url": "https://react.dev/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "Rive documentation",
+      "url": "https://rive.app/docs/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation; check runtime and asset terms for the intended use."
+    },
+    {
+      "name": "shadcn/ui documentation",
+      "url": "https://ui.shadcn.com/docs",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "Spline documentation",
+      "url": "https://docs.spline.design/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official product documentation."
+    },
+    {
+      "name": "React Three Fiber documentation",
+      "url": "https://r3f.docs.pmnd.rs/getting-started/introduction",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "OGL documentation",
+      "url": "https://oframe.github.io/ogl/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Project documentation; verify repository and license before claims."
+    },
+    {
+      "name": "Babylon.js documentation",
+      "url": "https://doc.babylonjs.com/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "Motion documentation",
+      "url": "https://motion.dev/docs",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "Lenis documentation",
+      "url": "https://lenis.dev/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation; capture limitations and accessibility considerations during review."
+    },
+    {
+      "name": "Lottie documentation",
+      "url": "https://lottie.airbnb.tech/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Legacy Airbnb docs redirect here; confirm current project ownership and runtime licensing during review."
+    },
+    {
+      "name": "Theatre.js documentation",
+      "url": "https://www.theatrejs.com/docs/latest",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "Anime.js documentation",
+      "url": "https://animejs.com/documentation/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official project documentation."
+    },
+    {
+      "name": "React Bits",
+      "url": "https://reactbits.dev/",
+      "source_type": "official_project_documentation",
+      "usage_notes": "Project site; verify licence and redistribution conditions before recommending components."
+    },
+    {
+      "name": "Aceternity UI",
+      "url": "https://ui.aceternity.com/",
+      "source_type": "official_project_documentation",
+      "usage_notes": "Project site; verify plan-specific licence and redistribution conditions."
+    },
+    {
+      "name": "Magic UI documentation",
+      "url": "https://magicui.design/docs",
+      "source_type": "official_project_documentation",
+      "usage_notes": "Project documentation; verify component licences individually."
+    },
+    {
+      "name": "PixiJS documentation",
+      "url": "https://pixijs.com/8.x/guides/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Project documentation; verify guide/version alignment and licence in primary repository."
+    },
+    {
+      "name": "p5.js Reference",
+      "url": "https://p5js.org/reference/",
+      "source_type": "official_technical_documentation",
+      "usage_notes": "Official reference."
+    },
+    {
+      "name": "21st.dev Agent Skills",
+      "url": "https://github.com/21st-dev/skill",
+      "source_type": "external_agent_skill_repository",
+      "usage_notes": "Skill docs are Apache-2.0. CLI/service access requires account or API access and may consume hosted credits. Do not install globally or assume generation is free.",
+      "license": "Apache-2.0",
+      "repository_revision": "15c7436c41dc88c54094f1be93ce53bda456b114",
+      "last_verified_date": "2026-12-07",
+      "research_metadata": {
+        "relevant_technologies": [
+          "React",
+          "shadcn/ui",
+          "TypeScript",
+          "21st CLI"
+        ],
+        "knowledge_categories": [
+          "component_discovery",
+          "ui_generation",
+          "design_systems"
+        ],
+        "verification_basis": "README, relevant skill docs, LICENSE, commit metadata inspected 2026-12-07",
+        "automated_extraction_permitted": false
+      }
+    },
+    {
+      "name": "Claude Design Skillstack",
+      "url": "https://github.com/freshtechbro/claudedesignskills",
+      "source_type": "external_agent_skill_repository",
+      "usage_notes": "Claude Code marketplace; consult static notes manually. Marketplace install is not a Codex dependency. Preserve MIT notice when reusing covered material.",
+      "license": "MIT",
+      "repository_revision": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "last_verified_date": "2026-12-07",
+      "research_metadata": {
+        "relevant_technologies": [
+          "Three.js",
+          "GSAP",
+          "React Three Fiber",
+          "Motion",
+          "Babylon.js",
+          "Rive",
+          "Lottie",
+          "Spline"
+        ],
+        "knowledge_categories": [
+          "technical_skills",
+          "animation",
+          "3d_web"
+        ],
+        "verification_basis": "README, relevant skill docs, LICENSE, commit metadata inspected 2026-12-07",
+        "automated_extraction_permitted": false
+      }
+    },
+    {
+      "name": "Opace AI UI/UX Motion Engine",
+      "url": "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine",
+      "source_type": "external_agent_skill_repository",
+      "usage_notes": "MIT; retain copyright and permission notice if reusing covered material. Repo guidance is not a substitute for WCAG or independent product testing.",
+      "license": "MIT",
+      "repository_revision": "c656647a82617b06095a88d6928678d0252e1691",
+      "last_verified_date": "2026-12-07",
+      "research_metadata": {
+        "relevant_technologies": [
+          "CSS",
+          "Web Animations API",
+          "Intersection Observer",
+          "GSAP",
+          "Motion",
+          "Three.js",
+          "React Three Fiber",
+          "WebGL",
+          "Spline"
+        ],
+        "knowledge_categories": [
+          "workflow",
+          "motion",
+          "accessibility",
+          "performance"
+        ],
+        "verification_basis": "README, relevant skill docs, LICENSE, commit metadata inspected 2026-12-07",
+        "automated_extraction_permitted": false
+      }
+    },
+    {
+      "name": "Continuity Craft",
+      "url": "https://github.com/WoYun520/continuity-craft",
+      "source_type": "external_agent_skill_repository",
+      "usage_notes": "MIT; retain notices if reusing. README performance and production-verification statements are author claims and were not independently benchmarked. Gallery dependencies are not required here.",
+      "license": "MIT",
+      "repository_revision": "228f4f3ad6221092f16b119a29c00787119e0919",
+      "last_verified_date": "2026-12-07",
+      "research_metadata": {
+        "relevant_technologies": [
+          "CSS",
+          "WebGL2",
+          "Canvas 2D",
+          "SVG",
+          "View Transitions",
+          "FLIP"
+        ],
+        "knowledge_categories": [
+          "motion_continuity",
+          "shared_element",
+          "liquid_glass",
+          "ai_streaming"
+        ],
+        "verification_basis": "README, relevant skill docs, LICENSE, commit metadata inspected 2026-12-07",
+        "automated_extraction_permitted": false
+      }
+    },
+    {
+      "name": "Superdesign Skill",
+      "url": "https://github.com/superdesigndev/superdesign-skill",
+      "source_type": "external_agent_skill_repository",
+      "usage_notes": "MIT; retain notices if reusing. Product uses Superdesign service and CLI/account; optional only, no service integration or costs enabled.",
+      "license": "MIT",
+      "repository_revision": "f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b",
+      "last_verified_date": "2026-12-07",
+      "research_metadata": {
+        "relevant_technologies": [
+          "UI design",
+          "design systems",
+          "AI models"
+        ],
+        "knowledge_categories": [
+          "visual_exploration",
+          "design_iteration"
+        ],
+        "verification_basis": "README, relevant skill docs, LICENSE, commit metadata inspected 2026-12-07",
+        "automated_extraction_permitted": false
+      }
+    }
   ]
 }

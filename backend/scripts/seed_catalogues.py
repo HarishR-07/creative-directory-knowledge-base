@@ -5,6 +5,7 @@ Run from backend/ after applying migrations:
 """
 
 import json
+from datetime import date
 from pathlib import Path
 import sys
 
@@ -39,14 +40,28 @@ def seed() -> tuple[int, int, int, int]:
         for row in source_data:
             source = db.scalar(select(Source).where(Source.url == row["url"]))
             if source is None:
-                source = Source(**row)
+                source_values = dict(row)
+                if source_values.get("last_verified_date"):
+                    source_values["last_verified_date"] = date.fromisoformat(source_values["last_verified_date"])
+                source = Source(**source_values)
                 db.add(source)
                 db.flush()
                 created["sources"] += 1
+            else:
+                # Keep catalogue refreshes idempotent while adding newly curated provenance fields.
+                for field in ("license", "repository_revision", "last_verified_date", "research_metadata"):
+                    if row.get(field) is not None:
+                        value = row[field]
+                        if field == "last_verified_date":
+                            value = date.fromisoformat(value)
+                        setattr(source, field, value)
             source_by_url[row["url"]] = source
 
         for row in technology_data:
-            if db.scalar(select(Technology).where(Technology.name == row["name"])) is not None:
+            existing_technology = db.scalar(select(Technology).where(Technology.name == row["name"]))
+            if existing_technology is not None:
+                if row.get("research_data"):
+                    existing_technology.research_data = row["research_data"]
                 continue
             source = source_by_url.get(row.get("official_documentation_url"))
             db.add(
@@ -56,6 +71,7 @@ def seed() -> tuple[int, int, int, int]:
                     official_documentation_url=row.get("official_documentation_url"),
                     review_status=row.get("review_status", "pending_research"),
                     source_id=source.id if source else None,
+                    research_data=row.get("research_data", {}),
                 )
             )
             created["technologies"] += 1

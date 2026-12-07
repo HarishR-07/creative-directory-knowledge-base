@@ -4,6 +4,8 @@ A source entry describes where material may be found; it is not itself verified 
 
 The initial machine-readable catalogue is [`data/seeds/source_catalogue.json`](../data/seeds/source_catalogue.json). Technology records and their current documentation URLs are in [`data/seeds/technology_catalogue.json`](../data/seeds/technology_catalogue.json). A checked documentation URL is not evidence that all technical or licence fields have been researched.
 
+The catalogue includes five external agent-skill repositories with licence, inspected commit SHA, check date, topic tags, and use notes. The database stores these in first-class `license`, `repository_revision`, and `last_verified_date` columns plus `research_metadata`. See [external design intelligence research](EXTERNAL_DESIGN_INTELLIGENCE_RESEARCH.md) for the audit. URL matching keeps reseeding idempotent.
+
 ## Initial discovery sources
 
 | Source | URL | Type | Intended use |

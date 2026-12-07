@@ -3,9 +3,10 @@ import unittest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from app.dashboard import dashboard_catalogue, dashboard_jobs, dashboard_overview, dashboard_recent_audit
+from app.dashboard import dashboard_catalogue, dashboard_jobs, dashboard_overview, dashboard_recent_audit, review_motion_record
 from app.db import Base
-from app.models import DesignIntelligenceRecord, IndustryProfile, KnowledgeItem, Source, Technology
+from app.models import AuditLog, DesignIntelligenceRecord, IndustryProfile, KnowledgeItem, Source, Technology
+from app.schemas import ReviewDecision
 
 
 class DashboardQueryTests(unittest.TestCase):
@@ -42,6 +43,13 @@ class DashboardQueryTests(unittest.TestCase):
                     record_data={"summary": "Measure rendered color pairs."},
                     review_status="pending_review",
                 ),
+                DesignIntelligenceRecord(
+                    domain="motion_pattern",
+                    title="Scroll-linked motion",
+                    normalized_title="scroll-linked motion",
+                    record_data={"pattern_category": "scroll_linked", "recommended_technologies": ["CSS", "GSAP"], "summary": "Source-backed draft."},
+                    review_status="pending_review",
+                ),
             ]
         )
         self.db.commit()
@@ -72,6 +80,15 @@ class DashboardQueryTests(unittest.TestCase):
     def test_jobs_are_empty_when_no_work_has_been_recorded(self) -> None:
         self.assertEqual(dashboard_jobs(self.db, "admin", 100), [])
         self.assertEqual(dashboard_recent_audit(self.db, "admin", 20), [])
+
+    def test_motion_catalogue_filters_and_review_are_persisted(self) -> None:
+        rows = dashboard_catalogue(self.db, "admin", "motion", category="scroll_linked", technology="GSAP")
+        self.assertEqual([row["name"] for row in rows], ["Scroll-linked motion"])
+        record = self.db.query(DesignIntelligenceRecord).filter_by(domain="motion_pattern").one()
+        result = review_motion_record(record.id, ReviewDecision(status="approved"), self.db, "admin")
+        self.assertEqual(result["review_status"], "approved")
+        audit = self.db.query(AuditLog).filter_by(entity_id=record.id).one()
+        self.assertEqual(audit.action, "motion_pattern.reviewed")
 
 
 if __name__ == "__main__":

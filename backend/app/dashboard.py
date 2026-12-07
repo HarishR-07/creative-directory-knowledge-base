@@ -20,6 +20,7 @@ from app.models import (
     Source,
     Technology,
 )
+from app.schemas import ReviewDecision
 
 router = APIRouter(prefix="/api/v1/dashboard", tags=["dashboard"])
 DbSession = Annotated[Session, Depends(get_db)]
@@ -64,6 +65,9 @@ def dashboard_catalogue(
     db: DbSession,
     _: AdminUser,
     collection: str = Query(min_length=1, max_length=40),
+    category: str | None = Query(default=None, max_length=100),
+    technology: str | None = Query(default=None, max_length=100),
+    review_status: str | None = Query(default=None, max_length=32),
 ) -> list[dict]:
     if collection == "technologies":
         rows = db.scalars(select(Technology).order_by(Technology.category, Technology.name))
@@ -74,6 +78,7 @@ def dashboard_catalogue(
                 "category": row.category,
                 "documentation_url": row.official_documentation_url,
                 "review_status": row.review_status,
+                "research": row.research_data or {},
             }
             for row in rows
         ]
@@ -155,11 +160,17 @@ def dashboard_catalogue(
     domain = domain_by_collection.get(collection)
     if domain is None:
         raise HTTPException(status_code=404, detail="Unknown dashboard collection")
-    rows = db.scalars(
-        select(DesignIntelligenceRecord)
-        .where(DesignIntelligenceRecord.domain == domain)
-        .order_by(DesignIntelligenceRecord.title)
-    )
+    statement = select(DesignIntelligenceRecord).where(DesignIntelligenceRecord.domain == domain)
+    if review_status:
+        statement = statement.where(DesignIntelligenceRecord.review_status == review_status)
+    rows = list(db.scalars(statement.order_by(DesignIntelligenceRecord.title)))
+    if category:
+        rows = [row for row in rows if row.record_data.get("pattern_category") == category]
+    if technology:
+        rows = [
+            row for row in rows
+            if technology.casefold() in {str(value).casefold() for value in row.record_data.get("recommended_technologies", [])}
+        ]
     return [
         {
             **row.record_data,
@@ -170,6 +181,24 @@ def dashboard_catalogue(
         }
         for row in rows
     ]
+
+
+@router.post("/motion/{record_id}/review")
+def review_motion_record(record_id: str, decision: ReviewDecision, db: DbSession, actor: AdminUser) -> dict:
+    record = db.get(DesignIntelligenceRecord, record_id)
+    if record is None or record.domain != "motion_pattern":
+        raise HTTPException(status_code=404, detail="Motion pattern not found")
+    previous_status = record.review_status
+    record.review_status = decision.status
+    db.add(AuditLog(
+        actor=actor,
+        action="motion_pattern.reviewed",
+        entity_type="design_intelligence_record",
+        entity_id=record.id,
+        details={"previous_status": previous_status, "new_status": decision.status, "note": decision.note},
+    ))
+    db.commit()
+    return {"id": record.id, "review_status": record.review_status}
 
 
 @router.get("/jobs")

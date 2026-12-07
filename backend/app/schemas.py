@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
@@ -9,6 +9,10 @@ class SourceCreate(BaseModel):
     url: HttpUrl | None = None
     source_type: str = Field(default="other", max_length=64)
     usage_notes: str | None = Field(default=None, max_length=4000)
+    license: str | None = Field(default=None, max_length=120)
+    repository_revision: str | None = Field(default=None, max_length=64)
+    last_verified_date: date | None = None
+    research_metadata: dict = Field(default_factory=dict)
 
 
 class SourceRead(SourceCreate):

@@ -2,25 +2,326 @@
   "catalogue_version": 1,
   "catalogue_note": "Names and groups are supplied by the product owner. A documentation URL was checked on 2026-12-06 where present. Technical details, compatibility, licensing, trade-offs, and examples remain pending research; no unverified claims are asserted.",
   "technologies": [
-    {"name":"Three.js","category":"3D and web graphics","official_documentation_url":"https://threejs.org/docs/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Spline","category":"3D and web graphics","official_documentation_url":"https://docs.spline.design/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"React Three Fiber","category":"3D and web graphics","official_documentation_url":"https://r3f.docs.pmnd.rs/getting-started/introduction","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"WebGL","category":"3D and web graphics","official_documentation_url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Shaders","category":"3D and web graphics","official_documentation_url":"https://threejs.org/docs/","source_url_checked":"2026-12-06","review_status":"pending_research","documentation_note":"Generic topic rather than a single vendor product; Three.js documentation includes shader-related API references. Add standards/tutorial sources during research."},
-    {"name":"OGL","category":"3D and web graphics","official_documentation_url":"https://oframe.github.io/ogl/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Babylon.js","category":"3D and web graphics","official_documentation_url":"https://doc.babylonjs.com/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"GSAP","category":"Animation and motion","official_documentation_url":"https://gsap.com/docs/v3/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Rive","category":"Animation and motion","official_documentation_url":"https://rive.app/docs/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Motion","category":"Animation and motion","official_documentation_url":"https://motion.dev/docs","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Lenis","category":"Animation and motion","official_documentation_url":"https://lenis.dev/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Lottie","category":"Animation and motion","official_documentation_url":"https://lottie.airbnb.tech/","source_url_checked":"2026-12-06","review_status":"pending_research","documentation_note":"Legacy Airbnb documentation URL redirects to this location."},
-    {"name":"Theatre.js","category":"Animation and motion","official_documentation_url":"https://www.theatrejs.com/docs/latest","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Anime.js","category":"Animation and motion","official_documentation_url":"https://animejs.com/documentation/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"React Bits","category":"UI component libraries","official_documentation_url":"https://reactbits.dev/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Aceternity UI","category":"UI component libraries","official_documentation_url":"https://ui.aceternity.com/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"Magic UI","category":"UI component libraries","official_documentation_url":"https://magicui.design/docs","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"shadcn/ui","category":"UI component libraries","official_documentation_url":"https://ui.shadcn.com/docs","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"PixiJS","category":"Creative coding and graphics","official_documentation_url":"https://pixijs.com/8.x/guides/","source_url_checked":"2026-12-06","review_status":"pending_research"},
-    {"name":"p5.js","category":"Creative coding and graphics","official_documentation_url":"https://p5js.org/reference/","source_url_checked":"2026-12-06","review_status":"pending_research"}
+    {
+      "name": "Three.js",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://threejs.org/docs/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "JavaScript 3D library providing scene, camera, renderer, geometry, materials and animation APIs.",
+        "tradeoffs": "Use where a custom real-time 3D scene is a product requirement; assess device support, rendering workload, keyboard alternatives, and asset loading.",
+        "alternatives": [
+          "Spline",
+          "Babylon.js",
+          "Canvas 2D"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://threejs.org/docs/"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "Spline",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://docs.spline.design/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "Visual 3D design and publishing workflow documented by the Spline project.",
+        "tradeoffs": "Consider for authored 3D content when its editor/export workflow fits; review runtime, embed, account, licensing and accessibility requirements for a specific project.",
+        "alternatives": [
+          "Three.js",
+          "React Three Fiber",
+          "static media"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://docs.spline.design/"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "React Three Fiber",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://r3f.docs.pmnd.rs/getting-started/introduction",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "React renderer for Three.js; scene objects are expressed through React components.",
+        "tradeoffs": "Makes sense in a React project requiring Three.js scene integration; does not remove the underlying WebGL/3D work or performance needs.",
+        "alternatives": [
+          "Three.js directly",
+          "Spline"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://r3f.docs.pmnd.rs/getting-started/introduction"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "WebGL",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "Browser JavaScript API for rendering interactive 2D and 3D graphics using GPU acceleration.",
+        "tradeoffs": "Choose when custom browser graphics are required; evaluate graphics-device availability, fallbacks, input semantics and power/performance.",
+        "alternatives": [
+          "Canvas 2D",
+          "CSS",
+          "Three.js"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "Shaders",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://threejs.org/docs/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "documentation_note": "Generic topic rather than a single vendor product; Three.js documentation includes shader-related API references. Add standards/tutorial sources during research."
+    },
+    {
+      "name": "OGL",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://oframe.github.io/ogl/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "Babylon.js",
+      "category": "3D and web graphics",
+      "official_documentation_url": "https://doc.babylonjs.com/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "GSAP",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://gsap.com/docs/v3/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "Use when coordinated timelines or sequencing across multiple targets is required. ScrollTrigger adds scroll position triggers, pinning, and scrubbing per its documentation.",
+        "tradeoffs": "Do not add it for a single simple hover state; validate motion preference and bundle/licence terms for intended usage.",
+        "alternatives": [
+          "ScrollTrigger",
+          "CSS transitions",
+          "Motion for React"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://gsap.com/docs/v3/GSAP/"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "Rive",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://rive.app/docs/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "Interactive animation runtime and editor; docs describe state-machine-driven interactions and platform runtimes.",
+        "tradeoffs": "Consider when a designed interactive animation/state machine is needed; verify runtime/package and asset terms, input semantics and reduced-motion behavior.",
+        "alternatives": [
+          "CSS",
+          "Lottie"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://rive.app/docs/"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "Motion",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://motion.dev/docs",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "research_data": {
+        "summary": "React-oriented declarative animation and gesture tooling; official docs include reduced-motion controls.",
+        "tradeoffs": "Useful where React state/layout/gestures benefit from the library. Native CSS is a simpler option for basic transitions.",
+        "alternatives": [
+          "CSS transitions",
+          "GSAP"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://motion.dev/docs"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "Lenis",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://lenis.dev/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "Lottie",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://lottie.airbnb.tech/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research",
+      "documentation_note": "Legacy Airbnb documentation URL redirects to this location.",
+      "research_data": {
+        "summary": "Animation playback format/runtime documentation; verify the current player and format implementation for the chosen platform.",
+        "tradeoffs": "Consider for authored vector-style motion playback where the selected renderer and asset are suitable; interactive behavior may require surrounding application code.",
+        "alternatives": [
+          "CSS",
+          "Rive",
+          "video"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://lottie.airbnb.tech/"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Documentation destination and the stated capability were reviewed; performance benchmarks, licence terms, and project-specific suitability remain unverified.",
+        "licensing": "pending separate review",
+        "complexity": "assess per project"
+      }
+    },
+    {
+      "name": "Theatre.js",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://www.theatrejs.com/docs/latest",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "Anime.js",
+      "category": "Animation and motion",
+      "official_documentation_url": "https://animejs.com/documentation/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "React Bits",
+      "category": "UI component libraries",
+      "official_documentation_url": "https://reactbits.dev/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "Aceternity UI",
+      "category": "UI component libraries",
+      "official_documentation_url": "https://ui.aceternity.com/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "Magic UI",
+      "category": "UI component libraries",
+      "official_documentation_url": "https://magicui.design/docs",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "shadcn/ui",
+      "category": "UI component libraries",
+      "official_documentation_url": "https://ui.shadcn.com/docs",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "PixiJS",
+      "category": "Creative coding and graphics",
+      "official_documentation_url": "https://pixijs.com/8.x/guides/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "p5.js",
+      "category": "Creative coding and graphics",
+      "official_documentation_url": "https://p5js.org/reference/",
+      "source_url_checked": "2026-12-06",
+      "review_status": "pending_research"
+    },
+    {
+      "name": "CSS animation",
+      "category": "Browser platform",
+      "official_documentation_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations",
+      "source_url_checked": "2026-12-07",
+      "review_status": "pending_review",
+      "research_data": {
+        "summary": "Browser-native keyframe animation and transitions can express many simple UI state changes without a separate animation library.",
+        "tradeoffs": "Prefer for basic presentational motion when the browser-native model is sufficient; handle reduced motion and avoid animating expensive layout properties without measurement.",
+        "alternatives": [
+          "Motion",
+          "GSAP"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Capabilities summarized from linked official technical documentation. Performance and project fit not independently tested.",
+        "licensing": "browser platform feature; no separate library licence applies",
+        "complexity": "low for basic use; assess integration"
+      }
+    },
+    {
+      "name": "Intersection Observer",
+      "category": "Browser platform",
+      "official_documentation_url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+      "source_url_checked": "2026-12-07",
+      "review_status": "pending_review",
+      "research_data": {
+        "summary": "Browser API asynchronously observes intersection of a target with a root or viewport using configured thresholds.",
+        "tradeoffs": "Useful to start/stop visibility-related work or reveal content once; it reports intersection changes rather than a continuous scroll progress timeline.",
+        "alternatives": [
+          "CSS scroll timelines",
+          "GSAP ScrollTrigger"
+        ],
+        "evidence_type": "official_documentation_summary",
+        "source_urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+        ],
+        "verified_date": "2026-12-07",
+        "verification_note": "Capabilities summarized from linked official technical documentation. Performance and project fit not independently tested.",
+        "licensing": "browser platform feature; no separate library licence applies",
+        "complexity": "low for basic use; assess integration"
+      }
+    }
   ]
 }
