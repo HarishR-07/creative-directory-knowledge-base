@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.dashboard import router as dashboard_router
 from app.db import get_db
 from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
 from app.intelligence.colors import contrast_ratio
@@ -34,6 +35,7 @@ app = FastAPI(
     openapi_url=None if production_mode else "/openapi.json",
 )
 app.add_middleware(RequestBodyLimitMiddleware, max_bytes=2_000_000)
+app.include_router(dashboard_router)
 DbSession = Annotated[Session, Depends(get_db)]
 
 

@@ -90,7 +90,7 @@
 - Added deterministic text normalization and hashing, idempotency-key checks, exact-content duplicate detection, and possible-conflict detection by normalized title.
 - New knowledge remains `pending_review`; audit entries capture actor, action, outcome, and entity references.
 - Fixed the Alembic logging configuration that previously produced formatting errors on migrations.
-- Five standard-library unit tests pass for provenance/review state, idempotent retries, key-reuse rejection, duplicates/conflicts, and unknown sources.
+- Five standard-library unit tests cover provenance/review state, idempotent retries, key-reuse rejection, duplicates/conflicts, and unknown sources.
 
 ## Stage 5 — Semantic retrieval and evaluation
 
@@ -133,3 +133,23 @@
 - Remaining Stage 5 work is listed in `docs/RETRIEVAL.md`. No embedding or LLM provider, cloud database, or paid service is configured.
 
 The full migration chain reaches `0006_semantic_retrieval`; `alembic check` reports no model/schema differences on local SQLite.
+
+## Stage A — Internal knowledge-management dashboard (in progress)
+
+**Status:** First functional dashboard and real-database read APIs are implemented locally; frontend dependency installation and browser/build verification are blocked by npm registry DNS access in this environment.
+
+- Added an authenticated overview endpoint with live counts by knowledge state/category, sources, catalogue, examples, jobs and embeddings.
+- Added read-only projections over existing technology, industry, color, design-intelligence, example, and ingestion-job tables. Draft/research statuses are preserved; empty collections remain empty rather than using fabricated sample data.
+- Added a Next.js dashboard with a server-side FastAPI proxy, a short-lived HTTP-only `SameSite=Strict` token cookie, origin checks on state-changing browser requests, and request-size limits.
+- Added screens for overview, knowledge browse/detail/edit/create, review decisions, source catalogue, industry/design/technology catalogues, CSV/JSON import, approved CSV export, ingestion-job monitoring and retrieval search filters.
+- Added dashboard query unit tests for live counts, catalogue projections (including color topics), and empty jobs. All 22 backend tests pass after correcting a direct test call that had used FastAPI's `Query` default object.
+- Added `docs/REMAINING_WORK.md` with the inspected implementation inventory, ordered stages, dependencies and blockers.
+
+### Stage A still pending
+
+- npm install failed because `registry.npmjs.org` DNS is unavailable; no package lockfile exists yet. React/TypeScript packages were partially present, but Next.js itself was not installed.
+- The React dashboard page type-checks independently. A broader TypeScript check using temporary Next.js declaration stubs passed; this is not a substitute for checking against the real Next.js package.
+- Frontend TypeScript compilation, Next.js production build, browser/responsive review, and frontend-to-backend smoke testing remain unverified.
+- Catalogue-specific editing/version history and URL-based record detail routes remain future dashboard work.
+
+See `docs/REMAINING_WORK.md` for the remaining Stage A–F checklist.

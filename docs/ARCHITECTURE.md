@@ -8,7 +8,7 @@ This repository will provide the internal, evidence-aware knowledge base that a 
 
 Start with a modular monolith maintained in one repository:
 
-- **Frontend:** Next.js, React, TypeScript, and Tailwind CSS for the internal knowledge-management dashboard.
+- **Frontend:** Next.js App Router and TypeScript for the internal knowledge-management dashboard. A server-side proxy keeps backend bearer tokens out of browser JavaScript.
 - **API:** Python, FastAPI, and Pydantic. Organize business capabilities as modules rather than separate services.
 - **Persistence:** PostgreSQL, accessed through SQLAlchemy and migrations. Supabase is an optional managed PostgreSQL host. Enable pgvector when semantic retrieval is implemented.
 - **Background work:** begin with explicit ingestion job records and a simple worker/process boundary; add a queue only when volume justifies it.
@@ -32,10 +32,8 @@ creative-directory-knowledge-base/
 │   │   └── evaluation/       # retrieval evaluation
 │   └── tests/
 ├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── features/
-│   └── lib/
+│   ├── app/                 # Dashboard and same-origin auth/API proxy routes
+│   └── README.md
 ├── database/
 │   ├── migrations/
 │   └── seeds/
@@ -63,10 +61,10 @@ Sources and manual entries flow through validation and normalization into draft 
 ## Stage plan
 
 1. Foundation and architecture (this stage).
-2. PostgreSQL models/migrations, knowledge/source CRUD, dashboard, imports/exports.
+2. PostgreSQL models/migrations, knowledge/source CRUD, imports/exports, and internal dashboard (dashboard first pass is in progress; live PostgreSQL remains pending).
 3. Structured design and technology catalogues with sourced starter records.
 4. Safe ingestion, AI-assisted drafts, duplicate/conflict checks, review and audit (manual-text ingestion slice is implemented; URL fetching and AI drafts remain pending).
 5. pgvector embeddings, filtered retrieval, and evaluation (provider-neutral foundation and local test path are implemented; provider/PostgreSQL validation remains pending).
 6. Security review, tests, documentation completion, and deployment preparation.
 
-Stages 4 and 5 are in progress as tracked in `DEVELOPMENT_PROGRESS.md`; Stage 6 has not started.
+Stages 4 and 5 remain incomplete, Stage 6 security/deployment preparation is underway, and Stage A dashboard work is in progress. See `DEVELOPMENT_PROGRESS.md` and `REMAINING_WORK.md` for verified status.

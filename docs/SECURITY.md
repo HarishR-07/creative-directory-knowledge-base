@@ -9,6 +9,7 @@
 - Configure HTTPS, a strong unique signing secret, secret rotation, backups, and network restrictions before deployment. Current MVP auth is a single administrator identity; multi-user accounts, recovery, MFA, and login rate limiting remain future hardening work.
 - Cap HTTP request bodies at 2 MB, bound knowledge text fields, validate and normalize imports, and use parameterized database operations.
 - Neutralize spreadsheet formula prefixes in approved CSV exports.
+- The dashboard keeps the bearer token in an HTTP-only, same-site cookie and proxies API calls server-side. State-changing dashboard requests require same-origin `Origin` headers. This does not replace HTTPS or proxy-level rate limiting.
 - Record audit events for source/knowledge creation, edits, facets, review decisions, ingestion, embeddings, imports, and exports.
 - Stage 4 manual ingestion accepts admin-supplied text tied to a registered source; it does not issue network requests. Keep URL fetching disabled until SSRF protections are implemented and verified.
 - Minimize personal data; protect backups and logs.

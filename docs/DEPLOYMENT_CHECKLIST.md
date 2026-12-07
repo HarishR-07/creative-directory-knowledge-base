@@ -6,6 +6,8 @@ This is a preparation checklist, not a deployment instruction. No hosting or pai
 
 - [ ] Choose a host and review its current costs, data location, backups, and access controls before creating resources.
 - [ ] Configure `APP_ENV=production`; this disables FastAPI interactive docs and the OpenAPI endpoint.
+- [ ] Configure the frontend's `BACKEND_API_URL` as a private backend origin; serve the frontend over HTTPS so its HTTP-only admin cookie is secure.
+- [ ] Keep frontend/backend origins constrained to the intended deployment and verify same-origin checks through the actual reverse proxy.
 - [ ] Store a unique JWT secret with at least 32 UTF-8 bytes in a managed secret store. Never reuse `.env.example` values or commit `.env`.
 - [ ] Set the admin username and a properly generated Argon2 password hash. Set the access token lifetime to 5–60 minutes.
 - [ ] Put the service behind HTTPS and a trusted reverse proxy. Configure proxy-level login rate limiting; the application does not yet have a distributed limiter.

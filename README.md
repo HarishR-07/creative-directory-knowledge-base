@@ -4,7 +4,7 @@ An independent, internal knowledge system for the future Creative Directory AI W
 
 ## Current status
 
-Stage 1 is complete. Stage 2 backend foundations, Stage 3 catalogue seeding, and a safe slice of Stage 4 manual ingestion are implemented and locally verified. The internal dashboard, URL extraction, AI-assisted ingestion, semantic retrieval, and deployment are not complete. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for verified checks and limitations.
+Stage 1 is complete. Backend foundations, catalogue seeding, manual ingestion, provider-neutral retrieval, and Stage 6 local safeguards are implemented. The internal dashboard is now being built against the real backend; automated extraction, AI-assisted ingestion, live PostgreSQL/pgvector validation, and deployment remain incomplete. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for verified checks and limitations.
 
 ## Principles
 
@@ -34,9 +34,9 @@ SQLite is the default for local development. To use an authenticated admin API, 
 
 On Windows, this environment’s App Control blocked SQLAlchemy’s optional compiled extension. If that happens after recreating `.venv`, install SQLAlchemy with the documented source-build option in [the troubleshooting note](docs/SQLALCHEMY_APP_CONTROL_BLOCK.md). Use `python -m alembic` because the standalone `alembic.exe` launcher was also blocked here.
 
-## Backend status
+## Backend and dashboard status
 
-The backend has an API, migrations, import/export, local seed loader, contrast calculation, and MVP single-admin authentication. Admin routes require a signed bearer token. Authentication and basic routes were smoke-verified locally. This is not ready for public deployment; the dashboard and hardening work remain.
+The backend has an API, migrations, import/export, local seed loader, contrast calculation, approved-only retrieval, and MVP single-admin authentication. The Next.js dashboard uses a server-side API proxy and HTTP-only token cookie. This is not ready for public deployment; see the Stage A progress and deployment checklist for remaining limits.
 
 ## Documentation
 
@@ -54,4 +54,4 @@ The backend has an API, migrations, import/export, local seed loader, contrast c
 
 ## Current scope limits
 
-The starter technology entries and 51 design-topic drafts are pending human review; source-catalogue records are references, not approved findings. SQLite migrations, keyword retrieval, and test-vector search were verified locally. No real embedding provider or embedding data is configured; PostgreSQL/pgvector runtime, frontend dashboard, automated web extraction, and deployment remain unverified. Stage 6 added local security safeguards and a deployment readiness checklist; public deployment is still blocked on the items in that checklist. No paid services were added.
+The starter technology entries and 51 design-topic drafts are pending human review; source-catalogue records are references, not approved findings. SQLite migrations, keyword retrieval, and test-vector search were verified locally. No real embedding provider or embedding data is configured; PostgreSQL/pgvector runtime, dashboard end-to-end browser checks, safe URL extraction, and deployment remain unverified. Stage 6 added local security safeguards and a deployment readiness checklist; public deployment is still blocked on the items in that checklist. No paid services were added.

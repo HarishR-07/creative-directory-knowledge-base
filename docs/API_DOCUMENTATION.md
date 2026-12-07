@@ -12,6 +12,7 @@
 - Administrator-supplied text ingestion tied to a registered source, with job status and idempotency support.
 - Approved-only keyword/hybrid search with category, industry, technology, and limit filters.
 - Knowledge facet updates and an embedding-generation endpoint that requires a registered provider.
+- Authenticated dashboard overview counts, catalogue views, recent ingestion jobs and audit activity (`GET /api/v1/dashboard/overview`, `/catalogue?collection=…`, `/jobs`, `/recent-audit`). These are read-only projections over the existing tables.
 
 ### Planned endpoints and capabilities
 
