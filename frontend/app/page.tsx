@@ -132,6 +132,7 @@ export default function Home() {
           if (motionTechnology) params.set("technology", motionTechnology);
         }
         setRows(await api<Row[]>(`dashboard/catalogue?${params.toString()}`));
+      }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load this section");
     }

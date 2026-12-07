@@ -65,9 +65,9 @@ def dashboard_catalogue(
     db: DbSession,
     _: AdminUser,
     collection: str = Query(min_length=1, max_length=40),
-    category: str | None = Query(default=None, max_length=100),
-    technology: str | None = Query(default=None, max_length=100),
-    review_status: str | None = Query(default=None, max_length=32),
+    category: Annotated[str | None, Query(max_length=100)] = None,
+    technology: Annotated[str | None, Query(max_length=100)] = None,
+    review_status: Annotated[str | None, Query(max_length=32)] = None,
 ) -> list[dict]:
     if collection == "technologies":
         rows = db.scalars(select(Technology).order_by(Technology.category, Technology.name))

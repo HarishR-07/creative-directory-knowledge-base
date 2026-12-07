@@ -61,10 +61,10 @@ Sources and manual entries flow through validation and normalization into draft 
 ## Stage plan
 
 1. Foundation and architecture (this stage).
-2. PostgreSQL models/migrations, knowledge/source CRUD, imports/exports, and internal dashboard (dashboard source/API implementation is committed at `610979541941711c4fd8eec4d4128552118d1142`; migration 0007 and dashboard runtime validation remain pending; live PostgreSQL remains unverified).
+2. PostgreSQL models/migrations, knowledge/source CRUD, imports/exports, and internal dashboard (dashboard is committed; seven SQLite migrations, backend tests, frontend typecheck/build, and local seed verification passed; dashboard HTTP integration and live PostgreSQL remain unverified).
 3. Structured design and technology catalogues with sourced starter records.
 4. Safe ingestion, AI-assisted drafts, duplicate/conflict checks, review and audit (manual-text ingestion slice is implemented; URL fetching and AI drafts remain pending).
 5. pgvector embeddings, filtered retrieval, and evaluation (provider-neutral foundation and local test path are implemented; provider/PostgreSQL validation remains pending).
 6. Security review, tests, documentation completion, and deployment preparation.
 
-Stages 4 and 5 remain incomplete; Stage 6 security/deployment preparation is underway. Stage A dashboard code is implemented and pushed, but actual frontend installation/build, browser/API integration, and the current full backend suite are unverified. The repository has seven migrations, through `0007_source_research_metadata`; do not infer migration runtime success from its presence. See `DEVELOPMENT_PROGRESS.md` and `REMAINING_WORK.md` for the current verification status.
+Stages 4 and 5 remain incomplete; Stage 6 security/deployment preparation is underway. Stage A dashboard code is implemented and pushed. Backend tests, local SQLite migrations/seeding, frontend typecheck, and production build passed; HTTP/browser integration and PostgreSQL remain unverified. See `DEVELOPMENT_PROGRESS.md` and `REMAINING_WORK.md` for the exact verification results.

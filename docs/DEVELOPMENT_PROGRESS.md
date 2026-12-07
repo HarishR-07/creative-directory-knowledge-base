@@ -132,27 +132,31 @@
 - SSRF-safe web/document ingestion and a human review dashboard remain Stage 4 work.
 - Remaining Stage 5 work is listed in `docs/RETRIEVAL.md`. No embedding or LLM provider, cloud database, or paid service is configured.
 
-The repository contains seven sequential migrations through `0007_source_research_metadata`. The prior `alembic check` and migration verification applied only through `0006_semantic_retrieval`; migration 0007 has not yet been run against SQLite.
+The repository contains seven sequential migrations through `0007_source_research_metadata`. See the current stabilization results below for fresh SQLite upgrade, downgrade, seed, and schema-check results.
 
-## Stage A — Internal knowledge-management dashboard (implemented; runtime verification pending)
+## Stage A — Internal knowledge-management dashboard (implemented; build verified; local HTTP integration pending)
 
-**Status:** Dashboard source and APIs are committed and pushed in `610979541941711c4fd8eec4d4128552118d1142`. Frontend installation, actual package typecheck/build, and browser/API integration are not verified.
+**Status:** Dashboard and motion source/API changes are committed and pushed. Frontend package install, actual typecheck, production build, and backend tests now pass; a local HTTP integration attempt could not get the backend health endpoint to respond.
 
 - Added an authenticated overview endpoint with live counts by knowledge state/category, sources, catalogue, examples, jobs and embeddings.
 - Added read-only projections over existing technology, industry, color, design-intelligence, example, and ingestion-job tables. Draft/research statuses are preserved; empty collections remain empty rather than using fabricated sample data.
 - Added a Next.js dashboard with a server-side FastAPI proxy, a short-lived HTTP-only `SameSite=Strict` token cookie, origin checks on state-changing browser requests, and request-size limits.
 - Added screens for overview, knowledge browse/detail/edit/create, review decisions, source catalogue, industry/design/technology catalogues, CSV/JSON import, approved CSV export, ingestion-job monitoring and retrieval search filters.
-- Added dashboard query unit tests for live counts, catalogue projections, motion filters, review decisions, and empty jobs. A previous development report recorded 22 passing tests before the motion additions; that result was not reproduced at commit 6109795.
+- Added dashboard query unit tests for live counts, catalogue projections, motion filters, review decisions, and empty jobs. The current full run passed all 24 backend tests.
 - Added `docs/REMAINING_WORK.md` with the inspected implementation inventory, ordered stages, dependencies and blockers.
 
-### Current verification status at commit 6109795
+### Current verification status (started at commit `deee000`)
 
-- Miniconda base is Python 3.14.10 and does not contain the declared backend packages. A project `backend/.venv` was created; installing `requirements.txt` failed because `pypi.org` DNS lookup failed. No Windows security settings were changed.
-- Frontend `npm install --no-audit --no-fund` failed because `registry.npmjs.org` returned `ENOTFOUND`; no lockfile was generated. The existing `node_modules` directory is incomplete and lacks the `next` package manifest and local `tsc` binary.
-- Backend suite, migration 0007 upgrade/downgrade, disposable database seeding/idempotency, frontend typecheck/build, and browser/API checks remain unverified. Python static compilation and seed JSON checks passed earlier, but do not verify runtime behavior.
+- Installed `backend/requirements.txt` into `backend/.venv` (Python 3.14.10). Standard SQLAlchemy's compiled `.pyd` was denied by Windows Application Control. Reinstalling the same selected SQLAlchemy version without the native extension left the Python fallback in place and imports succeeded. No Windows policy was changed.
+- `npm install --no-audit --no-fund` completed and created `frontend/package-lock.json`. Direct frontend package versions in `package.json` were not changed.
+- Backend unittest suite: 24 tests passed, including the new 0007 upgrade/metadata round-trip/downgrade test, motion filtering/review audit, and approved-only retrieval checks.
+- Disposable SQLite upgrade reached `0007_source_research_metadata`; `alembic check` reported no new operations. Seed counts were 34 sources, 22 technologies, 10 knowledge items, 10 industries, and 61 design-intelligence records. The second seed created zero rows. All 61 design records remained pending; all ten pilot motion records had source links. The existing ignored `backend/creative_directory.db` was not used.
+- `npm run typecheck` and `npm run build` passed. Next.js updated `tsconfig.json` and `next-env.d.ts` for generated types. Build emitted a non-failing warning about an existing `C:\Users\HARISH\package-lock.json` outside the repository; that file was not modified.
+- Local HTTP integration was attempted against a disposable seeded DB, but the backend did not answer `127.0.0.1:8010/health` within the wait window. Login/session, frontend proxy routes, browse/filter/review, and retrieval were therefore not verified over HTTP; no browser automation ran.
+- No paid API, hosted service, production database, public deployment, or Windows security setting was used or changed.
 - Catalogue-specific editing/version history and URL-based record detail routes remain future dashboard work.
 
-The current local branch is `master`, tracking `origin/main`; both resolve to commit `610979541941711c4fd8eec4d4128552118d1142` with a clean working tree at the start of the verification milestone. The existing ignored `backend/creative_directory.db` was not used or modified for verification.
+The verification milestone started at `deee000d6e2c74ce98d8eec4d4128552118d1142` on local `master`, tracking `origin/main`. The ignored `backend/creative_directory.db` was not used or modified.
 
 See `docs/REMAINING_WORK.md` for the remaining Stage A–F checklist.
 
@@ -166,6 +170,8 @@ See `docs/REMAINING_WORK.md` for the remaining Stage A–F checklist.
 - Static Python compilation, JSON parsing/count checks, and `git diff --check` passed at that milestone. Dependency installation was not attempted then; the following verification milestone records later installation attempts and their DNS failures.
 
 ## Verification and stabilisation attempt (2026-12-07)
+
+The first network-restricted attempt below was superseded by the successful dependency installation and verification results recorded earlier in this document. Its failed checks are retained as historical context only.
 
 **Starting revision:** `610979541941711c4fd8eec4d4128552118d1142`, clean local `master` tracking the same `origin/main` commit.
 
