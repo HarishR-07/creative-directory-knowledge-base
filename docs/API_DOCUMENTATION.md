@@ -4,6 +4,7 @@
 
 - `POST /api/v1/creative/brand-profile` returns `brand_profile.v2`: typed profile attributes distinguish user-provided facts, system inferences and unknowns; retrieved approved design knowledge is returned separately and never treated as a fact about the brand. No brand-specific source fetching or persistence occurs. Consumers expecting the earlier `brand_profile.v1` response need to update to the v2 attribute shape.
 - `POST /api/v1/creative/directions` accepts a `creative_brief.v1` request and returns `creative_directions.v1` with two deterministic candidate directions, individual decision objects, relevant approved evidence references, qualitative comparisons, and either a provisional recommendation or `needs_more_information`. Retrieval intents are selected from available profile attributes and bounded to four. Evidence links require compatible knowledge categories and at least two meaningful topical token matches; each link explains that it supports general design reasoning, not a brand fact. This is lexical relevance, not semantic or authority verification. No numeric scores, persistence, external provider calls or URL fetching are used. See `docs/CREATIVE_REASONING_EVALUATION.md` for automated and human evaluation limits.
+- `POST /api/v1/creative/blueprint` accepts `website_blueprint_request.v1` with a brand brief, optional previously returned profile/directions, optional explicit direction ID, preferences, constraints and instructions. It returns `website_blueprint_response.v1`: profile, selected direction, approved evidence and a structured multi-page `website_blueprint.v1` covering page and section plans, design systems, navigation, UX/content, responsive, accessibility/performance, implementation guidance and completeness gaps. Supply `selected_direction_id` when comparison has no recommendation; otherwise the endpoint returns HTTP 409 (`direction_selection_required`) and never silently chooses. A direction/profile snapshot that does not match deterministic recomputation returns 422 (`blueprint_input_mismatch`). Invalid request fields return FastAPI validation errors (422). The request is recomputed and checked, not persisted; no URL is fetched and no external/paid AI provider is called. Proposed colors and typography are labeled as proposals; pairwise contrast ratios are guidance, not a compliance verdict. See the endpoint example below.
 
 - Health (`GET /health`).
 - Single-admin bearer-token login.
@@ -26,6 +27,27 @@
 - Dashboard review queue and multi-user access control.
 
 Administrative writes must require authentication and authorization. Validate all request bodies with Pydantic and return stable error formats. Never expose secrets, raw internal exception details, or unreviewed knowledge through the future consumer retrieval API by default. Add OpenAPI documentation through FastAPI and keep this file aligned when endpoints are implemented.
+
+#### Complete website blueprint example
+
+```json
+{
+  "schema_version": "website_blueprint_request.v1",
+  "brand": {
+    "name": "Bright Acorn",
+    "business_description": "Playful reading games for children",
+    "industry": "Education",
+    "target_audience": ["Children and parents"],
+    "objectives": ["Start a trial"],
+    "desired_action": "Start a trial"
+  },
+  "selected_direction_id": "playful-learning",
+  "constraints": ["No animation"],
+  "additional_instructions": "Use only verified curriculum and outcome claims."
+}
+```
+
+The response contains `brand_profile`, `selected_direction`, `evidence` and a complete `blueprint`; the blueprint includes an executive summary, visual strategy, color and typography systems, page/section details, navigation/footer, conversion journey, storytelling/assets, motion, responsive/accessibility/performance guidance, implementation notes and missing-information/review items. The returned values are deterministic for the same brief and database snapshot. The current engine is a rule-based prototype and does not render a website or promise production-ready creative quality.
 
 The application rejects request bodies larger than 2 MB before buffering them, including chunked bodies. Interactive docs and the OpenAPI document are disabled when `APP_ENV=production`.
 

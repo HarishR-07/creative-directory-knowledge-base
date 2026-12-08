@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ExistingVisualIdentity(BaseModel):
@@ -9,6 +9,13 @@ class ExistingVisualIdentity(BaseModel):
     logo_reference: str | None = Field(default=None, max_length=1000)
     colors: list[str] = Field(default_factory=list, max_length=20)
     notes: str | None = Field(default=None, max_length=4000)
+
+    @field_validator("colors")
+    @classmethod
+    def validate_hex_colors(cls, colors: list[str]) -> list[str]:
+        if any(len(color) != 7 or not color.startswith("#") or any(char not in "0123456789abcdefABCDEF" for char in color[1:]) for color in colors):
+            raise ValueError("Colors must use #RRGGBB hex notation")
+        return colors
 
 
 class BrandBrief(BaseModel):
@@ -139,6 +146,124 @@ class CreativeDirectionsResponse(BaseModel):
     directions: list[CreativeDirection] = Field(min_length=2, max_length=3)
     comparison: DirectionComparison
     evidence: list[DesignKnowledgeReference]
+
+
+class WebsiteBlueprintRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["website_blueprint_request.v1"] = "website_blueprint_request.v1"
+    brand: BrandBrief
+    brand_profile: BrandProfile | None = None
+    available_directions: list[CreativeDirection] | None = Field(default=None, min_length=2, max_length=3)
+    selected_direction_id: str | None = Field(default=None, max_length=100)
+    preferences: list[str] = Field(default_factory=list, max_length=30)
+    constraints: list[str] = Field(default_factory=list, max_length=30)
+    additional_instructions: str | None = Field(default=None, max_length=4000)
+
+
+class BlueprintDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    decision_id: str
+    recommendation: str
+    rationale: str
+    related_profile_attributes: list[str] = Field(default_factory=list)
+    direction_id: str
+    evidence_ids: list[str] = Field(default_factory=list)
+    origin: Literal["user_provided", "knowledge_supported", "system_interpretation", "proposal", "unknown"]
+    assumptions: list[str] = Field(default_factory=list)
+    alternatives: list[str] = Field(default_factory=list)
+
+
+class BlueprintColor(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    hex_value: str = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
+    role: Literal["primary", "secondary", "accent", "background", "surface", "heading_text", "body_text", "border", "success", "warning", "error"]
+    provenance: Literal["user_provided", "proposal"]
+    usage: str
+    rationale: str
+    contrast_checks: list[dict[str, str | float]] = Field(default_factory=list)
+
+
+class BlueprintTypography(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    family: str
+    role: str
+    weight: str
+    fallbacks: list[str]
+    usage: str
+    rationale: str
+    licensing_status: str
+
+
+class WebsiteBlueprintSection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    purpose: str
+    user_problem: str
+    key_message: str
+    content_elements: list[str]
+    composition: str
+    visual_treatment: str
+    imagery_requirements: list[str]
+    interaction_behavior: list[str]
+    actions: list[str]
+    mobile_behavior: str
+    accessibility_requirements: list[str]
+    evidence_ids: list[str] = Field(default_factory=list)
+    rationale: str
+    assumptions: list[str] = Field(default_factory=list)
+    decision_ids: list[str] = Field(default_factory=list)
+
+
+class BlueprintPage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    slug: str
+    purpose: str
+    intended_audience: str
+    primary_action: str
+    secondary_actions: list[str]
+    content_requirements: list[str]
+    navigation_relationships: list[str]
+    sections: list[WebsiteBlueprintSection] = Field(min_length=1, max_length=20)
+
+
+class WebsiteBlueprint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["website_blueprint.v1"] = "website_blueprint.v1"
+    executive_summary: dict
+    visual_strategy: dict
+    color_system: list[BlueprintColor]
+    typography_system: list[BlueprintTypography]
+    pages: list[BlueprintPage] = Field(min_length=1, max_length=20)
+    header_navigation: dict
+    footer: dict
+    ux_conversion_strategy: dict
+    content_storytelling: dict
+    imagery_visual_assets: dict
+    motion_interaction_3d: dict
+    responsive_behavior: dict
+    accessibility_performance: dict
+    technical_implementation: dict
+    decisions: list[BlueprintDecision]
+    completeness: dict
+
+
+class WebsiteBlueprintResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["website_blueprint_response.v1"] = "website_blueprint_response.v1"
+    brand_profile: BrandProfile
+    selected_direction: CreativeDirection
+    evidence: list[DesignKnowledgeReference]
+    blueprint: WebsiteBlueprint
 
 
 class BrandProfile(BaseModel):

@@ -224,6 +224,106 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertEqual(response.json()["detail"], {"code": "creative_provider_unavailable"})
         self.assertNotIn("sensitive", response.text)
 
+    def test_complete_website_blueprint_api_honors_explicit_direction_and_is_stateless(self):
+        approved = KnowledgeItem(title="Approved accessible learning layout", normalized_title="approved accessible learning layout", knowledge_type="curated", category="accessibility", summary="Accessible learning navigation, keyboard and contrast guidance.", review_status="approved")
+        pending = KnowledgeItem(title="Pending animation claims", normalized_title="pending animation claims", knowledge_type="draft", category="motion", summary="Animation performance and engagement claims.", review_status="pending_review")
+        self.db.add_all([approved, pending])
+        self.db.commit()
+        brand = {"name": "Bright Acorn", "business_description": "Playful reading games for children",
+                 "industry": "Education", "business_model": "Family subscription",
+                 "products_services": ["Reading games"], "target_audience": ["Children and parents"],
+                 "market_positioning": "Playful practice for early readers", "objectives": ["Start a trial"],
+                 "desired_action": "Start a trial", "restrictions": ["No animation"],
+                 "existing_visual_identity": {"colors": ["#315B68"]}}
+        directions = self.client.post("/api/v1/creative/directions", json={"brand": brand}).json()
+        selected = directions["directions"][0]
+        before = (self.db.query(KnowledgeItem).count(), self.db.query(Source).count())
+        response = self.client.post("/api/v1/creative/blueprint", json={
+            "brand": brand, "selected_direction_id": selected["direction_id"],
+            "available_directions": directions["directions"], "additional_instructions": "Keep curriculum facts verified."
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["schema_version"], "website_blueprint_response.v1")
+        self.assertEqual(body["selected_direction"]["direction_id"], selected["direction_id"])
+        blueprint = body["blueprint"]
+        self.assertEqual(blueprint["schema_version"], "website_blueprint.v1")
+        for key in ("executive_summary", "visual_strategy", "color_system", "typography_system", "pages",
+                    "header_navigation", "footer", "ux_conversion_strategy", "content_storytelling",
+                    "imagery_visual_assets", "motion_interaction_3d", "responsive_behavior",
+                    "accessibility_performance", "technical_implementation", "decisions", "completeness"):
+            self.assertIn(key, blueprint)
+        self.assertIn("Programs and learning paths", [page["name"] for page in blueprint["pages"]])
+        self.assertEqual(blueprint["motion_interaction_3d"]["recommendations"], [])
+        self.assertEqual(blueprint["color_system"][0]["provenance"], "user_provided")
+        self.assertIsInstance(blueprint["color_system"][0]["contrast_checks"][0]["ratio"], (int, float))
+        evidence_ids = {item["evidence_id"] for item in body["evidence"]}
+        self.assertIn(approved.id, evidence_ids)
+        self.assertNotIn(pending.id, evidence_ids)
+        self.assertTrue(all(set(item["evidence_ids"]) <= evidence_ids for item in blueprint["decisions"]))
+        for page in blueprint["pages"]:
+            self.assertTrue(page["sections"])
+            for section in page["sections"]:
+                self.assertTrue(section["purpose"] and section["rationale"])
+                self.assertTrue(set(section["decision_ids"]) <= {d["decision_id"] for d in blueprint["decisions"]})
+                self.assertTrue(set(section["evidence_ids"]) <= evidence_ids)
+        self.assertEqual(before, (self.db.query(KnowledgeItem).count(), self.db.query(Source).count()))
+
+    def test_complete_blueprint_requires_selection_for_ambiguous_input(self):
+        response = self.client.post("/api/v1/creative/blueprint", json={
+            "brand": {"name": "New Service", "business_description": "A new local service"}
+        })
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(response.json()["detail"]["code"], "direction_selection_required")
+
+    def test_complete_blueprint_rejects_unknown_direction_and_invalid_input(self):
+        payload = {"brand": {"name": "Aster", "business_description": "Luxury watchmaker", "industry": "Watches"},
+                   "selected_direction_id": "fabricated-direction"}
+        response = self.client.post("/api/v1/creative/blueprint", json=payload)
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json()["detail"]["code"], "blueprint_input_mismatch")
+        invalid = self.client.post("/api/v1/creative/blueprint", json={"brand": {"name": "Missing description"}})
+        self.assertEqual(invalid.status_code, 422)
+        invalid_color = self.client.post("/api/v1/creative/blueprint", json={
+            "brand": {"name": "Bad palette", "business_description": "A service", "existing_visual_identity": {"colors": ["red"]}},
+            "selected_direction_id": "clear-service"
+        })
+        self.assertEqual(invalid_color.status_code, 422)
+
+    def test_complete_blueprint_provider_failure_is_sanitized(self):
+        with patch("app.main.build_website_blueprint", side_effect=ProviderUnavailable("private provider detail")):
+            response = self.client.post("/api/v1/creative/blueprint", json={
+                "brand": {"name": "Aster", "business_description": "Luxury watchmaker", "industry": "Watches"},
+                "selected_direction_id": "craft-provenance"
+            })
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["detail"], {"code": "creative_provider_unavailable"})
+        self.assertNotIn("private", response.text)
+
+    def test_complete_blueprints_cover_ten_fictional_brands_deterministically(self):
+        cases = [
+            ("Aster Chronometry", "Independent luxury mechanical watchmaker", "Watches"),
+            ("Bright Acorn", "Playful reading games for children", "Education"),
+            ("Moss & Beam", "Premium handmade walnut furniture", "Furniture"),
+            ("Copper Finch", "Small batch coffee subscription", "Food and beverage"),
+            ("River Signal", "Community river conservation nonprofit", "Nonprofit"),
+            ("Aster Dental", "Family dental clinic", "Healthcare"),
+            ("Northwall", "Cybersecurity services for financial firms", "Professional services"),
+            ("Lantern Farm", "Farm stay and orchard tours", "Hospitality"),
+            ("GaugeWorks", "Industrial sensor manufacturer", "Manufacturing"),
+            ("CourseFoundry", "Technical certification learning platform", "Education"),
+        ]
+        for name, description, industry in cases:
+            brand = {"name": name, "business_description": description, "industry": industry,
+                     "target_audience": ["Customers"], "objectives": ["Learn more"], "desired_action": "Contact us"}
+            first_directions = self.client.post("/api/v1/creative/directions", json={"brand": brand}).json()
+            payload = {"brand": brand, "selected_direction_id": first_directions["directions"][0]["direction_id"]}
+            first = self.client.post("/api/v1/creative/blueprint", json=payload)
+            second = self.client.post("/api/v1/creative/blueprint", json=payload)
+            self.assertEqual(first.status_code, 200, f"{name}: {first.text}")
+            self.assertEqual(first.json(), second.json())
+            self.assertGreaterEqual(len(first.json()["blueprint"]["pages"]), 3)
+
     def test_directions_return_distinct_concepts_and_withhold_recommendation_when_sparse(self):
         response = self.client.post("/api/v1/creative/directions", json={"brand": {
             "name": "Bright Acorn", "business_description": "Learning games for children"

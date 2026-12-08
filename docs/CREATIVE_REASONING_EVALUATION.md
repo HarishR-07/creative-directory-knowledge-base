@@ -47,6 +47,8 @@ Current implementation result: all 16 fictional cases pass all automated checks;
 
 The suite does not compare string similarity as a creativity score. It does not claim that all 16 direction outputs are aesthetically good. All cases use rule-based outputs and the mock/no-network path.
 
+The `POST /api/v1/creative/blueprint` API tests also generate complete blueprints for ten fictional businesses and verify deterministic responses, explicit direction selection, invalid input handling, approved-only evidence references, constraints, evidence integrity, and that no knowledge records are created or changed. This is structural/regression coverage; the ten outputs have not yet received human rubric scores.
+
 ## Human review rubric
 
 Reviewers should assess each output independently on a four-level scale: `Needs revision`, `Partly fits`, `Fits with caveats`, `Strong fit`. Record concrete evidence and avoid a single aggregate score.

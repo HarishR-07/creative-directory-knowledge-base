@@ -8,10 +8,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.creative_engine.schemas import CreativeBriefRequest
+from app.creative_engine.schemas import CreativeBriefRequest, WebsiteBlueprintRequest
 from app.creative_engine.providers import ProviderUnavailable
 from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.service import build_blueprint_preview, understand_brand
+from app.creative_engine.blueprint import (
+    BlueprintInputMismatch,
+    DirectionSelectionRequired,
+    build_website_blueprint,
+)
 from app.dashboard import router as dashboard_router
 from app.db import get_db
 from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
@@ -74,6 +79,19 @@ def create_creative_directions(payload: CreativeBriefRequest, db: DbSession):
 def create_blueprint_preview(payload: CreativeBriefRequest, db: DbSession):
     try:
         return build_blueprint_preview(payload, db)
+    except ProviderUnavailable:
+        raise HTTPException(status_code=503, detail={"code": "creative_provider_unavailable"}) from None
+
+
+@app.post("/api/v1/creative/blueprint", response_model=None)
+def create_website_blueprint(payload: WebsiteBlueprintRequest, db: DbSession):
+    """Return a complete deterministic website blueprint without persistence."""
+    try:
+        return build_website_blueprint(payload, db).model_dump(mode="json")
+    except DirectionSelectionRequired as exc:
+        raise HTTPException(status_code=409, detail={"code": "direction_selection_required", "message": str(exc)}) from None
+    except BlueprintInputMismatch as exc:
+        raise HTTPException(status_code=422, detail={"code": "blueprint_input_mismatch", "message": str(exc)}) from None
     except ProviderUnavailable:
         raise HTTPException(status_code=503, detail={"code": "creative_provider_unavailable"}) from None
 
