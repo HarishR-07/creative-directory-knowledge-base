@@ -57,10 +57,10 @@ def health():
 
 
 @app.post("/api/v1/creative/brand-profile")
-def create_brand_profile(payload: CreativeBriefRequest):
-    """Return a deterministic, provenance-labelled profile; no data is persisted."""
-    profile = understand_brand(payload)
-    return {"schema_version": "brand_profile.v1", **profile.model_dump()}
+def create_brand_profile(payload: CreativeBriefRequest, db: DbSession):
+    """Return a deterministic, provenance-labelled profile without persistence."""
+    profile = understand_brand(payload, db)
+    return profile.model_dump()
 
 
 @app.post("/api/v1/creative/blueprint-preview")

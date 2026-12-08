@@ -2,7 +2,7 @@
 
 ### Implemented endpoints
 
-- `POST /api/v1/creative/brand-profile` validates a manually entered `creative_brief.v1` and returns a deterministic `brand_profile.v1` with user-provided claims and missing information. This development slice uses a mock provider, does not persist data, and does not fetch supplied URLs.
+- `POST /api/v1/creative/brand-profile` returns `brand_profile.v2`: typed profile attributes distinguish user-provided facts, system inferences and unknowns; retrieved approved design knowledge is returned separately and never treated as a fact about the brand. No brand-specific source fetching or persistence occurs. Consumers expecting the earlier `brand_profile.v1` response need to update to the v2 attribute shape.
 
 - Health (`GET /health`).
 - Single-admin bearer-token login.

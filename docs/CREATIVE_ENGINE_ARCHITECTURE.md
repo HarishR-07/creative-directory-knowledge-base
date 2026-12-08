@@ -1,6 +1,6 @@
 # Creative Engine: Phase 1 Architecture Proposal
 
-Status: architecture proposal with an initial stateless implementation. The backend contains strict brief/profile and blueprint schemas, a deterministic mock profile provider, approved-only evidence retrieval with source metadata, citation validation, and a stateless `POST /api/v1/creative/blueprint-preview` endpoint. Blueprint persistence, customer authentication/tenant isolation, external LLM integration, URL fetching, and customer UI are not implemented.
+Status: architecture proposal with a stateless implementation foundation. The backend contains strict brief/profile and blueprint schemas, provenance-aware `brand_profile.v2` output, approved-only general design evidence retrieval, citation validation, and stateless brand-profile/blueprint-preview endpoints. Brand-source verification, blueprint persistence, customer authentication/tenant isolation, external LLM integration, URL fetching, and customer UI are not implemented. General design knowledge is kept separate and is not evidence of brand facts.
 
 ## Executive recommendation
 

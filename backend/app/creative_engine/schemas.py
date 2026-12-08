@@ -17,8 +17,13 @@ class BrandBrief(BaseModel):
     name: str = Field(min_length=1, max_length=240)
     website_url: str | None = Field(default=None, max_length=2048)
     business_description: str = Field(min_length=1, max_length=8000)
+    industry: str | None = Field(default=None, max_length=240)
+    business_model: str | None = Field(default=None, max_length=500)
     products_services: list[str] = Field(default_factory=list, max_length=30)
     target_audience: list[str] = Field(default_factory=list, max_length=30)
+    brand_personality: list[str] = Field(default_factory=list, max_length=20)
+    market_positioning: str | None = Field(default=None, max_length=2000)
+    differentiators: list[str] = Field(default_factory=list, max_length=30)
     objectives: list[str] = Field(default_factory=list, max_length=20)
     competitors: list[str] = Field(default_factory=list, max_length=20)
     desired_action: str | None = Field(default=None, max_length=1000)
@@ -40,17 +45,50 @@ class BrandClaim(BaseModel):
 
     field: str
     value: str | list[str]
-    origin: Literal["user_provided", "interpretation", "assumption"]
+    origin: Literal["user_provided", "source_supported", "system_inference", "unverified_assumption"]
     user_confirmed: bool = False
     evidence_ids: list[str] = Field(default_factory=list)
+    confidence: Literal["high", "medium", "low", "unknown"] = "unknown"
+    explanation: str = ""
+    missing_information: list[str] = Field(default_factory=list)
+
+
+class ProfileAttribute(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    attribute: str
+    value: str | list[str] | dict | None
+    provenance: Literal["user_provided", "source_supported", "system_inference", "unverified_assumption", "unknown"]
+    evidence_ids: list[str] = Field(default_factory=list)
+    confidence: Literal["high", "medium", "low", "unknown"]
+    explanation: str
+    missing_information: list[str] = Field(default_factory=list)
+
+
+class DesignKnowledgeReference(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    evidence_id: str
+    title: str
+    category: str
+    summary: str
+    source: dict | None = None
+    retrieval_mode: str
+    rank_score: float
+    relationship: Literal["general_design_knowledge"] = "general_design_knowledge"
+    limitations: list[str] = Field(default_factory=list)
 
 
 class BrandProfile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    claims: list[BrandClaim]
+    schema_version: Literal["brand_profile.v2"] = "brand_profile.v2"
+    attributes: list[ProfileAttribute]
+    design_knowledge: list[DesignKnowledgeReference] = Field(default_factory=list)
     missing_information: list[str]
-    assumptions: list[str]
+    assumptions: list[str] = Field(default_factory=list)
+    questions: list[str]
+    limitations: list[str] = Field(default_factory=list)
 
 
 class CreativeDecision(BaseModel):

@@ -1,20 +1,96 @@
-from app.creative_engine.providers import LLMProvider, MockLLMProvider
 from app.creative_engine.evidence import retrieve_evidence
-from app.creative_engine.schemas import BrandProfile, CreativeBlueprint, CreativeBriefRequest, validate_blueprint_evidence
+from app.creative_engine.schemas import BrandProfile, CreativeBlueprint, CreativeBriefRequest, ProfileAttribute, validate_blueprint_evidence
 
 
-def understand_brand(request: CreativeBriefRequest, provider: LLMProvider | None = None) -> BrandProfile:
-    selected = provider or MockLLMProvider()
-    result = selected.generate_structured(
-        "brand_profile.v1",
-        {"brand": request.brand.model_dump(mode="json"), "locale": request.locale},
+def understand_brand(request: CreativeBriefRequest, db=None) -> BrandProfile:
+    """Build a provenance-aware profile; design evidence never asserts brand facts."""
+    brand = request.brand
+    missing: list[str] = []
+    attributes: list[ProfileAttribute] = []
+
+    def add(attribute: str, value, *, inferred: bool = False, explanation: str | None = None):
+        if value is None or value == [] or value == "":
+            missing.append(attribute)
+            attributes.append(ProfileAttribute(
+                attribute=attribute, value=None, provenance="unknown", confidence="unknown",
+                explanation="The brief and available brand-specific evidence do not establish this attribute.",
+                missing_information=[attribute],
+            ))
+            return
+        attributes.append(ProfileAttribute(
+            attribute=attribute,
+            value=value,
+            provenance="system_inference" if inferred else "user_provided",
+            confidence="low" if inferred else "high",
+            explanation=explanation or ("A conservative interpretation of the supplied description; confirm with the user." if inferred else "Provided explicitly in the brand brief."),
+        ))
+
+    add("brand_name", brand.name)
+    add("business_description", brand.business_description)
+    add("industry", brand.industry)
+    add("business_model", brand.business_model)
+    add("products_services", brand.products_services)
+    add("target_audience", brand.target_audience)
+    add("market_positioning", brand.market_positioning)
+    add("differentiators", brand.differentiators)
+    add("business_goals", brand.objectives)
+    add("desired_user_action", brand.desired_action)
+    add("brand_constraints", brand.restrictions)
+    add("visual_identity", brand.existing_visual_identity.model_dump(exclude_none=True) if brand.existing_visual_identity.model_dump(exclude_none=True) else None)
+
+    personality = brand.brand_personality
+    if personality:
+        add("brand_personality", personality)
+    else:
+        description = brand.business_description.casefold()
+        signals = {
+            "playful": ("playful", "fun", "game", "children", "kids"),
+            "craft-focused": ("handmade", "craft", "artisan", "craftsmanship"),
+            "technical": ("engineering", "technical", "software", "technology"),
+            "premium": ("luxury", "premium", "fine watch", "high-end"),
+        }
+        inferred = [label for label, words in signals.items() if any(word in description for word in words)]
+        if inferred:
+            add("brand_personality", inferred, inferred=True,
+                explanation="Lexical cues in the user-provided description suggest these traits; they are hypotheses, not established brand attributes.")
+        else:
+            add("brand_personality", None)
+
+    visual_colors = brand.existing_visual_identity.colors
+    if visual_colors:
+        add("brand_colors", visual_colors)
+    else:
+        add("brand_colors", None)
+
+    evidence_result = retrieve_evidence(db, [brand.business_description, brand.industry or ""], limit_per_query=3) if db is not None else {"items": [], "retrieval_modes": []}
+    design_knowledge = [
+        {
+            "evidence_id": item["knowledge_item_id"],
+            "title": item["title"],
+            "category": item["category"],
+            "summary": item["summary"],
+            "source": item["source"],
+            "retrieval_mode": item["retrieval_mode"],
+            "rank_score": item["rank_score"],
+            "relationship": "general_design_knowledge",
+            "limitations": ["This is general design knowledge, not evidence about this brand."],
+        }
+        for item in evidence_result["items"]
+    ]
+    questions = [f"What should we know about {attribute.replace('_', ' ')}?" for attribute in missing if attribute in {"industry", "business_model", "products_services", "target_audience", "market_positioning", "differentiators", "business_goals", "desired_user_action"}]
+    return BrandProfile(
+        attributes=attributes,
+        design_knowledge=design_knowledge,
+        missing_information=missing,
+        assumptions=[f"{item.attribute}: {item.value}" for item in attributes if item.provenance == "unverified_assumption"],
+        questions=questions,
+        limitations=["No brand website or external source was fetched; source-supported brand facts are unavailable in this profile."],
     )
-    return BrandProfile.model_validate(result.payload)
 
 
 def build_blueprint_preview(request: CreativeBriefRequest, db) -> dict:
     """Create a transparent starter blueprint without invoking a paid model."""
-    profile = understand_brand(request)
+    profile = understand_brand(request, db)
     brand = request.brand
     industry_terms = " ".join(brand.products_services)
     evidence = retrieve_evidence(db, [

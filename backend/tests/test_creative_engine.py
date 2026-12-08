@@ -7,7 +7,7 @@ from sqlalchemy.pool import StaticPool
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.creative_engine.evidence import retrieve_evidence
-from app.creative_engine.schemas import CreativeBriefRequest, CreativeBlueprint, validate_blueprint_evidence
+from app.creative_engine.schemas import CreativeBriefRequest, CreativeBlueprint, ProfileAttribute, validate_blueprint_evidence
 from app.creative_engine.service import understand_brand
 from app.creative_engine.providers import ProviderUnavailable
 from app.db import Base, get_db
@@ -46,9 +46,91 @@ class CreativeEngineTests(unittest.TestCase):
             "name": "Northstar", "business_description": "Independent furniture maker"
         }})
         profile = understand_brand(request)
-        self.assertTrue(all(claim.origin == "user_provided" for claim in profile.claims))
+        supplied = [attribute for attribute in profile.attributes if attribute.value is not None]
+        self.assertTrue(all(attribute.provenance == "user_provided" for attribute in supplied if attribute.attribute != "brand_personality"))
         self.assertIn("target_audience", profile.missing_information)
         self.assertEqual(profile.assumptions, [])
+
+    def test_profile_provenance_minimal_input_unknowns_and_inference(self):
+        request = CreativeBriefRequest.model_validate({"brand": {"name": "Tiny Learners", "business_description": "A playful learning game for children"}})
+        profile = understand_brand(request)
+        attributes = {attribute.attribute: attribute for attribute in profile.attributes}
+        self.assertEqual(attributes["brand_personality"].provenance, "system_inference")
+        self.assertEqual(attributes["brand_personality"].confidence, "low")
+        self.assertEqual(attributes["target_audience"].provenance, "unknown")
+        self.assertIn("target_audience", profile.missing_information)
+        self.assertEqual(attributes["brand_colors"].value, None)
+        self.assertIn("target audience", " ".join(profile.questions))
+        self.assertTrue(all(attribute.provenance != "source_supported" for attribute in profile.attributes))
+
+    def test_unverified_assumption_has_explicit_provenance(self):
+        assumption = ProfileAttribute(attribute="positioning", value="premium", provenance="unverified_assumption",
+                                      confidence="low", explanation="Possible interpretation; not confirmed.",
+                                      missing_information=["Confirm intended market position."])
+        self.assertEqual(assumption.provenance, "unverified_assumption")
+        self.assertEqual(assumption.evidence_ids, [])
+
+    def test_complete_user_profile_and_design_knowledge_separation(self):
+        request = CreativeBriefRequest.model_validate({"brand": {
+            "name": "Fable Clock", "business_description": "Luxury watchmaker", "industry": "Watches",
+            "business_model": "Direct to consumer", "products_services": ["Mechanical watches"],
+            "target_audience": ["Collectors"], "brand_personality": ["precise", "understated"],
+            "market_positioning": "Independent premium watches", "differentiators": ["In-house movement"],
+            "objectives": ["Book appointments"], "desired_action": "Schedule a viewing",
+            "restrictions": ["No autoplay"], "existing_visual_identity": {"colors": ["#202020"]}
+        }})
+        profile = understand_brand(request, self.db)
+        values = {attribute.attribute: attribute for attribute in profile.attributes}
+        self.assertEqual(values["industry"].provenance, "user_provided")
+        self.assertEqual(values["target_audience"].value, ["Collectors"])
+        self.assertEqual(profile.missing_information, [])
+        self.assertTrue(all(not attribute.evidence_ids for attribute in profile.attributes))
+
+    def test_design_evidence_is_separate_and_not_brand_source_proof(self):
+        source = Source(name="General design guide", url="https://example.test/design")
+        item = KnowledgeItem(title="Luxury typography guidance", normalized_title="luxury typography guidance", knowledge_type="curated", category="typography", summary="General editorial typography pattern.", review_status="approved", source=source)
+        self.db.add(item)
+        self.db.commit()
+        request = CreativeBriefRequest.model_validate({"brand": {"name": "Clock Co", "business_description": "Luxury watch design"}})
+        profile = understand_brand(request, self.db)
+        self.assertTrue(profile.design_knowledge)
+        self.assertEqual(profile.design_knowledge[0].evidence_id, item.id)
+        self.assertEqual(profile.design_knowledge[0].relationship, "general_design_knowledge")
+        self.assertNotIn(item.id, {identifier for attribute in profile.attributes for identifier in attribute.evidence_ids})
+        self.assertEqual(next(a for a in profile.attributes if a.attribute == "industry").provenance, "unknown")
+
+    def test_pending_and_rejected_design_evidence_excluded(self):
+        records = [
+            KnowledgeItem(title="Pending typography pattern", normalized_title="pending typography pattern", knowledge_type="draft", category="typography", summary="Pending pattern", review_status="pending_review"),
+            KnowledgeItem(title="Rejected typography pattern", normalized_title="rejected typography pattern", knowledge_type="draft", category="typography", summary="Rejected pattern", review_status="rejected"),
+        ]
+        self.db.add_all(records)
+        self.db.commit()
+        profile = understand_brand(CreativeBriefRequest.model_validate({"brand": {"name": "Type Co", "business_description": "Typography design"}}), self.db)
+        self.assertFalse({record.id for record in records} & {item.evidence_id for item in profile.design_knowledge})
+
+    def test_profile_is_stable_and_distinct_across_ten_fictional_businesses(self):
+        cases = [
+            ("Aster Dental", "Family dental clinic", "Healthcare"),
+            ("Copper Finch", "Small-batch coffee roaster", "Food and beverage"),
+            ("Northwall Security", "Cybersecurity software for banks", "Software"),
+            ("Moss & Beam", "Handmade furniture workshop", "Home goods"),
+            ("River Signal", "River habitat conservation nonprofit", "Nonprofit"),
+            ("Lantern Farm", "Farm stay and orchard tours", "Hospitality"),
+            ("Bright Acorn", "Playful reading games for children", "Education"),
+            ("GaugeWorks", "Industrial sensor manufacturer", "Manufacturing"),
+            ("Open Door Legal", "Community legal aid clinic", "Legal services"),
+            ("Supper Map", "Weekly meal planning subscription", "Subscription service"),
+        ]
+        profiles = []
+        for name, description, industry in cases:
+            req = CreativeBriefRequest.model_validate({"brand": {"name": name, "business_description": description, "industry": industry}})
+            first = understand_brand(req).model_dump(mode="json")
+            second = understand_brand(req).model_dump(mode="json")
+            self.assertEqual(first, second)
+            profiles.append(first)
+        self.assertEqual(len({profile["attributes"][0]["value"] for profile in profiles}), 10)
+        self.assertEqual(len({profile["attributes"][2]["value"] for profile in profiles}), 10)
 
     def test_evidence_excludes_pending_and_carries_source_metadata(self):
         source = Source(name="Reviewed guide", url="https://example.test/guide", license="CC BY 4.0", repository_revision="abc123")
@@ -107,6 +189,19 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertEqual(missing.status_code, 422)
         extra = self.client.post("/api/v1/creative/blueprint-preview", json={"brand": {"name": "Northstar", "business_description": "Maker", "unknown": True}})
         self.assertEqual(extra.status_code, 422)
+
+    def test_profile_api_returns_v2_provenance_contract(self):
+        response = self.client.post("/api/v1/creative/brand-profile", json={"brand": {
+            "name": "Aster Dental", "business_description": "A neighborhood dental clinic"
+        }})
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["schema_version"], "brand_profile.v2")
+        attributes = {attribute["attribute"]: attribute for attribute in payload["attributes"]}
+        self.assertEqual(attributes["brand_name"]["provenance"], "user_provided")
+        self.assertEqual(attributes["target_audience"]["provenance"], "unknown")
+        self.assertEqual(attributes["industry"]["evidence_ids"], [])
+        self.assertIn("design_knowledge", payload)
 
     def test_api_excludes_unapproved_evidence_and_preserves_approved_citations(self):
         source = Source(name="Trusted source", url="https://example.test", license="CC BY 4.0")
