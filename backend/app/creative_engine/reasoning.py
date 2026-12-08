@@ -1,6 +1,6 @@
 import re
 
-from app.creative_engine.evidence import retrieve_evidence
+from app.creative_engine.evidence import rank_relevant_evidence, retrieve_evidence
 from app.creative_engine.schemas import (
     CreativeDecisionObject,
     CreativeDirection,
@@ -130,46 +130,33 @@ def plan_retrieval(profile) -> list[tuple[str, str]]:
     return deduplicated[:4]
 
 
-def _category_relevant(decision_category: str, knowledge_category: str) -> bool:
-    category = knowledge_category.casefold().replace("_", " ").replace("-", " ")
-    aliases = {
-        "visual": ("visual", "brand", "layout"),
-        "color": ("color", "colour", "accessibility", "contrast"),
-        "typography": ("typography", "type", "readability", "accessibility"),
-        "layout": ("layout", "information architecture", "navigation", "ux"),
-        "imagery": ("imagery", "image", "visual", "content"),
-        "ux": ("ux", "user experience", "conversion", "navigation", "accessibility"),
-        "motion": ("motion", "animation", "interaction", "accessibility"),
-        "technical": ("performance", "responsive", "technical", "accessibility"),
-    }
-    return any(alias in category for alias in aliases.get(decision_category, (decision_category,)))
-
-
 def validate_decision_evidence(decision: CreativeDecisionObject, evidence_by_id: dict[str, dict]) -> None:
     relationship_ids = {relationship["evidence_id"] for relationship in decision.evidence_relationships}
     if relationship_ids != set(decision.evidence_ids):
         raise ValueError("Evidence relationship entries must match the decision evidence IDs")
-    topic_map = {
-        "visual": "visual identity layout composition", "color": "color contrast accessibility",
-        "typography": "typography readability", "layout": "layout navigation information architecture",
-        "imagery": "imagery accessibility content", "ux": "user experience navigation conversion",
-        "motion": "motion reduced motion performance", "technical": "performance responsive technical feasibility",
-    }
-    topic = _tokens(topic_map.get(decision.category, decision.category))
     for evidence_id in decision.evidence_ids:
         item = evidence_by_id.get(evidence_id)
         if item is None or item.get("review_status") != "approved":
             raise ValueError("Decision evidence must reference an approved retrieved knowledge item")
-        content_tokens = _tokens(f"{item['title']} {item['category']} {item['summary']} {item.get('details') or ''}")
-        if not _category_relevant(decision.category, item["category"]) or len(topic & content_tokens) < 2:
+        assessment = item.get("relevance") or {}
+        if not assessment.get("eligible"):
             raise ValueError("Decision evidence is not sufficiently relevant to its topic")
 
 
 def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
     candidates = _build_candidates(profile)
-    retrieval_plan = plan_retrieval(profile)
-    knowledge = retrieve_evidence(db, [query for _, query in retrieval_plan], limit_per_query=3)
-    evidence_by_id = {item["knowledge_item_id"]: item for item in knowledge["items"]}
+    industry = _as_text(_profile_value(profile, "industry")) or None
+    audience = _as_text(_profile_value(profile, "target_audience")) or None
+    business_model = _as_text(_profile_value(profile, "business_model")) or None
+    topic_by_category = {
+        "visual": "visual identity layout composition", "color": "color contrast accessibility",
+        "typography": "typography readability", "layout": "layout navigation information architecture",
+        "imagery": "imagery photography illustration content", "ux": "user experience navigation conversion",
+        "motion": "motion animation reduced motion", "technical": "performance responsive technical implementation",
+    }
+    query_cache: dict[str, list[dict]] = {}
+    evidence_by_id: dict[str, dict] = {}
+    relevance_by_id: dict[str, list[dict]] = {}
     brand_attrs = [attribute for attribute in profile.attributes if attribute.value is not None]
     related_names = [attribute.attribute for attribute in brand_attrs]
     related_provenance = {attribute.attribute: attribute.provenance for attribute in brand_attrs}
@@ -191,11 +178,28 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
             ("technical", "technical_feasibility", candidate["technical"], "performance responsive technical feasibility"),
         ]
         for index, (category, _field, recommendation, terms) in enumerate(decision_specs, 1):
-            tokens = _tokens(terms)
-            linked = [identifier for identifier, item in evidence_by_id.items()
-                      if _category_relevant(category, item["category"])
-                      and len(tokens & _tokens(f"{item['title']} {item['category']} {item['summary']} {item.get('details') or ''}")) >= 2]
-            evidence_ids.extend(linked)
+            if category not in query_cache:
+                query = " ".join(part for part in (terms, industry or "", audience or "", business_model or "") if part)
+                query_cache[category] = retrieve_evidence(db, [query], limit_per_query=8)["items"]
+            relevant, _rejected = rank_relevant_evidence(
+                query_cache[category], decision_category=category,
+                topic_terms=topic_by_category[category], industry=industry,
+                audience=audience, business_model=business_model, limit=2,
+            )
+            linked = []
+            for item in relevant:
+                identifier = item["knowledge_item_id"]
+                linked.append(identifier)
+                evidence_ids.append(identifier)
+                evidence_by_id[identifier] = item
+                relevance = {
+                    "decision_category": category,
+                    "relationship": item["relevance"]["relationship"],
+                    "reason": item["relevance"]["reason"],
+                    "rank_score": item.get("rank_score"),
+                    "retrieval_intent": category,
+                }
+                relevance_by_id.setdefault(identifier, []).append(relevance)
             decisions.append(CreativeDecisionObject(
                 decision_id=f"{candidate['id']}-{category}", category=category,
                 recommendation=recommendation,
@@ -203,7 +207,16 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
                 related_profile_attributes=related_names,
                 related_attribute_provenance=related_provenance,
                 evidence_ids=linked,
-                evidence_relationships=[{"evidence_id": identifier, "relationship": f"The approved {evidence_by_id[identifier]['category']} item matches the decision topic; it supports general design reasoning, not a brand-specific fact."} for identifier in linked],
+                evidence_relationships=[{
+                    "evidence_id": identifier,
+                    "relationship": evidence_by_id[identifier]["relevance"]["relationship"],
+                    "retrieval_intent": category,
+                    "retrieval_mode": evidence_by_id[identifier]["retrieval_mode"],
+                    "rank_score": str(evidence_by_id[identifier]["rank_score"]),
+                    "decision_category": category,
+                    "reason": evidence_by_id[identifier]["relevance"]["reason"],
+                    "limitations": "; ".join(evidence_by_id[identifier]["relevance"].get("limitations", [])),
+                } for identifier in linked],
                 confidence="medium" if len(brand_attrs) >= 5 else "low",
                 assumptions=[], tradeoffs=["The direction is a concept for evaluation, not a tested outcome."],
                 unresolved_information=unresolved,
@@ -238,7 +251,11 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
         "evidence_support": {candidate["id"]: ("Some decisions cite retrieved approved knowledge." if any(decision.evidence_ids for decision in direction.decisions) else "No relevant approved evidence was retrieved for the decisions.") for candidate, direction in zip(candidates, directions, strict=True)},
         "uncertainty": {candidate["id"]: ("Conflicting constraints need clarification." if conflicts else "Several key profile attributes remain unknown." if profile.missing_information else "Review profile inferences and confirm creative fit.") for candidate in candidates},
     }
-    gaps = [f"No approved evidence was retrieved for {category}." for category in ("brand positioning", "colour identity", "industry-specific design patterns") if not any(category.split()[0] in item["category"].casefold() for item in evidence_by_id.values())]
+    category_labels = {"visual": "visual identity", "color": "colour systems", "typography": "typography",
+                       "layout": "layout/navigation", "imagery": "imagery", "ux": "UX and journeys",
+                       "motion": "motion and interaction", "technical": "technical/performance"}
+    categories_with_evidence = {decision.category for direction in directions for decision in direction.decisions if decision.evidence_ids}
+    gaps = [f"No approved evidence passed the relevance gate for {label}." for category, label in category_labels.items() if category not in categories_with_evidence]
     comparison = DirectionComparison(
         criteria=criteria,
         recommendation_status="recommended" if recommended else "needs_more_information",
@@ -250,13 +267,19 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
     evidence_payload = [
         {
             "evidence_id": item["knowledge_item_id"],
+            "knowledge_item_id": item["knowledge_item_id"],
             "title": item["title"],
             "category": item["category"],
             "summary": item["summary"],
             "source": item["source"],
             "retrieval_mode": item["retrieval_mode"],
             "rank_score": item["rank_score"],
-            "limitations": ["Approved status does not independently establish source authority or claim-level support."],
+            "review_status": item["review_status"],
+            "relationship": item["relevance"]["relationship"],
+            "relevance_reason": item["relevance"]["reason"],
+            "retrieval_intents": sorted({row["retrieval_intent"] for row in relevance_by_id[item["knowledge_item_id"]]}),
+            "decision_relevance": relevance_by_id[item["knowledge_item_id"]],
+            "limitations": item["relevance"].get("limitations", []),
         }
         for item in evidence_by_id.values()
     ]

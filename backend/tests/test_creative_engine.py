@@ -225,7 +225,7 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertNotIn("sensitive", response.text)
 
     def test_complete_website_blueprint_api_honors_explicit_direction_and_is_stateless(self):
-        approved = KnowledgeItem(title="Approved accessible learning layout", normalized_title="approved accessible learning layout", knowledge_type="curated", category="accessibility", summary="Accessible learning navigation, keyboard and contrast guidance.", review_status="approved")
+        approved = KnowledgeItem(title="Approved accessible learning layout", normalized_title="approved accessible learning layout", knowledge_type="curated", category="accessibility", summary="Color contrast and accessibility guidance for keyboard use in learning interfaces.", review_status="approved")
         pending = KnowledgeItem(title="Pending animation claims", normalized_title="pending animation claims", knowledge_type="draft", category="motion", summary="Animation performance and engagement claims.", review_status="pending_review")
         self.db.add_all([approved, pending])
         self.db.commit()
@@ -377,7 +377,13 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertNotIn(pending.id, evidence_ids)
         self.assertNotIn(rejected.id, evidence_ids)
         self.assertLessEqual(decision_ids, evidence_ids)
-        self.assertTrue(any(decision["evidence_ids"] for direction in response.json()["directions"] for decision in direction["decisions"]))
+        supported = [decision for direction in response.json()["directions"] for decision in direction["decisions"] if decision["evidence_ids"]]
+        self.assertTrue(supported)
+        self.assertTrue(all({"decision_category", "retrieval_intent", "retrieval_mode", "rank_score", "reason", "limitations"} <= set(decision["evidence_relationships"][0]) for decision in supported))
+        references = {item["evidence_id"]: item for item in response.json()["evidence"]}
+        self.assertTrue(all(references[decision["evidence_ids"][0]]["decision_relevance"] for decision in supported))
+        self.assertTrue(all(references[decision["evidence_ids"][0]]["knowledge_item_id"] == decision["evidence_ids"][0] for decision in supported))
+        self.assertTrue(all(references[decision["evidence_ids"][0]]["review_status"] == "approved" for decision in supported))
 
     def test_direction_no_evidence_reports_gap_and_preserves_unknowns(self):
         first = self.client.post("/api/v1/creative/directions", json={"brand": {

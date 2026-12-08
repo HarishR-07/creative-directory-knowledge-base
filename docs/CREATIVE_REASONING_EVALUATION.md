@@ -49,6 +49,8 @@ The suite does not compare string similarity as a creativity score. It does not 
 
 The `POST /api/v1/creative/blueprint` API tests also generate complete blueprints for ten fictional businesses and verify deterministic responses, explicit direction selection, invalid input handling, approved-only evidence references, constraints, evidence integrity, and that no knowledge records are created or changed. This is structural/regression coverage; the ten outputs have not yet received human rubric scores.
 
+The retrieval relevance gate has a second synthetic suite with ten contexts (premium/affordable products, healthcare, education, hospitality, nonprofit, B2B technology, local service, creative agency and subscription). Each case tests a relevant approved item against high-keyword-score wrong-industry and wrong-category items plus draft, pending, rejected and archived records. Identical runs must preserve ordering. The suite validates the deterministic gate, not factual correctness or semantic entailment.
+
 ## Human review rubric
 
 Reviewers should assess each output independently on a four-level scale: `Needs revision`, `Partly fits`, `Fits with caveats`, `Strong fit`. Record concrete evidence and avoid a single aggregate score.

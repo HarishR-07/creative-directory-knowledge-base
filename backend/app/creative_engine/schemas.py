@@ -76,14 +76,19 @@ class DesignKnowledgeReference(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     evidence_id: str
+    knowledge_item_id: str | None = None
     title: str
     category: str
     summary: str
     source: dict | None = None
     retrieval_mode: str
     rank_score: float
-    relationship: Literal["general_design_knowledge"] = "general_design_knowledge"
+    review_status: str | None = None
+    relationship: Literal["directly_relevant_design_guidance", "contextual_support", "general_design_knowledge", "weak_or_insufficient_match"] = "general_design_knowledge"
     limitations: list[str] = Field(default_factory=list)
+    retrieval_intents: list[str] = Field(default_factory=list)
+    decision_relevance: list[dict] = Field(default_factory=list)
+    relevance_reason: str | None = None
 
 
 class CreativeDecisionObject(BaseModel):

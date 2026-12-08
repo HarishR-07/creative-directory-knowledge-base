@@ -1,7 +1,122 @@
+import re
+
 from sqlalchemy.orm import Session
 
 from app.models import Source
 from app.retrieval.service import search_knowledge
+
+
+_RELEVANCE_STOP_WORDS = {"about", "after", "also", "and", "are", "audience", "brand", "for", "from", "into", "its", "that", "the", "their", "this", "with"}
+_CATEGORY_TERMS = {
+    "visual": {"visual", "identity", "branding", "design system", "brand strategy"},
+    "color": {"color", "colour", "palette", "contrast", "accessibility"},
+    "typography": {"typography", "type", "readability", "font"},
+    "layout": {"layout", "navigation", "information architecture", "composition"},
+    "imagery": {"imagery", "photography", "illustration", "image"},
+    "ux": {"ux", "user experience", "usability", "conversion", "navigation"},
+    "motion": {"motion", "animation", "interaction", "transition"},
+    "technical": {"technical", "performance", "responsive", "implementation"},
+    "accessibility": {"accessibility", "keyboard", "screen reader", "wcag"},
+}
+
+
+def _tokens(text: str | None) -> set[str]:
+    return {token for token in re.findall(r"[a-z0-9]+", (text or "").casefold()) if len(token) > 3 and token not in _RELEVANCE_STOP_WORDS}
+
+
+def assess_evidence_relevance(
+    item: dict,
+    *,
+    decision_category: str,
+    topic_terms: str,
+    industry: str | None = None,
+    audience: str | None = None,
+    business_model: str | None = None,
+) -> dict:
+    """Explain a deterministic evidence gate; scores are ordering aids, never confidence."""
+    result = {"eligible": False, "score": 0, "relationship": "weak_or_insufficient_match", "reason": "", "rejection_reason": None}
+    if item.get("review_status") != "approved":
+        result["rejection_reason"] = "review_status_not_approved"
+        result["reason"] = "Only approved knowledge can support a creative decision."
+        return result
+    category = str(item.get("category") or "").casefold().replace("_", " ").replace("-", " ")
+    category_terms = _CATEGORY_TERMS.get(decision_category, {decision_category})
+    category_match = any(re.search(rf"\b{re.escape(term)}\b", category) for term in category_terms)
+    if not category_match:
+        result["rejection_reason"] = "decision_knowledge_category_mismatch"
+        result["reason"] = f"Knowledge category '{item.get('category')}' does not match decision category '{decision_category}'."
+        return result
+    content = f"{item.get('title', '')} {item.get('summary', '')} {item.get('details') or ''}"
+    topic_tokens = _tokens(topic_terms)
+    overlap = topic_tokens & _tokens(content)
+    required_overlap = min(2, len(topic_tokens))
+    if len(overlap) < required_overlap:
+        result["rejection_reason"] = "insufficient_topical_overlap"
+        result["reason"] = "Category matched, but item content does not contain enough decision-topic support."
+        return result
+
+    facets = item.get("facets") or {}
+    matched_axes = []
+    for facet_type, requested in (("industry", industry), ("audience", audience), ("business_model", business_model)):
+        available = {" ".join(value.casefold().split()) for value in facets.get(facet_type, []) if isinstance(value, str)}
+        normalized = " ".join((requested or "").casefold().split())
+        if not normalized or not available:
+            continue
+        matched = normalized in available
+        if facet_type != "industry" and not matched:
+            matched = any(re.search(rf"\b{re.escape(value)}\b", normalized) for value in available)
+        if not matched:
+            result["rejection_reason"] = f"{facet_type}_facet_mismatch"
+            result["reason"] = f"The available {facet_type} facets do not match the supplied brand context."
+            return result
+        matched_axes.append(facet_type)
+
+    source = item.get("source")
+    source_metadata = 0 if not source else sum(bool(source.get(key)) for key in ("url", "license", "repository_revision", "last_verified_date"))
+    score = 4 + min(len(overlap), 3) + len(matched_axes) * 2 + source_metadata
+    if "industry" in matched_axes:
+        relationship = "directly_relevant_design_guidance"
+    elif matched_axes:
+        relationship = "contextual_support"
+    else:
+        relationship = "general_design_knowledge"
+    warnings = []
+    if not source:
+        warnings.append("No source metadata is linked.")
+    elif source_metadata < 4:
+        warnings.append("Source provenance metadata is incomplete.")
+    warnings.append("Approval and metadata completeness do not establish source authority or claim-level truth.")
+    reasons = [f"Decision and knowledge categories match ({decision_category}/{item.get('category')}).", f"Topical overlap: {', '.join(sorted(overlap))}."]
+    if matched_axes:
+        reasons.append(f"Context facets match: {', '.join(matched_axes)}.")
+    else:
+        reasons.append("No matching audience/business-model/industry facets were available; treated as general design knowledge.")
+    result.update(eligible=True, score=score, relationship=relationship, reason=" ".join(reasons), limitations=warnings)
+    return result
+
+
+def rank_relevant_evidence(
+    items: list[dict],
+    *,
+    decision_category: str,
+    topic_terms: str,
+    industry: str | None = None,
+    audience: str | None = None,
+    business_model: str | None = None,
+    limit: int = 2,
+) -> tuple[list[dict], list[dict]]:
+    assessed = []
+    rejected = []
+    for item in items:
+        assessment = assess_evidence_relevance(item, decision_category=decision_category, topic_terms=topic_terms,
+                                               industry=industry, audience=audience, business_model=business_model)
+        record = {**item, "relevance": assessment}
+        if assessment["eligible"]:
+            assessed.append(record)
+        else:
+            rejected.append({"evidence_id": item.get("knowledge_item_id"), "reason": assessment["rejection_reason"]})
+    assessed.sort(key=lambda row: (-row["relevance"]["score"], -float(row.get("rank_score") or 0), row.get("knowledge_item_id") or ""))
+    return assessed[:limit], rejected
 
 
 def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int = 4, category: str | None = None) -> dict:
@@ -39,5 +154,9 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
                     "retrieval_mode": mode,
                     "rank_score": hit["score"],
                     "query": query,
+                    "facets": {},
                 }
-    return {"items": list(collected.values()), "retrieval_modes": sorted(set(modes))}
+                for facet in item.facets:
+                    collected[item.id]["facets"].setdefault(facet.facet_type, []).append(facet.value)
+    ordered = sorted(collected.values(), key=lambda item: (-float(item["rank_score"] or 0), item["knowledge_item_id"]))
+    return {"items": ordered, "retrieval_modes": sorted(set(modes))}

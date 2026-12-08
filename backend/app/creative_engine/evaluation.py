@@ -1,6 +1,7 @@
 from app.creative_engine.schemas import CreativeBriefRequest
 from app.creative_engine.service import understand_brand
 from app.creative_engine.reasoning import generate_creative_directions
+from app.creative_engine.evidence import rank_relevant_evidence
 
 
 FICTIONAL_CASES = [
@@ -21,6 +22,48 @@ FICTIONAL_CASES = [
     {"id": "sparse", "name": "New Service", "description": "A new local service", "industry": None, "business_model": None, "audience": [], "positioning": None, "goal": []},
     {"id": "uncertain-conflict", "name": "Motion Maybe", "description": "A service company considering a new website", "industry": None, "business_model": None, "audience": [], "positioning": None, "goal": [], "preferences": ["Use animation in the interface"], "restrictions": ["No animation or motion"]},
 ]
+
+
+RETRIEVAL_EVALUATION_CASES = [
+    {"id": "premium-product", "industry": "watches", "category": "visual", "topic": "visual identity craft materials", "title": "Craft visual identity for watches", "summary": "Visual identity guidance for watch product craft and material storytelling."},
+    {"id": "affordable-product", "industry": "furniture", "category": "layout", "topic": "layout navigation product comparison", "title": "Furniture product comparison layout", "summary": "Layout and navigation guidance for product comparison and dimensions."},
+    {"id": "healthcare-service", "industry": "healthcare", "category": "accessibility", "topic": "accessibility keyboard screen reader", "title": "Accessible healthcare service patterns", "summary": "Accessibility guidance for keyboard, screen reader and service forms."},
+    {"id": "education-platform", "industry": "education", "category": "accessibility", "topic": "accessibility learning keyboard", "title": "Accessible learning interface", "summary": "Learning accessibility, keyboard navigation and readable instructions."},
+    {"id": "hospitality", "industry": "hospitality", "category": "imagery", "topic": "imagery photography place", "title": "Hospitality place photography", "summary": "Photography and imagery guidance for depicting guest places accurately."},
+    {"id": "nonprofit", "industry": "nonprofit", "category": "ux", "topic": "user experience conversion donation", "title": "Nonprofit donation user experience", "summary": "Donation conversion and user experience for nonprofit participation."},
+    {"id": "b2b-technology", "industry": "technology", "category": "technical", "topic": "performance responsive implementation", "title": "B2B technology performance", "summary": "Technical implementation guidance for responsive performance and product documentation."},
+    {"id": "local-service", "industry": "local services", "category": "ux", "topic": "user experience navigation appointment", "title": "Local service appointment navigation", "summary": "User experience and navigation patterns for appointment booking."},
+    {"id": "creative-agency", "industry": "creative services", "category": "typography", "topic": "typography readability hierarchy", "title": "Creative agency typography hierarchy", "summary": "Typography and readability guidance for creative service case studies."},
+    {"id": "subscription", "industry": "subscription", "category": "ux", "topic": "user experience conversion subscription", "title": "Subscription conversion journey", "summary": "User experience guidance for transparent subscription conversion and renewal."},
+]
+
+
+def evaluate_retrieval_cases() -> dict:
+    """Exercise deterministic relevance decisions against synthetic evidence."""
+    results = []
+    for case in RETRIEVAL_EVALUATION_CASES:
+        correct = {"knowledge_item_id": f"relevant-{case['id']}", "title": case["title"], "category": case["category"],
+                   "summary": case["summary"], "details": None, "review_status": "approved", "source": None,
+                   "retrieval_mode": "keyword", "rank_score": 0.01, "facets": {"industry": [case["industry"]]}}
+        misleading = {**correct, "knowledge_item_id": f"wrong-industry-{case['id']}", "facets": {"industry": ["unrelated industry"]}, "rank_score": 0.99}
+        category_decoy = {**correct, "knowledge_item_id": f"wrong-category-{case['id']}", "category": "unrelated", "rank_score": 0.98}
+        unapproved = [{**correct, "knowledge_item_id": f"{status}-{case['id']}", "review_status": status}
+                      for status in ("draft", "pending_review", "rejected", "archived")]
+        candidates = [misleading, category_decoy, *unapproved, correct]
+        first, rejected = rank_relevant_evidence(candidates, decision_category=case["category"], topic_terms=case["topic"], industry=case["industry"], limit=2)
+        second, _ = rank_relevant_evidence(candidates, decision_category=case["category"], topic_terms=case["topic"], industry=case["industry"], limit=2)
+        rejected_ids = {row["evidence_id"] for row in rejected}
+        checks = {
+            "relevant_approved_match_selected": bool(first) and first[0]["knowledge_item_id"] == correct["knowledge_item_id"],
+            "wrong_industry_excluded": misleading["knowledge_item_id"] in rejected_ids,
+            "wrong_category_excluded": category_decoy["knowledge_item_id"] in rejected_ids,
+            "nonapproved_states_excluded": all(row["knowledge_item_id"] in rejected_ids for row in unapproved),
+            "stable_order": [row["knowledge_item_id"] for row in first] == [row["knowledge_item_id"] for row in second],
+        }
+        results.append({"case_id": case["id"], "checks": checks, "passed": all(checks.values())})
+    return {"case_count": len(results), "passed_cases": sum(row["passed"] for row in results),
+            "failed_cases": [row for row in results if not row["passed"]], "results": results,
+            "limitations": ["Synthetic checks validate deterministic filtering and ranking only; they do not prove factual correctness, source authority, or creative quality."]}
 
 
 def evaluate_fictional_cases(db) -> dict:
