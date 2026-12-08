@@ -1,0 +1,143 @@
+import re
+
+from app.creative_engine.evidence import retrieve_evidence
+from app.creative_engine.schemas import (
+    CreativeDecisionObject,
+    CreativeDirection,
+    CreativeDirectionsResponse,
+    DirectionComparison,
+)
+
+STOP_WORDS = {"about", "after", "also", "and", "are", "audience", "brand", "for", "from", "into", "its", "that", "the", "their", "this", "with"}
+
+
+def _tokens(value: str) -> set[str]:
+    return {word for word in re.findall(r"[a-z0-9]+", value.casefold()) if len(word) > 3 and word not in STOP_WORDS}
+
+
+def _profile_value(profile, name: str):
+    attribute = next((item for item in profile.attributes if item.attribute == name), None)
+    return attribute if attribute and attribute.value else None
+
+
+def _as_text(attribute) -> str:
+    if attribute is None:
+        return ""
+    return " ".join(attribute.value) if isinstance(attribute.value, list) else str(attribute.value)
+
+
+def _build_candidates(profile):
+    description = _as_text(_profile_value(profile, "business_description")).casefold()
+    industry = _as_text(_profile_value(profile, "industry")).casefold()
+    position = _as_text(_profile_value(profile, "market_positioning")).casefold()
+    products = _as_text(_profile_value(profile, "products_services")).casefold()
+    context = " ".join((description, industry, position, products))
+    if any(word in context for word in ("watch", "jewelry", "luxury", "artisan", "handmade", "craft")):
+        candidates = [
+            {"id": "craft-provenance", "name": "Material and provenance", "concept": "Make confirmed materials, making process and product detail the primary story.", "perception": "Considered, tactile and trustworthy", "visual": "Restrained compositions that give verified object details room; avoid unverified heritage cues.", "colour": "Start from supplied brand colors; otherwise keep color proposals provisional and validate contrast.", "type": "Pair a distinctive display face with highly legible product-detail typography; verify licensing.", "layout": ["Large product detail followed by concise evidence and specifications", "Editorial pacing with deliberate whitespace"], "imagery": "Original, licensed close-up imagery of actual products and confirmed process.", "ux": "Support inspection and comparison before asking for purchase or appointment.", "motion": ["Use only subtle transitions that clarify inspection; provide reduced-motion behavior."], "technical": "Prioritize responsive high-resolution imagery and fast product-detail delivery; avoid unnecessary 3D."},
+            {"id": "precision-instrument", "name": "Precision instrument", "concept": "Explain function, engineering and choices through a clear product-information system.", "perception": "Precise, capable and transparent", "visual": "Structured grids and annotated detail, with decorative storytelling subordinate to product understanding.", "colour": "Use supplied colors for identity; use neutral functional surfaces only as a proposed system, not as asserted brand colors.", "type": "Prioritize highly readable labels, specifications and comparison data.", "layout": ["Specification-led product pages", "Persistent access to model comparison and service details"], "imagery": "Combine accurate product photography with diagrams only when verified product information exists.", "ux": "Make comparison, availability and the next purchase step straightforward.", "motion": ["Prefer static diagrams; animate only to explain a real mechanism."], "technical": "Use semantic HTML and optimized image delivery; no special rendering stack is justified by the brief."},
+        ]
+        if any(word in context for word in ("engineering", "precision", "instrument")):
+            return [candidates[1], candidates[0]]
+        return candidates
+    if any(word in context for word in ("child", "children", "kid", "learning", "education", "school", "student")):
+        return [
+            {"id": "guided-discovery", "name": "Guided discovery", "concept": "Organize the experience around a clear sequence of small learning or exploration steps.", "perception": "Encouraging, approachable and purposeful", "visual": "Warm, legible hierarchy with visual cues that clarify progress rather than decorate every surface.", "colour": "Use supplied identity colors; any additional palette is provisional and must pass contrast checks.", "type": "Choose friendly but highly readable type with clear hierarchy for the learner age range, which remains to be confirmed.", "layout": ["One primary task per view where the product supports it", "Progress and help remain easy to locate"], "imagery": "Use original illustrations or real imagery appropriate to the confirmed age group; avoid assumptions about users.", "ux": "Make instructions, progress and recovery from mistakes explicit; validate child and adult journeys separately.", "motion": ["Use short purposeful feedback only; respect reduced motion and allow interaction without animation."], "technical": "Prefer lightweight semantic components and touch/keyboard support; avoid canvas-only learning content."},
+            {"id": "calm-learning-studio", "name": "Calm learning studio", "concept": "Create a focused environment that foregrounds lesson content, comprehension and trusted guidance.", "perception": "Calm, supportive and credible", "visual": "Low-clutter content layouts with predictable controls and visible separation between instruction and optional enrichment.", "colour": "Keep content contrast strong and chromatic decoration restrained; do not assert colors as the brand identity.", "type": "Use a legible text-first hierarchy for instructions, reading and adult-facing curriculum information.", "layout": ["Content-first lesson and curriculum pages", "Separate learner tasks from parent or educator information when needs differ"], "imagery": "Use imagery only when it supports comprehension or trust and has appropriate rights and alternatives.", "ux": "Prioritize predictable navigation, comprehension and parent/educator trust; confirm the primary user before detailed flows.", "motion": ["Default to minimal motion; add feedback only where it improves task understanding."], "technical": "Keep core learning accessible without animation or client-side visual effects."},
+        ]
+    if any(word in context for word in ("nonprofit", "conservation", "community", "advocacy", "charity")):
+        return [
+            {"id": "community-action", "name": "Community action", "concept": "Help visitors understand local relevance and take a clear, practical next step.", "perception": "Human, participatory and grounded", "visual": "People and place lead; use only authorized, accurately contextual imagery.", "colour": "Honor supplied identity; use restrained accessible contrast for action paths.", "type": "Use approachable, readable typography and clear action labels.", "layout": ["Local stories and participation paths", "Make volunteering, donating or learning actions easy to find without assuming which is primary"], "imagery": "Use consented, correctly captioned community imagery; never imply a story or outcome that is unverified.", "ux": "Clarify how to participate and what happens next.", "motion": ["Avoid motion that delays access to essential information."], "technical": "Favor lightweight pages, accessible forms and clear privacy notices."},
+            {"id": "evidence-led-impact", "name": "Evidence-led impact", "concept": "Organize the story around verified goals, activities and measurable outcomes.", "perception": "Accountable, clear and credible", "visual": "Information-led hierarchy that distinguishes evidence, plans and aspirations.", "colour": "Use existing identity colors; any data colors require contrast and non-color labels.", "type": "Prioritize readable data labels and scannable explanations.", "layout": ["Separate current results from future goals", "Provide methodology and context beside impact claims"], "imagery": "Use documentary visuals only where rights, context and consent are established.", "ux": "Let funders, participants and community members reach the information relevant to them.", "motion": ["Use static charts by default; motion is optional and never the only way to perceive data."], "technical": "Choose accessible data components and optimize for low-bandwidth access."},
+        ]
+    return [
+        {"id": "editorial-narrative", "name": "Editorial narrative", "concept": "Explain the offer through a deliberate narrative from audience need to verified value and action.", "perception": "Distinctive and considered", "visual": "Strong type hierarchy, intentional pacing and a small number of high-value visual moments.", "colour": "Use supplied brand colors; otherwise label any palette proposal as provisional and validate contrast.", "type": "Pair an expressive heading style with a highly readable body face, subject to licensing review.", "layout": ["Use narrative sequencing to make the offer understandable", "Give evidence and key actions clear visual prominence"], "imagery": "Use original, licensed imagery tied to verified products, services or process.", "ux": "Guide users from understanding to a relevant action without unsupported claims.", "motion": ["Use motion only to explain transitions or state; honor reduced-motion preferences."], "technical": "Keep the experience semantic, responsive and performant; add libraries only for demonstrated interaction needs."},
+        {"id": "functional-clarity", "name": "Functional clarity", "concept": "Reduce friction by making choices, information and the next action immediately legible.", "perception": "Dependable, direct and easy to use", "visual": "A modular information system with predictable patterns and minimal decorative competition.", "colour": "Use supplied identity colors with contrast checks; avoid inventing a brand palette.", "type": "Favor readable type sizes, stable hierarchy and clear labels over stylistic novelty.", "layout": ["Group content by user task and decision", "Keep navigation and action placement consistent across pages"], "imagery": "Use imagery selectively where it clarifies a product, place or service.", "ux": "Prioritize task completion, transparent expectations and accessible controls.", "motion": ["Default to no decorative motion; animate only useful feedback with an accessible alternative."], "technical": "Prefer maintainable components, lightweight assets and progressive enhancement."},
+    ]
+
+
+def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
+    candidates = _build_candidates(profile)
+    search_queries = ["accessibility contrast keyboard responsive design", "typography readability hierarchy", "layout navigation user experience", "motion reduced motion performance"]
+    knowledge = retrieve_evidence(db, search_queries, limit_per_query=4)
+    evidence_by_id = {item["knowledge_item_id"]: item for item in knowledge["items"]}
+    brand_attrs = [attribute for attribute in profile.attributes if attribute.value is not None]
+    related_names = [attribute.attribute for attribute in brand_attrs]
+    unresolved = profile.missing_information
+
+    directions = []
+    for candidate in candidates:
+        evidence_ids = []
+        decisions = []
+        decision_specs = [
+            ("visual", "visual_philosophy", candidate["visual"], "visual identity layout composition"),
+            ("color", "colour_strategy", candidate["colour"], "color contrast accessibility"),
+            ("typography", "typography_strategy", candidate["type"], "typography readability"),
+            ("layout", "layout_principles", "; ".join(candidate["layout"]), "layout navigation information architecture"),
+            ("imagery", "imagery_approach", candidate["imagery"], "imagery accessibility content"),
+            ("ux", "ux_interaction_philosophy", candidate["ux"], "user experience navigation conversion"),
+            ("motion", "motion_recommendations", "; ".join(candidate["motion"]), "motion reduced motion performance"),
+            ("technical", "technical_feasibility", candidate["technical"], "performance responsive technical feasibility"),
+        ]
+        for index, (category, _field, recommendation, terms) in enumerate(decision_specs, 1):
+            tokens = _tokens(terms)
+            linked = [identifier for identifier, item in evidence_by_id.items()
+                      if len(tokens & _tokens(f"{item['title']} {item['category']} {item['summary']} {item.get('details') or ''}")) >= 2]
+            evidence_ids.extend(linked)
+            decisions.append(CreativeDecisionObject(
+                decision_id=f"{candidate['id']}-{category}", category=category,
+                recommendation=recommendation,
+                reasoning=f"This is a provisional design approach derived from the selected direction. General design evidence is linked only when retrieved content shares the decision topic; it does not establish a fact about the brand.",
+                related_profile_attributes=related_names,
+                evidence_ids=linked,
+                confidence="medium" if len(brand_attrs) >= 5 else "low",
+                assumptions=[], tradeoffs=["The direction is a concept for evaluation, not a tested outcome."],
+                unresolved_information=unresolved,
+            ))
+        directions.append(CreativeDirection(
+            direction_id=candidate["id"], name=candidate["name"], core_concept=candidate["concept"],
+            intended_perception=candidate["perception"], visual_philosophy=candidate["visual"],
+            colour_strategy=candidate["colour"], typography_strategy=candidate["type"],
+            layout_principles=candidate["layout"], imagery_approach=candidate["imagery"],
+            ux_interaction_philosophy=candidate["ux"], motion_recommendations=candidate["motion"],
+            accessibility_considerations=["Use semantic structure and keyboard-operable controls.", "Check text/control contrast and never communicate meaning by color alone.", "Provide reduced-motion behavior when motion is used."],
+            technical_feasibility=candidate["technical"], decisions=decisions,
+            rationale=f"The direction responds to available profile information: {', '.join(related_names)}. Unknown or inferred profile values remain uncertain and are not promoted to facts.",
+            assumptions=[], unresolved_questions=profile.questions,
+            advantages=["Provides a coherent organizing concept.", "Keeps accessibility and performance constraints explicit."],
+            disadvantages=["Requires user review because no visual testing or brand-source verification has occurred."],
+        ))
+
+    complete = all(_profile_value(profile, field) for field in ("target_audience", "business_goals"))
+    recommended = candidates[0]["id"] if complete else None
+    criteria = {
+        "brand_relevance": {candidate["id"]: "Uses the available offer and positioning as a distinct organizing strategy; confirm fit with the brand owner." for candidate in candidates},
+        "audience_suitability": {candidate["id"]: ("Can be assessed against the supplied audience." if _profile_value(profile, "target_audience") else "Unknown: audience is missing.") for candidate in candidates},
+        "accessibility": {candidate["id"]: "Both include semantic, keyboard, contrast and motion considerations; implementation must verify them." for candidate in candidates},
+        "technical_feasibility": {candidate["id"]: candidate["technical"] for candidate in candidates},
+        "evidence_support": {candidate["id"]: ("Some decisions cite retrieved approved knowledge." if any(decision.evidence_ids for decision in direction.decisions) else "No relevant approved evidence was retrieved for the decisions.") for candidate, direction in zip(candidates, directions, strict=True)},
+        "uncertainty": {candidate["id"]: ("Several key profile attributes remain unknown." if unresolved else "Review profile inferences and confirm creative fit.") for candidate in candidates},
+    }
+    gaps = [f"No approved evidence was retrieved for {category}." for category in ("brand positioning", "colour identity", "industry-specific design patterns") if not any(category.split()[0] in item["category"].casefold() for item in evidence_by_id.values())]
+    comparison = DirectionComparison(
+        criteria=criteria,
+        recommendation_status="recommended" if recommended else "needs_more_information",
+        recommended_direction_id=recommended,
+        recommendation_rationale=("A direction can be tentatively recommended from supplied audience and goal fields, but user validation is still needed." if recommended else "Audience and/or business goal information is missing, so the system presents alternatives without selecting a winner."),
+        knowledge_gaps=gaps,
+    )
+    evidence_payload = [
+        {
+            "evidence_id": item["knowledge_item_id"],
+            "title": item["title"],
+            "category": item["category"],
+            "summary": item["summary"],
+            "source": item["source"],
+            "retrieval_mode": item["retrieval_mode"],
+            "rank_score": item["rank_score"],
+            "limitations": ["Approved status does not independently establish source authority or claim-level support."],
+        }
+        for item in evidence_by_id.values()
+    ]
+    return CreativeDirectionsResponse(brand_profile=profile, directions=directions, comparison=comparison,
+                                      evidence=evidence_payload)

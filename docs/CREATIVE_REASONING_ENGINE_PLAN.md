@@ -2,6 +2,8 @@
 
 ## Scope and current state
 
+Implementation update: the repository now includes `brand_profile.v2` and a deterministic `/api/v1/creative/directions` endpoint that returns two candidate directions, evidence-linked design decisions and a qualitative comparison. These are rule-based candidates, not LLM-generated creative strategy; evidence matching is lexical and does not assess source authority. Full blueprint generation and customer persistence remain future work.
+
 This is an architecture and planning document. It makes no application or database changes. The audited checkout is commit `875e9def1f55a9cf416e98bb8ce4dec3a0f001f9` on `master`.
 
 The existing engine is a stateless FastAPI preview built from manually entered briefs. Pydantic models define `creative_brief.v1`, a profile and a broad `creative_blueprint.v1`. `MockLLMProvider` deterministically echoes a small subset of supplied brand fields and reports missing audience/objectives/action. `build_blueprint_preview` calls the profile function, performs three keyword retrievals through the approved-only knowledge search, then constructs a largely fixed blueprint template. Evidence is returned as item-level provenance, but generated decisions currently carry empty evidence lists. Citation validation exists for IDs supplied to the validator, but does not ground the present template's rationale. Provider result metadata is not retained by the profile service. The preview is not persisted and does not fetch supplied URLs.

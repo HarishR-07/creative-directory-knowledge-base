@@ -79,6 +79,65 @@ class DesignKnowledgeReference(BaseModel):
     limitations: list[str] = Field(default_factory=list)
 
 
+class CreativeDecisionObject(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    decision_id: str
+    category: Literal["concept", "perception", "visual", "color", "typography", "layout", "imagery", "ux", "motion", "accessibility", "technical"]
+    recommendation: str
+    reasoning: str
+    related_profile_attributes: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    confidence: Literal["high", "medium", "low", "unknown"]
+    assumptions: list[str] = Field(default_factory=list)
+    tradeoffs: list[str] = Field(default_factory=list)
+    unresolved_information: list[str] = Field(default_factory=list)
+
+
+class CreativeDirection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    direction_id: str
+    name: str
+    core_concept: str
+    intended_perception: str
+    visual_philosophy: str
+    colour_strategy: str
+    typography_strategy: str
+    layout_principles: list[str]
+    imagery_approach: str
+    ux_interaction_philosophy: str
+    motion_recommendations: list[str]
+    accessibility_considerations: list[str]
+    technical_feasibility: str
+    decisions: list[CreativeDecisionObject]
+    rationale: str
+    assumptions: list[str]
+    unresolved_questions: list[str]
+    advantages: list[str]
+    disadvantages: list[str]
+
+
+class DirectionComparison(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    criteria: dict[str, dict[str, str]]
+    recommendation_status: Literal["recommended", "needs_more_information"]
+    recommended_direction_id: str | None
+    recommendation_rationale: str
+    knowledge_gaps: list[str]
+
+
+class CreativeDirectionsResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["creative_directions.v1"] = "creative_directions.v1"
+    brand_profile: BrandProfile
+    directions: list[CreativeDirection] = Field(min_length=2, max_length=3)
+    comparison: DirectionComparison
+    evidence: list[DesignKnowledgeReference]
+
+
 class BrandProfile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

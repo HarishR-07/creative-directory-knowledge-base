@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.creative_engine.schemas import CreativeBriefRequest
 from app.creative_engine.providers import ProviderUnavailable
+from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.service import build_blueprint_preview, understand_brand
 from app.dashboard import router as dashboard_router
 from app.db import get_db
@@ -61,6 +62,12 @@ def create_brand_profile(payload: CreativeBriefRequest, db: DbSession):
     """Return a deterministic, provenance-labelled profile without persistence."""
     profile = understand_brand(payload, db)
     return profile.model_dump()
+
+
+@app.post("/api/v1/creative/directions")
+def create_creative_directions(payload: CreativeBriefRequest, db: DbSession):
+    profile = understand_brand(payload, db)
+    return generate_creative_directions(profile, db).model_dump()
 
 
 @app.post("/api/v1/creative/blueprint-preview")

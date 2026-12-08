@@ -221,3 +221,75 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["detail"], {"code": "creative_provider_unavailable"})
         self.assertNotIn("sensitive", response.text)
+
+    def test_directions_return_distinct_concepts_and_withhold_recommendation_when_sparse(self):
+        response = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Bright Acorn", "business_description": "Learning games for children"
+        }})
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["schema_version"], "creative_directions.v1")
+        self.assertEqual(len(body["directions"]), 2)
+        self.assertNotEqual(body["directions"][0]["layout_principles"], body["directions"][1]["layout_principles"])
+        self.assertNotEqual(body["directions"][0]["ux_interaction_philosophy"], body["directions"][1]["ux_interaction_philosophy"])
+        self.assertEqual(body["comparison"]["recommendation_status"], "needs_more_information")
+        self.assertIsNone(body["comparison"]["recommended_direction_id"])
+
+    def test_direction_archetypes_differ_across_industries(self):
+        watches = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Aster", "business_description": "Luxury watchmaker", "industry": "Watches"
+        }}).json()
+        education = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Acorn", "business_description": "Learning games for children", "industry": "Education"
+        }}).json()
+        self.assertEqual(watches["directions"][0]["direction_id"], "craft-provenance")
+        self.assertEqual(education["directions"][0]["direction_id"], "guided-discovery")
+        self.assertNotEqual(watches["directions"][0]["core_concept"], education["directions"][0]["core_concept"])
+
+    def test_same_industry_different_positioning_changes_directions(self):
+        first = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Metal One", "business_description": "Engineering-led watchmaker", "industry": "Watches",
+            "market_positioning": "Precision instruments for collectors"
+        }}).json()
+        second = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Metal Two", "business_description": "Independent handmade watchmaker", "industry": "Watches",
+            "market_positioning": "Hand-finished heirloom pieces"
+        }}).json()
+        self.assertEqual(first["directions"][0]["direction_id"], "precision-instrument")
+        self.assertNotEqual(first["directions"][0]["name"], second["directions"][0]["name"])
+        self.assertNotEqual(first["directions"][0]["core_concept"], second["directions"][0]["core_concept"])
+
+    def test_direction_decisions_link_only_approved_relevant_evidence(self):
+        approved = KnowledgeItem(title="Accessible keyboard contrast patterns", normalized_title="accessible keyboard contrast patterns", knowledge_type="curated", category="accessibility", summary="Accessibility contrast keyboard responsive design guidance.", review_status="approved")
+        pending = KnowledgeItem(title="Pending motion performance", normalized_title="pending motion performance", knowledge_type="draft", category="motion", summary="Motion reduced motion performance recommendations.", review_status="pending_review")
+        rejected = KnowledgeItem(title="Rejected type guidance", normalized_title="rejected type guidance", knowledge_type="draft", category="typography", summary="Typography readability hierarchy.", review_status="rejected")
+        self.db.add_all([approved, pending, rejected])
+        self.db.commit()
+        response = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Northwall", "business_description": "Cybersecurity services for small businesses"
+        }})
+        self.assertEqual(response.status_code, 200)
+        evidence_ids = {evidence["evidence_id"] for evidence in response.json()["evidence"]}
+        decision_ids = {evidence_id for direction in response.json()["directions"] for decision in direction["decisions"] for evidence_id in decision["evidence_ids"]}
+        self.assertIn(approved.id, evidence_ids)
+        self.assertNotIn(pending.id, evidence_ids)
+        self.assertNotIn(rejected.id, evidence_ids)
+        self.assertLessEqual(decision_ids, evidence_ids)
+        self.assertTrue(any(decision["evidence_ids"] for direction in response.json()["directions"] for decision in direction["decisions"]))
+
+    def test_direction_no_evidence_reports_gap_and_preserves_unknowns(self):
+        first = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Unknown Co", "business_description": "A new service"
+        }}).json()
+        second = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Unknown Co", "business_description": "A new service"
+        }}).json()
+        self.assertEqual(first, second)
+        self.assertEqual(first["evidence"], [])
+        self.assertTrue(first["comparison"]["knowledge_gaps"])
+        self.assertTrue(first["brand_profile"]["missing_information"])
+        self.assertEqual(first["comparison"]["recommendation_status"], "needs_more_information")
+
+    def test_directions_api_rejects_invalid_input(self):
+        response = self.client.post("/api/v1/creative/directions", json={"brand": {"name": "Missing description"}})
+        self.assertEqual(response.status_code, 422)
