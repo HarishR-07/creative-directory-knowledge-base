@@ -1,6 +1,7 @@
 import re
 
 from app.creative_engine.evidence import rank_relevant_evidence, retrieve_evidence
+from app.creative_engine.industry_intelligence import resolve_industry_plan
 from app.creative_engine.schemas import (
     CreativeDecisionObject,
     CreativeDirection,
@@ -61,6 +62,68 @@ def _build_candidates(profile):
     goals = _as_text(_profile_value(profile, "business_goals")).casefold()
     preferences = _as_text(_profile_value(profile, "brand_constraints")).casefold()
     context = " ".join((context, position, personality, goals, preferences))
+    industry = _as_text(_profile_value(profile, "industry")) or None
+    description = _as_text(_profile_value(profile, "business_description"))
+    plan = resolve_industry_plan(industry, description)
+    if plan and plan["category"] not in {"premium_products", "education", "nonprofit"}:
+        pairs = {
+            "healthcare": (("care-pathway", "Calm care pathway", "Make access, service information and preparation clear before a patient takes action.", "A calm, legible service system with clear boundaries and no unsupported clinical authority.", ["Care options before appointment details", "Practical access information beside the relevant service"], "Help patients understand where to go and what is confirmed before booking."),
+                           ("clinic-navigation", "Clinic navigation", "Reduce uncertainty by organizing services, locations and next steps around patient tasks.", "A structured directory with strong wayfinding and predictable service labels.", ["Route by confirmed service or location", "Keep contact and appointment routes visible"], "Support task completion and service navigation without implying medical outcomes.")),
+            "hospitality": (("place-led-experience", "Place-led experience", "Introduce the setting and offering, then make practical visit planning easy.", "Use atmospheric pacing only when real, authorized imagery supports it.", ["Experience and current offer before practical visit details", "Reservations remain easy to find"], "Let visitors judge whether the experience fits, then plan a visit."),
+                            ("quick-service", "Quick-service clarity", "Help visitors make a fast choice and complete an order or visit task.", "A compact, high-clarity menu and action hierarchy with minimal decorative delay.", ["Current menu and availability first", "Ordering, pickup or location details near the choice"], "Optimize for scanning and completion while confirming which transaction paths exist.")),
+            "b2b_technology": (("product-system", "Product system", "Explain product workflows and technical fit for an informed evaluation.", "A structured capability system with diagrams only for real or explicitly illustrative workflows.", ["Problem and workflow before capability detail", "Technical proof beside the relevant claim"], "Support technical evaluators with clear documentation and verified capabilities."),
+                               ("buyer-outcomes", "Buyer decision support", "Help buying groups assess use cases, implementation effort and next steps.", "An audience-led hierarchy with concise use cases and clear commercial paths.", ["Buyer role and use-case routes", "Evaluation, security and procurement information only when supplied"], "Support decision-makers without inventing ROI, certifications or integrations.")),
+            "professional_services": (("method-led-expertise", "Method-led expertise", "Make service scope and working method inspectable before an enquiry.", "A clear progression from problem fit to method, scope and consultation.", ["Service boundaries before credentials", "Explain actual engagement stages"], "Help prospective clients understand fit and expected collaboration."),
+                                       ("expertise-led", "Expertise-led navigation", "Route distinct professional audiences to the relevant expertise and confirmed proof.", "A modular information architecture with evidence adjacent to each expertise claim.", ["Organize by service area and audience need", "Use case studies only when verified"], "Make expertise easy to assess without unsupported authority claims.")),
+            "real_estate": (("property-discovery", "Property discovery", "Let visitors search and compare available properties by their own criteria.", "A functional discovery interface that prioritizes accurate listing data.", ["Search and filtering before editorial content", "Status and key details remain visible"], "Support comparison and viewing requests using current listing information."),
+                            ("place-and-property", "Place and property story", "Help visitors understand property context and details before arranging a viewing.", "Editorial property detail balanced with precise, scannable facts.", ["Property specifics alongside location context", "Verified disclosures near relevant decisions"], "Support considered evaluation without inventing amenity or neighborhood claims.")),
+            "creative_studio": (("work-led-portfolio", "Work-led portfolio", "Let prospective clients inspect relevant work and the studio's actual role.", "An image-led portfolio with project context and authorship clearly stated.", ["Selected work before studio narrative", "Services and contact route linked to relevant projects"], "Demonstrate capabilities through authorized work, not generic self-description."),
+                                ("process-led-studio", "Process-led studio", "Explain how collaboration moves from brief to deliverable.", "A process and capability system with portfolio evidence used selectively.", ["Working approach and responsibilities first", "Examples support, but do not replace, service explanation"], "Help clients judge collaboration fit and practical next steps.")),
+            "local_service": (("local-task-completion", "Local task completion", "Make service scope, coverage and request steps immediately clear.", "A direct mobile-first task flow with location and action information prominent.", ["Service area and availability before long-form story", "Short request path with clear expectations"], "Help nearby customers confirm fit and contact the business."),
+                              ("local-trust-and-scope", "Local trust and scope", "Reduce uncertainty by explaining what the service covers and how work proceeds.", "A restrained service explanation with verified proof near scope details.", ["Service boundaries and process", "Credentials and testimonials only when confirmed"], "Support careful selection without fabricating reputation or response times.")),
+            "subscription": (("transparent-membership", "Transparent membership", "Make recurring value, cost and terms understandable before commitment.", "A comparison-led plan system with billing cadence and terms easy to find.", ["Price and inclusions before lifestyle imagery", "Renewal, pause and cancellation details near conversion"], "Enable informed signup and reduce commitment ambiguity."),
+                             ("ongoing-value-journey", "Ongoing value journey", "Explain how the recurring service fits into the customer's ongoing routine.", "A lifecycle narrative supported by concrete plan and management details.", ["Show first-use and ongoing delivery stages", "Keep terms and account management prominent"], "Explain continued use without promising unverified outcomes.")),
+            "consumer_ecommerce": (("comparison-commerce", "Comparison-led commerce", "Help shoppers compare confirmed product attributes and make a confident selection.", "A scannable catalogue with filters only when the product data supports them.", ["Category and comparison before campaign storytelling", "Price, stock and delivery details near purchase"], "Reduce selection effort and make purchase conditions clear."),
+                                   ("curated-discovery", "Curated product discovery", "Introduce a smaller set of relevant products through use cases and editorial context.", "A guided discovery path with clear routes back to specifications and comparison.", ["Use case and collection entry points", "Product facts remain accessible beside imagery"], "Support browsing while preserving transparent product information.")),
+        }
+        pair = pairs.get(plan["category"])
+        if pair:
+            model_text = _as_text(_profile_value(profile, "business_model")).casefold()
+            audience_text = _as_text(_profile_value(profile, "target_audience")).casefold()
+            if plan["category"] == "b2b_technology" and any(word in f"{model_text} {audience_text}" for word in ("consumer", "individual", "subscription", "personal")) and not any(word in model_text for word in ("enterprise", "procurement", "b2b")):
+                pair = (
+                    ("consumer-onboarding", "Self-service product clarity", "Help an individual understand the product, begin using it and choose a plan without a sales-led process.", "A compact product-led hierarchy that demonstrates real tasks and keeps signup expectations clear.", ["Core task and product fit first", "Setup and plan terms close to signup"], "Support self-directed evaluation with clear controls and transparent commitment."),
+                    ("consumer-workflow", "Everyday workflow", "Show how the supplied product fits into a user's routine and supports repeat use.", "A workflow-led story with functional interface examples and a short path to first use.", ["Use routine and workflow as entry points", "Keep feature detail available without overwhelming onboarding"], "Reduce setup uncertainty and explain ongoing use without promising productivity gains."),
+                )
+            result = []
+            for identifier, name, concept, visual, layout, ux in pair:
+                result.append({
+                    "id": identifier, "name": name, "concept": concept,
+                    "perception": "Clear, useful and appropriate to the supplied business context",
+                    "visual": visual,
+                    "colour": "Use supplied identity colors; any additional palette remains a provisional proposal and requires contrast checks.",
+                    "type": "Prioritize readable hierarchy and task-specific information; verify font licensing.",
+                    "layout": layout,
+                    "imagery": "Use only accurate, authorized assets; do not imply unverified outcomes, clients or product attributes.",
+                    "ux": ux,
+                    "motion": ["Use no decorative motion by default; add only accessible feedback that improves the task."],
+                    "technical": "Use semantic, responsive, maintainable components; add specialized interactions only for a confirmed user need.",
+                })
+            # Explicit audience/model context can reorder the alternatives but
+            # never upgrades an inferred profile value to a confirmed fact.
+            model = _as_text(_profile_value(profile, "business_model")).casefold()
+            audience = _as_text(_profile_value(profile, "target_audience")).casefold()
+            if plan["category"] == "b2b_technology" and any(word in audience for word in ("developer", "engineer", "technical evaluator")) and not any(word in audience for word in ("consumer", "individual")):
+                return [result[0], result[1]]
+            if plan["category"] == "b2b_technology" and any(word in audience for word in ("executive", "procurement", "finance", "business leader")) and not any(word in audience for word in ("developer", "engineer")):
+                return [result[1], result[0]]
+            if plan["category"] == "hospitality" and any(word in f"{model} {goals}" for word in ("takeaway", "pickup", "delivery", "order")):
+                return [result[1], result[0]]
+            if plan["category"] == "healthcare" and any(word in audience for word in ("hospital", "caregiver", "referrer")):
+                return [result[1], result[0]]
+            if plan["category"] == "subscription" and any(word in f"{model} {goals}" for word in ("membership", "retention", "renewal")):
+                return [result[1], result[0]]
+            return result
     if any(word in context for word in ("watch", "jewelry", "luxury", "artisan", "handmade", "craft")):
         candidates = [
             {"id": "craft-provenance", "name": "Material and provenance", "concept": "Make confirmed materials, making process and product detail the primary story.", "perception": "Considered, tactile and trustworthy", "visual": "Restrained compositions that give verified object details room; avoid unverified heritage cues.", "colour": "Start from supplied brand colors; otherwise keep color proposals provisional and validate contrast.", "type": "Pair a distinctive display face with highly legible product-detail typography; verify licensing.", "layout": ["Large product detail followed by concise evidence and specifications", "Editorial pacing with deliberate whitespace"], "imagery": "Original, licensed close-up imagery of actual products and confirmed process.", "ux": "Support inspection and comparison before asking for purchase or appointment.", "motion": ["Use only subtle transitions that clarify inspection; provide reduced-motion behavior."], "technical": "Prioritize responsive high-resolution imagery and fast product-detail delivery; avoid unnecessary 3D."},

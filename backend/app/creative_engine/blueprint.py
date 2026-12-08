@@ -10,6 +10,7 @@ from app.creative_engine.schemas import (
     WebsiteBlueprintResponse,
 )
 from app.creative_engine.service import understand_brand
+from app.creative_engine.industry_intelligence import business_model_kind, resolve_industry_plan
 from app.intelligence.colors import contrast_ratio
 
 
@@ -80,6 +81,85 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
     home = BlueprintPage(name="Home", slug="/", purpose=f"Introduce the offer and route visitors toward {goals}.", intended_audience=audience, primary_action=action, secondary_actions=["Explore relevant offer details"], content_requirements=["Verified value proposition", "Confirmed offer information", "Approved proof only"], navigation_relationships=["Links to the offer-specific page", "Links to the primary action"], sections=home_sections)
     pages = [home]
 
+    industry = _profile_text(profile, "industry") or None
+    description = _profile_text(profile, "business_description")
+    model = _profile_text(profile, "business_model") or None
+    plan = resolve_industry_plan(industry, description)
+    model_kind = business_model_kind(model, description)
+    if plan:
+        page_name, slug, purpose = plan["page"]
+        selected_sections = list(plan["sections"])
+        audience_text = audience.casefold()
+        # The supplied model/audience changes the actual information path, not
+        # just the copy. These remain planning hypotheses until the owner confirms.
+        if plan["category"] == "healthcare":
+            if any(word in f"{model or ''} {description}".casefold() for word in ("hospital", "multi-specialty", "multispecialty")):
+                page_name, slug = "Departments and locations", "/departments"
+                purpose = "Help people navigate confirmed departments and facilities."
+                selected_sections = [("Department directory", "Organize confirmed specialties and services."), ("Locations and access", "Provide verified entrances, hours and accessibility information."), ("Finding the right service", "Route visitors using confirmed service information without diagnosing.")]
+            else:
+                page_name = "Services and appointments"
+                selected_sections = [("Care options", "Compare confirmed treatments and practical access information."), ("Preparing for a visit", "Explain clinic-confirmed appointment steps and required information."), ("Practice and clinicians", "Show biographies and credentials only after verification.")]
+        elif plan["category"] == "education":
+            if any(word in audience_text for word in ("parent", "guardian")):
+                selected_sections = [("Programs and learner fit", "Show confirmed level, format and intended learner group."), ("Family guidance", "Explain parent or guardian involvement only when the provider confirms it."), ("Enrollment and support", "State verified eligibility, schedule and support details.")]
+            elif any(word in f"{model or ''} {description}".casefold() for word in ("tutor", "live", "instructor-led", "classroom")):
+                selected_sections = [("Live learning options", "Show confirmed class format, cohort and schedule."), ("Instructor and support", "Include confirmed instructor and learner-support details."), ("Enrollment and preparation", "Explain verified prerequisites and next steps.")]
+            else:
+                selected_sections = [("Self-paced programs", "Show curriculum, level and format only when supplied."), ("Course structure", "Clarify lesson sequence and time expectations when confirmed."), ("Enrollment requirements", "State eligibility and support details after confirmation.")]
+        elif plan["category"] == "hospitality":
+            if model_kind == "booking" or "restaurant" in f"{industry or ''} {description}".casefold():
+                selected_sections = [("Menu and offerings", "Present current offerings and dietary information only when confirmed."), ("Reservations or ordering", "Explain the real reservation or ordering route."), ("Location and practical details", "Provide verified hours, access and location information.")]
+        elif plan["category"] == "b2b_technology":
+            if any(word in audience_text for word in ("developer", "engineer", "technical evaluator")):
+                selected_sections = [("Technical workflow", "Explain verified system behavior and integration boundaries."), ("Documentation and compatibility", "List versions, integrations and requirements only when confirmed."), ("Evaluation setup", "Describe a real test environment or demo path if available.")]
+            elif model_kind != "enterprise_sales":
+                selected_sections = [("Product capabilities", "Describe only capabilities available in the supplied brief or approved evidence."), ("Use cases", "Connect confirmed functions to supplied buyer tasks."), ("Plans and onboarding", "Show pricing, trial and setup only when confirmed.")]
+        elif plan["category"] == "real_estate":
+            selected_sections = [("Search and filters", "Use only fields available in accurate listing data."), ("Property details", "Display verified price, status, dimensions and disclosures."), ("Viewing request", "Explain actual enquiry and viewing steps.")]
+        elif plan["category"] == "subscription":
+            selected_sections = [("Plans and inclusions", "Compare only confirmed pricing, cadence and inclusions."), ("Delivery or membership cycle", "Explain the actual recurring service."), ("Manage a plan", "State verified pause, renewal and cancellation terms.")]
+        if plan["category"] == "nonprofit" and any(word in audience_text for word in ("donor", "funder", "grant")):
+            selected_sections = [("Programs and scope", "Explain current work, geography and intended participants."), ("Funding and governance", "Provide budgets, governance and funding use only from approved material."), ("Impact evidence", "Present measured outcomes with dates, methods and source context.")]
+
+        plan_decision_ids = layout_ids + ux_ids
+        page_sections = []
+        for index, (title, purpose_text) in enumerate(selected_sections):
+            problem = f"The intended audience ({audience}) needs to {purpose_text[0].lower() + purpose_text[1:]}"
+            page_sections.append(section(
+                title, purpose_text, problem,
+                "Use confirmed business information; mark unavailable details for owner review.",
+                ["Business-confirmed content", "Clearly labeled unknowns where facts are missing"],
+                direction.layout_principles[min(index, len(direction.layout_principles) - 1)],
+                direction.visual_philosophy, ["Use only accurate, authorized assets; use a labeled placeholder when none are supplied."],
+                [], [action], "Keep the task and its key information in a single-column reading order on narrow screens.",
+                f"Provisional {plan['category'].replace('_', ' ')} planning hypothesis: {purpose_text} {plan['trust']}",
+                plan_decision_ids, sorted(evidence_ids), ["Confirm this audience and content need with the business owner."],
+            ))
+        pages.append(BlueprintPage(
+            name=page_name, slug=slug, purpose=purpose, intended_audience=audience,
+            primary_action=action, secondary_actions=["Review related information"],
+            content_requirements=["Use supplied or approved facts only", "Confirm missing operational details"],
+            navigation_relationships=["Linked from the Home offer pathways", "Linked from primary navigation"],
+            sections=page_sections,
+        ))
+        pages.append(BlueprintPage(
+            name="Contact and next steps", slug="/contact",
+            purpose=f"Complete the confirmed action: {action}.", intended_audience=audience,
+            primary_action=action, secondary_actions=[f"Review {page_name.lower()}"],
+            content_requirements=["Verified contact details", "Confirmed response or fulfillment expectations"],
+            navigation_relationships=["Available from global navigation and the primary action"],
+            sections=[section("Take the next step", "Collect only information required for the requested action.",
+                "Visitors need to understand what happens when they act.", action,
+                ["Confirmed required fields", "Privacy and completion-state information"],
+                "Keep the action focused and make expectations visible before submission.", direction.visual_philosophy,
+                [], ["Provide accessible validation and a clear completion state."], [action],
+                "Use a single-column, touch-friendly flow with persistent labels.",
+                "The action follows the supplied goal; form fields and service expectations remain unconfirmed.",
+                ux_ids, sorted(evidence_ids), ["Confirm form fields, data handling and response time."]),],
+        ))
+        return pages
+
     if any(term in context for term in ("furniture", "watch", "coffee", "manufactur", "sensor", "product", "ecommerce", "retail")):
         title, slug, purpose = "Products and specifications", "/products", "Support product discovery, comparison and purchase or enquiry."
         page_sections = [
@@ -109,10 +189,25 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
     return pages
 
 
-def _validate_blueprint(blueprint: WebsiteBlueprint, evidence_ids: set[str], selected_direction_id: str):
+def _validate_blueprint(blueprint: WebsiteBlueprint, evidence_ids: set[str], selected_direction_id: str, selected_direction=None):
     decision_ids = {decision.decision_id for decision in blueprint.decisions}
     if not blueprint.pages or any(not page.purpose or not page.sections for page in blueprint.pages):
         raise ValueError("Every blueprint page must have a purpose and sections")
+    slugs = [page.slug.rstrip("/") or "/" for page in blueprint.pages]
+    if len(slugs) != len(set(slugs)):
+        raise ValueError("Blueprint page slugs must be unique")
+    if blueprint.visual_strategy.get("selected_direction_id") != selected_direction_id:
+        raise ValueError("Blueprint visual strategy does not match the selected direction")
+    if selected_direction is not None and not any(
+        section.visual_treatment == selected_direction.visual_philosophy
+        for page in blueprint.pages for section in page.sections
+    ):
+        raise ValueError("Blueprint sections do not carry the selected direction's visual philosophy")
+    if selected_direction is not None and (
+        blueprint.visual_strategy.get("hierarchy") != selected_direction.layout_principles
+        or blueprint.visual_strategy.get("layout") != selected_direction.layout_principles
+    ):
+        raise ValueError("Blueprint visual hierarchy does not match the selected direction's layout principles")
     for page in blueprint.pages:
         for section in page.sections:
             if not section.purpose or not section.rationale:
@@ -214,6 +309,14 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
     missing = list(dict.fromkeys(unresolved + ["Verified testimonials, certifications and outcome data" if not any("testimonial" in attribute for attribute in profile.attributes) else ""]))
     missing = [item for item in missing if item]
     gaps = directions_response.comparison.knowledge_gaps
+    industry_plan = resolve_industry_plan(
+        _profile_text(profile, "industry") or None,
+        description=_profile_text(profile, "business_description"),
+    )
+    model_plan = business_model_kind(
+        _profile_text(profile, "business_model") or None,
+        _profile_text(profile, "business_description"),
+    )
     blueprint = WebsiteBlueprint(
         executive_summary={
             "brand_name": request.brand.name,
@@ -228,7 +331,7 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
             "user_preferences": request.preferences + request.brand.preferences,
             "constraints": request.constraints + request.brand.restrictions,
         },
-        visual_strategy={"personality": _profile_text(profile, "brand_personality", "Unknown; confirm with the brand owner"), "philosophy": selected.visual_philosophy, "hierarchy": selected.layout_principles, "colour": selected.colour_strategy, "typography": selected.typography_strategy, "layout": selected.layout_principles, "imagery": selected.imagery_approach, "motifs": "No brand-specific motif is asserted; propose only after reviewing supplied assets."},
+        visual_strategy={"selected_direction_id": selected.direction_id, "selected_direction_name": selected.name, "personality": _profile_text(profile, "brand_personality", "Unknown; confirm with the brand owner"), "philosophy": selected.visual_philosophy, "hierarchy": selected.layout_principles, "colour": selected.colour_strategy, "typography": selected.typography_strategy, "layout": selected.layout_principles, "imagery": selected.imagery_approach, "motifs": "No brand-specific motif is asserted; propose only after reviewing supplied assets."},
         color_system=colors, typography_system=typography, pages=pages,
         header_navigation={"structure": [page.name for page in pages], "desktop_behavior": "Persistent, non-sticky header by default; confirm long-page needs before making sticky.", "mobile_behavior": "Compact menu button with accessible name, expanded state and keyboard operation.", "sticky": False, "primary_action": _profile_text(profile, "desired_user_action", "To be confirmed"), "accessibility": ["Use a navigation landmark", "Expose menu state and focus behavior"]},
         footer={"content": ["Verified business contact details", "Relevant policy links supplied by the business", "Page navigation"], "organization": "Group contact, navigation and policy links; omit unavailable facts rather than inserting placeholders as claims."},
@@ -240,7 +343,7 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
         accessibility_performance={"semantic_structure": "Use landmarks, headings and native controls.", "keyboard": "All navigation, forms and interactive states operable with visible focus.", "contrast": "Use listed pair checks as starting data; assess each actual text/control state and applicable criterion.", "forms": "Associate labels/help/errors and announce status changes.", "alt_text": "Write contextual alternatives for meaningful images; empty alt for decorative assets.", "reduced_motion": motion_report["reduced_motion"], "images": "Use responsive formats and dimensions; lazy-load below-fold media where appropriate.", "loading": "Keep essential content and actions available without decorative effects.", "performance_sensitive": selected.technical_feasibility},
         technical_implementation={"framework": "Implementation-neutral; use the delivery team's supported stack after requirements review.", "tokens": ["Color roles", "Type scale", "Spacing scale", "Content width"], "shared_components": ["Header/navigation", "Action controls", "Form fields", "Footer"], "page_specific_components": ["Offer/product detail", "Evidence/proof block", "Action form; validate actual required fields"], "constraints": ["No URL ingestion", "No external service requirement", "Do not add motion/3D without a validated need"], "additional_instructions": request.additional_instructions},
         decisions=decisions,
-        completeness={"completed_areas": ["Direction selection", "Page architecture", "Page and section purposes", "Responsive and accessibility guidance", "Traceable design decisions"], "missing_information": missing, "assumptions": assumptions, "evidence_gaps": gaps, "human_review_required": ["Confirm brand identity and proposed colors", "Verify font availability/licensing", "Supply factual proof and final content", "Review page hierarchy and conversion path", "Check implemented contrast and accessibility"]},
+        completeness={"completed_areas": ["Direction selection", "Page architecture", "Page and section purposes", "Responsive and accessibility guidance", "Traceable design decisions"], "missing_information": missing, "assumptions": assumptions, "evidence_gaps": gaps, "industry_planning": ({"category": industry_plan["category"], "classification_provenance": industry_plan["provenance"], "basis": "provisional heuristic, not verified industry evidence"} if industry_plan else {"category": None, "classification_provenance": "unknown", "basis": "industry not classified; request confirmation"}), "business_model_planning": {"category": model_plan, "basis": "heuristic from supplied brief; does not establish a verified business fact" if model_plan else "business model not classified; request confirmation"}, "direction_consistency": {"status": "checked", "selected_direction_id": selected.direction_id, "basis": "Selected direction drives visual, layout, typography and section composition fields."}, "human_review_required": ["Confirm brand identity and proposed colors", "Verify font availability/licensing", "Supply factual proof and final content", "Review page hierarchy and conversion path", "Check implemented contrast and accessibility", "Confirm provisional industry and business-model assumptions"]},
     )
-    _validate_blueprint(blueprint, evidence_ids, selected.direction_id)
+    _validate_blueprint(blueprint, evidence_ids, selected.direction_id, selected)
     return WebsiteBlueprintResponse(brand_profile=profile, selected_direction=selected, evidence=evidence, blueprint=blueprint)

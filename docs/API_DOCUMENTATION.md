@@ -49,6 +49,8 @@ Administrative writes must require authentication and authorization. Validate al
 
 The response contains `brand_profile`, `selected_direction`, `evidence` and a complete `blueprint`; the blueprint includes an executive summary, visual strategy, color and typography systems, page/section details, navigation/footer, conversion journey, storytelling/assets, motion, responsive/accessibility/performance guidance, implementation notes and missing-information/review items. The returned values are deterministic for the same brief and database snapshot. The current engine is a rule-based prototype and does not render a website or promise production-ready creative quality.
 
+The blueprint planner uses explicit industry, business-model and audience details to select provisional page/section archetypes. `completeness.industry_planning` states the recognized category and heuristic basis; it does not represent a verified business fact or sourced industry rule. If the context is unknown, the planner retains the general structure and reports the missing information. The selected direction ID and visual philosophy are checked against the generated blueprint; duplicate page slugs are rejected. No response schema version changed, and the blueprint remains stateless.
+
 The application rejects request bodies larger than 2 MB before buffering them, including chunked bodies. Interactive docs and the OpenAPI document are disabled when `APP_ENV=production`.
 
 Current knowledge import routes accept JSON objects or UTF-8 CSV text, not multipart file uploads. Imported records remain pending review unless an allowed draft status is explicitly supplied. Export includes approved records only. Administrative routes require the configured admin bearer token.

@@ -2,6 +2,8 @@ from app.creative_engine.schemas import CreativeBriefRequest
 from app.creative_engine.service import understand_brand
 from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.evidence import rank_relevant_evidence
+from app.creative_engine.blueprint import build_website_blueprint
+from app.creative_engine.schemas import WebsiteBlueprintRequest
 
 
 FICTIONAL_CASES = [
@@ -36,6 +38,134 @@ RETRIEVAL_EVALUATION_CASES = [
     {"id": "creative-agency", "industry": "creative services", "category": "typography", "topic": "typography readability hierarchy", "title": "Creative agency typography hierarchy", "summary": "Typography and readability guidance for creative service case studies."},
     {"id": "subscription", "industry": "subscription", "category": "ux", "topic": "user experience conversion subscription", "title": "Subscription conversion journey", "summary": "User experience guidance for transparent subscription conversion and renewal."},
 ]
+
+
+INDUSTRY_BLUEPRINT_CASES = [
+    {"id":"dental-clinic","industry":"Healthcare","model":"Appointment booking","description":"Private dental clinic offering family appointments","audience":["Patients and parents"],"goal":["Book an appointment"],"action":"Request an appointment"},
+    {"id":"specialty-hospital","industry":"Healthcare","model":"Hospital services","description":"Multi-specialty hospital with several departments and locations","audience":["Patients, caregivers and referring professionals"],"goal":["Find a department"],"action":"Find a department"},
+    {"id":"self-paced-learning","industry":"Education","model":"Self-paced subscription","description":"Online self-paced learning platform for working adults","audience":["Adult learners"],"goal":["Enroll in a course"],"action":"Explore courses"},
+    {"id":"live-tutoring","industry":"Education","model":"Live tutoring service","description":"Live tutoring service for school students","audience":["Students and parents"],"goal":["Book a tutoring session"],"action":"Book a session"},
+    {"id":"fine-dining","industry":"Hospitality","model":"Restaurant reservations","description":"Fine-dining restaurant with table reservations","audience":["Dinner guests"],"goal":["Reserve a table"],"action":"Reserve a table"},
+    {"id":"quick-service-food","industry":"Hospitality","model":"Takeaway and delivery","description":"Quick-service food business with pickup and delivery","audience":["Local customers"],"goal":["Place an order"],"action":"View ordering options"},
+    {"id":"premium-watch","industry":"Luxury watches","model":"Appointment sales","description":"Premium handcrafted watch brand selling by appointment","audience":["Watch collectors"],"goal":["Arrange a viewing"],"action":"Arrange a viewing"},
+    {"id":"affordable-watch","industry":"Consumer ecommerce","model":"Ecommerce","description":"Affordable mass-market watch retailer","audience":["Value-conscious shoppers"],"goal":["Compare and purchase watches"],"action":"Shop watches"},
+    {"id":"enterprise-security","industry":"B2B SaaS","model":"Enterprise sales","description":"Enterprise cybersecurity SaaS for security teams","audience":["Security leaders and technical evaluators"],"goal":["Request a demo"],"action":"Request a demo"},
+    {"id":"consumer-productivity","industry":"Technology","model":"Consumer subscription","description":"Consumer productivity application for individual users","audience":["Independent professionals"],"goal":["Start a subscription"],"action":"Compare plans"},
+    {"id":"consulting","industry":"Professional services","model":"Consulting","description":"Management consulting firm providing advisory services","audience":["Business leaders"],"goal":["Request a consultation"],"action":"Discuss a project"},
+    {"id":"property-listings","industry":"Real estate","model":"Lead generation","description":"Property agency with residential listings and viewings","audience":["Home buyers"],"goal":["Find a property"],"action":"Search properties"},
+    {"id":"nonprofit","industry":"Nonprofit","model":"Donations and volunteering","description":"Community nonprofit coordinating local conservation","audience":["Residents, donors and volunteers"],"goal":["Volunteer"],"action":"Find ways to participate"},
+    {"id":"creative-agency","industry":"Creative agency","model":"Portfolio and lead generation","description":"Independent creative studio offering design services","audience":["Prospective clients"],"goal":["Enquire about a project"],"action":"Discuss a project"},
+    {"id":"local-plumber","industry":"Local service","model":"Appointment booking","description":"Local plumbing service for residential repairs","audience":["Nearby homeowners"],"goal":["Request a repair"],"action":"Request service"},
+    {"id":"subscription-coffee","industry":"Subscription business","model":"Recurring ecommerce","description":"Coffee subscription with recurring monthly delivery","audience":["Coffee drinkers"],"goal":["Subscribe"],"action":"Compare subscriptions"},
+    {"id":"healthcare-sparse","industry":"Healthcare","model":"Appointment booking","description":"New care practice; services and audience not yet confirmed","audience":[],"goal":[],"action":None},
+    {"id":"education-institutional","industry":"Education","model":"Institutional contracts","description":"Professional education provider serving public sector teams","audience":["Training managers"],"goal":["Request a program proposal"],"action":"Request a proposal"},
+    {"id":"hospitality-hotel","industry":"Hospitality","model":"Direct booking","description":"Small hotel offering overnight stays and local experiences","audience":["Regional travelers"],"goal":["Check availability"],"action":"Check availability"},
+    {"id":"professional-legal","industry":"Professional services","model":"Lead generation","description":"Small legal advisory practice","audience":["Small business owners"],"goal":["Request an initial discussion"],"action":"Contact the practice"},
+]
+
+CONTRASTIVE_BLUEPRINT_PAIRS = [
+    ("dental-clinic", "specialty-hospital"),
+    ("self-paced-learning", "live-tutoring"),
+    ("premium-watch", "affordable-watch"),
+    ("enterprise-security", "consumer-productivity"),
+    ("fine-dining", "quick-service-food"),
+]
+
+
+def _profile_action(case: dict) -> str:
+    return case["action"] or "Primary action to be confirmed"
+
+
+def evaluate_industry_blueprints(db) -> dict:
+    """Generate structural, deterministic blueprint comparisons for fictional briefs."""
+    from app.creative_engine.reasoning import generate_creative_directions
+    from app.creative_engine.schemas import CreativeBriefRequest
+    from app.creative_engine.service import understand_brand
+
+    records = {}
+    results = []
+    for case in INDUSTRY_BLUEPRINT_CASES:
+        brand = {
+            "name": f"Synthetic {case['id']}", "business_description": case["description"],
+            "industry": case["industry"], "business_model": case["model"],
+            "target_audience": case["audience"], "objectives": case["goal"],
+        }
+        if case["action"]:
+            brand["desired_action"] = case["action"]
+        request = WebsiteBlueprintRequest.model_validate({"brand": brand, "selected_direction_id": "placeholder"})
+        brief = CreativeBriefRequest.model_validate({"brand": brand})
+        profile = understand_brand(brief, db)
+        directions = generate_creative_directions(profile, db)
+        selected = directions.directions[0]
+        request.selected_direction_id = selected.direction_id
+        response = build_website_blueprint(request, db)
+        blueprint = response.blueprint
+        pages = blueprint.pages
+        section_categories = sorted({section.name.casefold() for page in pages for section in page.sections})
+        record = {
+            "case_id": case["id"], "industry": case["industry"], "business_model": case["model"],
+            "audience": case["audience"], "selected_direction": response.selected_direction.direction_id,
+            "pages": [{"name": page.name, "slug": page.slug, "purpose": page.purpose,
+                       "sections": [section.name for section in page.sections], "primary_action": page.primary_action}
+                      for page in pages],
+            "section_categories": section_categories,
+            "user_journeys": blueprint.ux_conversion_strategy.get("journeys", []),
+            "primary_actions": sorted({page.primary_action for page in pages}),
+            "trust_requirements": [section.rationale for page in pages for section in page.sections if any(word in section.rationale.casefold() for word in ("trust", "verify", "verified", "credential", "claim", "proof"))],
+            "content_hierarchy": list(response.selected_direction.layout_principles),
+            "creative_philosophy": response.selected_direction.visual_philosophy,
+            "interaction_recommendations": list(response.selected_direction.motion_recommendations),
+            "evidence_references": sorted({evidence_id for page in pages for section in page.sections for evidence_id in section.evidence_ids}),
+            "completeness": blueprint.completeness,
+            "failed_checks": [],
+        }
+        evidence_pack_ids = {item.evidence_id for item in response.evidence}
+        checks = {
+            "unique_page_slugs": len({page["slug"] for page in record["pages"]}) == len(record["pages"]),
+            "page_purposes_present": all(page["purpose"].strip() for page in record["pages"]),
+            "sections_have_distinct_purposes": all(section.purpose.strip() for page in pages for section in page.sections),
+            "selected_direction_connected": blueprint.visual_strategy.get("selected_direction_id") == selected.direction_id and any(section.visual_treatment == selected.visual_philosophy for page in pages for section in page.sections),
+            "unknown_audience_preserved": bool(case["audience"]) or profile.missing_information,
+            "section_evidence_is_traceable": all(set(section.evidence_ids) <= evidence_pack_ids for page in pages for section in page.sections),
+            "section_accessibility_and_mobile_guidance_present": all(section.accessibility_requirements and section.mobile_behavior for page in pages for section in page.sections),
+            "primary_action_consistent": all(page.primary_action == _profile_action(case) for page in pages),
+        }
+        record["checks"] = checks
+        record["passed"] = all(checks.values())
+        record["failed_checks"] = [name for name, passed in checks.items() if not passed]
+        records[case["id"]] = record
+        results.append(record)
+
+    contrasts = []
+    for left_id, right_id in CONTRASTIVE_BLUEPRINT_PAIRS:
+        left, right = records[left_id], records[right_id]
+        left_pages = {(page["slug"], page["name"]) for page in left["pages"]}
+        right_pages = {(page["slug"], page["name"]) for page in right["pages"]}
+        left_sections = set(left["section_categories"])
+        right_sections = set(right["section_categories"])
+        checks = {
+            "page_architecture_differs": left_pages != right_pages,
+            "section_selection_differs": left_sections != right_sections,
+            "primary_action_differs": left["primary_actions"] != right["primary_actions"],
+            "selected_direction_differs": left["selected_direction"] != right["selected_direction"],
+            "content_hierarchy_differs": left["content_hierarchy"] != right["content_hierarchy"],
+            "creative_philosophy_differs": left["creative_philosophy"] != right["creative_philosophy"],
+            "interaction_approach_differs": left["interaction_recommendations"] != right["interaction_recommendations"],
+        }
+        # A contrast passes only if structural and task differences exist;
+        # changes in labels or direction names alone cannot satisfy it.
+        passed = checks["section_selection_differs"] and checks["primary_action_differs"] and sum(checks.values()) >= 3
+        contrasts.append({"case_ids": [left_id, right_id], "checks": checks, "passed": passed})
+    from app.creative_engine.industry_intelligence import resolve_industry_plan
+    industry_categories = sorted({resolve_industry_plan(case["industry"])["category"] for case in INDUSTRY_BLUEPRINT_CASES})
+    return {
+        "case_count": len(results), "industry_categories": industry_categories,
+        "passed_cases": sum(row["passed"] for row in results), "failed_cases": [row for row in results if not row["passed"]],
+        "contrast_count": len(contrasts), "passed_contrasts": sum(row["passed"] for row in contrasts),
+        "failed_contrasts": [row for row in contrasts if not row["passed"]], "contrasts": contrasts,
+        "results": results,
+        "limitations": ["All cases are fictional and synthetic; checks measure structural differences and deterministic rule behavior, not subjective creative quality, conversion outcomes, factual correctness, or regulatory compliance.", "Industry planning archetypes are hypotheses; approved knowledge is attached only through the existing evidence relevance gate."],
+    }
 
 
 def evaluate_retrieval_cases() -> dict:

@@ -51,6 +51,10 @@ The `POST /api/v1/creative/blueprint` API tests also generate complete blueprint
 
 The retrieval relevance gate has a second synthetic suite with ten contexts (premium/affordable products, healthcare, education, hospitality, nonprofit, B2B technology, local service, creative agency and subscription). Each case tests a relevant approved item against high-keyword-score wrong-industry and wrong-category items plus draft, pending, rejected and archived records. Identical runs must preserve ordering. The suite validates the deterministic gate, not factual correctness or semantic entailment.
 
+Milestone 6 adds `evaluate_industry_blueprints(db)`, which generates complete blueprints for 20 fictional briefs across all 12 initial planning categories. Each report row includes case ID, supplied industry/model/audience, selected direction, pages and purposes, section categories, user journeys/actions, trust requirements, content hierarchy, interaction approach, evidence references, completeness, check results and limitations. Five explicit contrasts cover clinic vs hospital, self-paced vs live tutoring, premium vs affordable watches, enterprise security vs consumer productivity software, and fine dining vs quick-service food. A contrast only passes when structural section selection and primary actions differ plus at least one other measured dimension; selected-direction and philosophy changes are recorded as supporting metrics, so direction names alone cannot pass. Per-case checks cover unique slugs, page/section purposes, selected-direction propagation, evidence-pack integrity, accessibility/mobile guidance, action consistency and preservation of unknown audiences.
+
+Run the focused checks with `python -m unittest tests.test_industry_intelligence -v` from `backend/`. The synthetic evaluation is deterministic and deliberately not a creative-quality score. It cannot establish audience truth, legal/clinical compliance, factual accuracy, source authority, successful conversion, or accessibility conformance.
+
 ## Human review rubric
 
 Reviewers should assess each output independently on a four-level scale: `Needs revision`, `Partly fits`, `Fits with caveats`, `Strong fit`. Record concrete evidence and avoid a single aggregate score.
@@ -71,7 +75,7 @@ Capture reviewer rationale and disagreements. Do not average disagreement into a
 
 ## Known evaluation gaps
 
-- The current deterministic rules cover a small number of broad context clusters; many industries fall back to two generic directions.
+- The new 12-category planner remains a shallow heuristic layer; aliases and category labels are not a substitute for researched, approved, sourced industry profiles. Unrecognized or sparse briefs still use the general plan and need clarification.
 - Approved status and lexical relevance do not establish source authority or claim-level support.
 - The evaluator checks structure, provenance, stability and selected contrastive cases, not general design quality.
 - No live user study, accessibility audit, browser/performance measurement or conversion experiment has run.

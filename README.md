@@ -1,6 +1,6 @@
 # Creative Directory Knowledge Base
 
-An independent, internal knowledge system for the future Creative Directory AI Website Creative Director. This repository is for structured, traceable design intelligence and retrieval—not a customer-facing website generator or preview renderer.
+An independent, internal knowledge system and deterministic Creative Engine prototype for the future Creative Directory AI Website Creative Director. It includes a stateless structured blueprint API; it does not render or publish customer websites.
 
 ## Current status
 
@@ -38,7 +38,7 @@ On Windows, this environment’s App Control blocked SQLAlchemy’s optional com
 
 The backend has an API, migrations, import/export, local seed loader, contrast calculation, approved-only retrieval, and MVP single-admin authentication. The Next.js dashboard uses a server-side API proxy and HTTP-only token cookie. This is not ready for public deployment; see the Stage A progress and deployment checklist for remaining limits.
 
-The Creative Engine includes provenance-aware profiles, deterministic directions, decision-specific evidence relevance gates, a read-only knowledge quality audit, and a stateless multi-page blueprint API. Run the local audit from `backend/` with `python scripts\audit_knowledge.py --format markdown`. Its triage is metadata-based and does not judge factual accuracy or source authority. The engine remains deterministic: it does not call an LLM, fetch URLs, persist blueprints, or provide customer tenancy. See [knowledge quality and evidence](docs/KNOWLEDGE_QUALITY_AND_EVIDENCE.md), [the API guide](docs/API_DOCUMENTATION.md), [reasoning plan](docs/CREATIVE_REASONING_ENGINE_PLAN.md), and [evaluation framework](docs/CREATIVE_REASONING_EVALUATION.md).
+The Creative Engine includes provenance-aware profiles, deterministic directions, decision-specific evidence relevance gates, a read-only knowledge quality audit, and a stateless multi-page blueprint API. Industry/model heuristics now vary candidate directions and page/section plans across 12 initial planning categories; they remain provisional and are not sourced industry facts. A 20-brief contrastive evaluator checks structural blueprint differences. Run the local audit from `backend/` with `python scripts\audit_knowledge.py --format markdown`. Its triage is metadata-based and does not judge factual accuracy or source authority. The engine remains deterministic: it does not call an LLM, fetch URLs, persist blueprints, or provide customer tenancy. See [knowledge quality and evidence](docs/KNOWLEDGE_QUALITY_AND_EVIDENCE.md), [the API guide](docs/API_DOCUMENTATION.md), [reasoning plan](docs/CREATIVE_REASONING_ENGINE_PLAN.md), and [evaluation framework](docs/CREATIVE_REASONING_EVALUATION.md).
 
 ## Documentation
 
