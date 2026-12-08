@@ -1,6 +1,6 @@
 # Creative Engine: Phase 1 Architecture Proposal
 
-Status: design proposal only. No Creative Engine code or schema changes are part of this phase.
+Status: architecture proposal with an initial stateless implementation. The backend contains strict brief/profile and blueprint schemas, a deterministic mock profile provider, approved-only evidence retrieval with source metadata, citation validation, and a stateless `POST /api/v1/creative/blueprint-preview` endpoint. Blueprint persistence, customer authentication/tenant isolation, external LLM integration, URL fetching, and customer UI are not implemented.
 
 ## Executive recommendation
 

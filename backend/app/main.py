@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.creative_engine.schemas import CreativeBriefRequest
+from app.creative_engine.providers import ProviderUnavailable
 from app.creative_engine.service import build_blueprint_preview, understand_brand
 from app.dashboard import router as dashboard_router
 from app.db import get_db
@@ -64,7 +65,10 @@ def create_brand_profile(payload: CreativeBriefRequest):
 
 @app.post("/api/v1/creative/blueprint-preview")
 def create_blueprint_preview(payload: CreativeBriefRequest, db: DbSession):
-    return build_blueprint_preview(payload, db)
+    try:
+        return build_blueprint_preview(payload, db)
+    except ProviderUnavailable:
+        raise HTTPException(status_code=503, detail={"code": "creative_provider_unavailable"}) from None
 
 
 @app.post("/api/v1/colors/contrast", response_model=ContrastResponse)

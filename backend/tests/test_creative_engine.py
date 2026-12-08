@@ -1,24 +1,45 @@
 import unittest
+from unittest.mock import patch
 
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
-from sqlalchemy.orm import Session
+from sqlalchemy.pool import StaticPool
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.creative_engine.evidence import retrieve_evidence
 from app.creative_engine.schemas import CreativeBriefRequest, CreativeBlueprint, validate_blueprint_evidence
 from app.creative_engine.service import understand_brand
-from app.db import Base
+from app.creative_engine.providers import ProviderUnavailable
+from app.db import Base, get_db
+from app.main import app
 from app.models import KnowledgeItem, Source
 
 
 class CreativeEngineTests(unittest.TestCase):
     def setUp(self):
-        self.engine = create_engine("sqlite:///:memory:")
+        self.engine = create_engine(
+            "sqlite://",
+            connect_args={"check_same_thread": False},
+            poolclass=StaticPool,
+        )
         Base.metadata.create_all(self.engine)
         self.db = Session(self.engine)
+        self.sessions = sessionmaker(bind=self.engine)
+
+        def override_db():
+            session = self.sessions()
+            try:
+                yield session
+            finally:
+                session.close()
+
+        app.dependency_overrides[get_db] = override_db
+        self.client = TestClient(app)
 
     def tearDown(self):
         self.db.close()
         self.engine.dispose()
+        app.dependency_overrides.pop(get_db, None)
 
     def test_mock_profile_labels_user_facts_and_missing_fields(self):
         request = CreativeBriefRequest.model_validate({"brand": {
@@ -62,3 +83,46 @@ class CreativeEngineTests(unittest.TestCase):
         blueprint = CreativeBlueprint.model_validate(raw)
         with self.assertRaises(ValueError):
             validate_blueprint_evidence(blueprint, set())
+
+    def test_api_blueprint_preview_returns_complete_stateless_response(self):
+        payload = {"brand": {"name": "Northstar", "business_description": "Independent furniture maker",
+                             "target_audience": ["Homeowners"], "objectives": ["Generate enquiries"],
+                             "desired_action": "Request a consultation", "website_url": "http://127.0.0.1:9/private"}}
+        response = self.client.post("/api/v1/creative/blueprint-preview", json=payload)
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["schema_version"], "creative_blueprint.v1")
+        self.assertIn("brand_profile", body)
+        self.assertIn("missing_information", body)
+        self.assertIn("assumptions", body)
+        self.assertIn("evidence", body)
+        blueprint = body["blueprint"]
+        expected = {"executive_concept", "brand_analysis", "design_direction", "color_system", "typography", "pages", "navigation", "homepage_sections", "inner_page_concepts", "ux_conversion", "content_direction", "imagery_direction", "accessibility", "responsive_behavior", "technical_stack", "performance", "implementation_instructions", "master_prompt"}
+        self.assertTrue(expected.issubset(blueprint))
+        self.assertEqual(self.db.query(KnowledgeItem).count(), 0)
+        self.assertEqual(self.db.query(Source).count(), 0)
+
+    def test_api_rejects_incomplete_and_extra_input(self):
+        missing = self.client.post("/api/v1/creative/blueprint-preview", json={"brand": {"name": "Northstar"}})
+        self.assertEqual(missing.status_code, 422)
+        extra = self.client.post("/api/v1/creative/blueprint-preview", json={"brand": {"name": "Northstar", "business_description": "Maker", "unknown": True}})
+        self.assertEqual(extra.status_code, 422)
+
+    def test_api_excludes_unapproved_evidence_and_preserves_approved_citations(self):
+        source = Source(name="Trusted source", url="https://example.test", license="CC BY 4.0")
+        approved = KnowledgeItem(title="Accessible navigation", normalized_title="accessible navigation", knowledge_type="curated", category="accessibility", summary="Keyboard navigation guidance", review_status="approved", source=source)
+        pending = KnowledgeItem(title="Unreviewed accessibility", normalized_title="unreviewed accessibility", knowledge_type="ai_draft", category="accessibility", summary="unreviewed", review_status="pending_review")
+        self.db.add_all([approved, pending])
+        self.db.commit()
+        response = self.client.post("/api/v1/creative/blueprint-preview", json={"brand": {"name": "Northstar", "business_description": "Accessible navigation service"}})
+        self.assertEqual(response.status_code, 200)
+        ids = {item["knowledge_item_id"] for item in response.json()["evidence"]}
+        self.assertIn(approved.id, ids)
+        self.assertNotIn(pending.id, ids)
+
+    def test_api_provider_unavailable_is_sanitized(self):
+        with patch("app.main.build_blueprint_preview", side_effect=ProviderUnavailable("sensitive provider detail")):
+            response = self.client.post("/api/v1/creative/blueprint-preview", json={"brand": {"name": "Northstar", "business_description": "Maker"}})
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["detail"], {"code": "creative_provider_unavailable"})
+        self.assertNotIn("sensitive", response.text)

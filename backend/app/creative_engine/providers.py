@@ -18,6 +18,10 @@ class LLMProvider(Protocol):
     def generate_structured(self, schema_name: str, payload: dict[str, Any]) -> ProviderResult: ...
 
 
+class ProviderUnavailable(RuntimeError):
+    pass
+
+
 class MockLLMProvider:
     name = "mock"
     model = "deterministic-v1"
