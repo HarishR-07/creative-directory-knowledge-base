@@ -4,7 +4,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.creative_engine.evidence import retrieve_evidence
-from app.creative_engine.schemas import CreativeBriefRequest
+from app.creative_engine.schemas import CreativeBriefRequest, CreativeBlueprint, validate_blueprint_evidence
 from app.creative_engine.service import understand_brand
 from app.db import Base
 from app.models import KnowledgeItem, Source
@@ -43,3 +43,22 @@ class CreativeEngineTests(unittest.TestCase):
     def test_retrieval_cap_is_bounded(self):
         with self.assertRaises(ValueError):
             retrieve_evidence(self.db, ["ux"], limit_per_query=11)
+
+    def test_blueprint_validator_rejects_unknown_citations(self):
+        raw = {"schema_version": "creative_blueprint.v1", "executive_concept": "Concept",
+               "brand_analysis": [{"decision": "Positioning", "rationale": "Fit", "evidence_ids": ["missing"], "origin": "knowledge_supported"}],
+               "design_direction": [{"decision": "Direction", "rationale": "Fit", "origin": "interpretation"}],
+               "color_system": [{"decision": "Color", "rationale": "Fit", "origin": "interpretation"}],
+               "typography": [{"decision": "Type", "rationale": "Fit", "origin": "interpretation"}],
+               "pages": ["Home"], "navigation": {"decision": "Header", "rationale": "Fit", "origin": "interpretation"},
+               "homepage_sections": [{"title": "Hero", "purpose": "Orient visitors", "content_direction": "Clear promise"}],
+               "inner_page_concepts": [{"decision": "About", "rationale": "Explain the business", "origin": "interpretation"}],
+               "ux_conversion": [{"decision": "CTA", "rationale": "Direct next step", "origin": "interpretation"}],
+               "content_direction": [{"decision": "Voice", "rationale": "Reflect supplied brief", "origin": "interpretation"}],
+               "imagery_direction": [{"decision": "Photography", "rationale": "Show product", "origin": "interpretation"}],
+               "accessibility": ["Keyboard operable"], "responsive_behavior": ["Single column on narrow screens"],
+               "technical_stack": [{"decision": "Static first", "rationale": "Low complexity", "origin": "interpretation"}],
+               "performance": ["Optimize images"], "implementation_instructions": ["Build semantic HTML"], "master_prompt": "Build this site."}
+        blueprint = CreativeBlueprint.model_validate(raw)
+        with self.assertRaises(ValueError):
+            validate_blueprint_evidence(blueprint, set())

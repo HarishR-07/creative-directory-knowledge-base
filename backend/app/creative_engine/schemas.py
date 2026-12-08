@@ -51,3 +51,69 @@ class BrandProfile(BaseModel):
     claims: list[BrandClaim]
     missing_information: list[str]
     assumptions: list[str]
+
+
+class CreativeDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    decision: str = Field(min_length=1, max_length=2000)
+    rationale: str = Field(min_length=1, max_length=4000)
+    evidence_ids: list[str] = Field(default_factory=list, max_length=30)
+    origin: Literal["knowledge_supported", "interpretation", "assumption"]
+    constraints_considered: list[str] = Field(default_factory=list, max_length=30)
+    alternatives_or_avoid: list[str] = Field(default_factory=list, max_length=30)
+
+
+class BlueprintSection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=1, max_length=200)
+    purpose: str = Field(min_length=1, max_length=2000)
+    content_direction: str = Field(min_length=1, max_length=4000)
+    interactions: list[str] = Field(default_factory=list, max_length=20)
+    responsive_notes: list[str] = Field(default_factory=list, max_length=20)
+    accessibility_notes: list[str] = Field(default_factory=list, max_length=20)
+    evidence_ids: list[str] = Field(default_factory=list, max_length=30)
+
+
+class CreativeBlueprint(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["creative_blueprint.v1"] = "creative_blueprint.v1"
+    executive_concept: str = Field(min_length=1, max_length=4000)
+    brand_analysis: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    design_direction: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    color_system: list[CreativeDecision] = Field(min_length=1, max_length=20)
+    typography: list[CreativeDecision] = Field(min_length=1, max_length=20)
+    pages: list[str] = Field(min_length=1, max_length=30)
+    navigation: CreativeDecision
+    homepage_sections: list[BlueprintSection] = Field(min_length=1, max_length=30)
+    inner_page_concepts: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    custom_sections: list[CreativeDecision] = Field(default_factory=list, max_length=30)
+    ux_conversion: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    content_direction: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    imagery_direction: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    motion_interactions: list[CreativeDecision] = Field(default_factory=list, max_length=30)
+    three_d_storytelling: list[CreativeDecision] = Field(default_factory=list, max_length=20)
+    accessibility: list[str] = Field(min_length=1, max_length=40)
+    responsive_behavior: list[str] = Field(min_length=1, max_length=40)
+    technical_stack: list[CreativeDecision] = Field(min_length=1, max_length=30)
+    performance: list[str] = Field(min_length=1, max_length=40)
+    implementation_instructions: list[str] = Field(min_length=1, max_length=60)
+    master_prompt: str = Field(min_length=1, max_length=30000)
+
+
+def validate_blueprint_evidence(blueprint: CreativeBlueprint, evidence_ids: set[str]) -> CreativeBlueprint:
+    for decision in (
+        blueprint.brand_analysis + blueprint.design_direction + blueprint.color_system + blueprint.typography
+        + [blueprint.navigation] + blueprint.inner_page_concepts + blueprint.custom_sections
+        + blueprint.ux_conversion + blueprint.content_direction + blueprint.imagery_direction
+        + blueprint.motion_interactions + blueprint.three_d_storytelling + blueprint.technical_stack
+    ):
+        unknown = set(decision.evidence_ids) - evidence_ids
+        if unknown:
+            raise ValueError("Blueprint references evidence outside the supplied evidence pack")
+    for section in blueprint.homepage_sections:
+        if set(section.evidence_ids) - evidence_ids:
+            raise ValueError("Blueprint references evidence outside the supplied evidence pack")
+    return blueprint
