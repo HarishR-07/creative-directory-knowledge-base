@@ -8,6 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.creative_engine.schemas import CreativeBriefRequest
+from app.creative_engine.service import understand_brand
 from app.dashboard import router as dashboard_router
 from app.db import get_db
 from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
@@ -51,6 +53,13 @@ def spreadsheet_safe_cell(value):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/api/v1/creative/brand-profile")
+def create_brand_profile(payload: CreativeBriefRequest):
+    """Return a deterministic, provenance-labelled profile; no data is persisted."""
+    profile = understand_brand(payload)
+    return {"schema_version": "brand_profile.v1", **profile.model_dump()}
 
 
 @app.post("/api/v1/colors/contrast", response_model=ContrastResponse)

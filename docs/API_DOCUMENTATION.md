@@ -2,6 +2,8 @@
 
 ### Implemented endpoints
 
+- `POST /api/v1/creative/brand-profile` validates a manually entered `creative_brief.v1` and returns a deterministic `brand_profile.v1` with user-provided claims and missing information. This development slice uses a mock provider, does not persist data, and does not fetch supplied URLs.
+
 - Health (`GET /health`).
 - Single-admin bearer-token login.
 - Source registration/listing.

@@ -1,0 +1,1 @@
+"""Deterministic creative blueprint primitives."""
