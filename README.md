@@ -38,6 +38,8 @@ On Windows, this environment’s App Control blocked SQLAlchemy’s optional com
 
 The backend has an API, migrations, import/export, local seed loader, contrast calculation, approved-only retrieval, and MVP single-admin authentication. The Next.js dashboard uses a server-side API proxy and HTTP-only token cookie. This is not ready for public deployment; see the Stage A progress and deployment checklist for remaining limits.
 
+The Creative Engine currently includes a provenance-aware brand profile and deterministic, rule-based creative direction endpoint with approved-knowledge references and qualitative comparison. This is a prototype foundation, not LLM-powered or production-ready creative direction. See [the reasoning plan](docs/CREATIVE_REASONING_ENGINE_PLAN.md), [technical walkthrough](docs/CREATIVE_REASONING_ENGINE_TECHNICAL_WALKTHROUGH.md), and [evaluation framework](docs/CREATIVE_REASONING_EVALUATION.md). Full website blueprint generation, brand-source verification, semantic evidence-quality assessment, customer authentication/tenancy, URL fetching, and live human quality evaluation remain incomplete.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)

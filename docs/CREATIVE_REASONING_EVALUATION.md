@@ -1,0 +1,74 @@
+# Creative Reasoning Evaluation
+
+## Purpose and limits
+
+`backend/app/creative_engine/evaluation.py` provides a repeatable deterministic evaluation over fictional briefs. It checks properties ordinary code can verify. It does **not** claim to measure creativity, brand suitability, likely conversion, accessibility conformance, or business success. Those require structured human review and, later, product testing.
+
+Run the suite from `backend/` with:
+
+```powershell
+..\.venv\Scripts\python.exe -m unittest tests.test_creative_engine
+```
+
+The full backend gate remains:
+
+```powershell
+..\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+## Fictional evaluation cases
+
+The fixture set contains 16 fictional businesses, defined in `FICTIONAL_CASES` in the evaluation module:
+
+| Case | Industry/context | Contrast or property exercised |
+|---|---|---|
+| furniture-premium | Handmade premium studio | Supplied visual identity; craft positioning |
+| furniture-modular | Affordable modular manufacturer | Same industry, practical price/configuration positioning |
+| watch-collector | Independent mechanical watchmaker | Collector audience and appointment goal |
+| watch-gift | Watch retailer | Similar products, gift audience and ecommerce goal |
+| learning-technical | Certification platform | Technical/professional learning position |
+| learning-playful | Children's reading game | Playful learner experience |
+| learning-formal | Professional training institute | Formal institutional audience and proposal goal |
+| coffee-premium | Small-batch roaster | Specialty audience and subscription goal |
+| coffee-accessible | Household coffee subscription | Different audience and convenience position |
+| health-clinic | Neighborhood dental clinic | Local appointment flow |
+| security-b2b | Cybersecurity consultancy | B2B risk audience and assessment goal |
+| nonprofit-conservation | Conservation nonprofit | Community participation goal |
+| hospitality-farm | Farm stay | Booking goal |
+| manufacturing | Industrial sensors | Technical product discovery |
+| sparse | New local service | Unknown industry, audience, positioning and goal |
+| uncertain-conflict | Service company | Conflicting animation preference and restriction |
+
+## Automated checks and pass criteria
+
+Each case verifies that at least two candidates are returned; every decision evidence ID exists in the returned evidence pack; explicitly supplied audience remains user-provided; absent audience remains unknown; a sparse brief does not receive an unsupported recommendation; and contradictory motion constraints are surfaced and prevent a recommendation. Two cross-case checks verify different direction identities for the furniture positioning contrast and technical versus playful learning cases. The evaluator also runs twice and compares results for deterministic stability in the unit test.
+
+Current implementation result: all 16 fictional cases pass all automated checks; both contrastive checks pass. The evidence database in the automated evaluation fixture is empty, so evidence-link integrity is exercised while real content relevance is separately tested with curated approved/pending fixtures in the Creative Engine tests.
+
+The suite does not compare string similarity as a creativity score. It does not claim that all 16 direction outputs are aesthetically good. All cases use rule-based outputs and the mock/no-network path.
+
+## Human review rubric
+
+Reviewers should assess each output independently on a four-level scale: `Needs revision`, `Partly fits`, `Fits with caveats`, `Strong fit`. Record concrete evidence and avoid a single aggregate score.
+
+| Dimension | Reviewer question |
+|---|---|
+| Context fidelity | Does each direction use only the supplied facts and preserve inferred/unknown labels? |
+| Differentiation | Do the alternatives differ in concept, hierarchy, layout, imagery and interaction, not only style labels? |
+| Audience fit | Are audience needs actually supported by the brief, or are they stereotyped/invented? |
+| Goal fit | Does the interaction and page strategy support the stated business goal? |
+| Evidence quality | Does each cited item substantively support the specific design rationale, with limitations visible? |
+| Coherence | Do visual, UX, content and technical recommendations reinforce one another? |
+| Accessibility and performance | Are constraints operationally useful, and are claims appropriately limited absent implementation testing? |
+| Feasibility and restraint | Is complexity justified by a real user/business need? |
+| Uncertainty | Are missing and conflicting inputs clearly surfaced without forced recommendation? |
+
+Capture reviewer rationale and disagreements. Do not average disagreement into a false precision metric. Before using the rubric as a release gate, review the complete 16-case set with at least two reviewers and record the findings here.
+
+## Known evaluation gaps
+
+- The current deterministic rules cover a small number of broad context clusters; many industries fall back to two generic directions.
+- Approved status and lexical relevance do not establish source authority or claim-level support.
+- The evaluator checks structure, provenance, stability and selected contrastive cases, not general design quality.
+- No live user study, accessibility audit, browser/performance measurement or conversion experiment has run.
+- There is no calibrated confidence score; current confidence labels are cautious rule outputs, not probabilities.

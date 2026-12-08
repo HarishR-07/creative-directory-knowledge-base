@@ -26,12 +26,41 @@ def _as_text(attribute) -> str:
     return " ".join(attribute.value) if isinstance(attribute.value, list) else str(attribute.value)
 
 
+def _trusted_context(profile) -> tuple[str, list[str], bool]:
+    parts = []
+    related = []
+    uncertainty = False
+    for attribute in profile.attributes:
+        if attribute.value is None:
+            uncertainty = True
+        elif attribute.provenance in {"user_provided", "system_inference"}:
+            parts.append(_as_text(attribute).casefold())
+            related.append(attribute.attribute)
+            uncertainty = uncertainty or attribute.provenance != "user_provided"
+        else:
+            uncertainty = True
+    return " ".join(parts), related, uncertainty
+
+
+def _profile_conflicts(profile) -> list[str]:
+    preferences = _as_text(_profile_value(profile, "brand_preferences"))
+    constraints = _as_text(_profile_value(profile, "brand_constraints"))
+    preferred_terms = _tokens(preferences)
+    restricted_terms = _tokens(constraints)
+    negative = {"no", "avoid", "never", "without", "prohibit", "not"}
+    if preferred_terms & restricted_terms and any(word in constraints.casefold().split() for word in negative):
+        shared = ", ".join(sorted(preferred_terms & restricted_terms))
+        return [f"Brief preference and restriction may conflict around: {shared}. Please clarify."]
+    return []
+
+
 def _build_candidates(profile):
-    description = _as_text(_profile_value(profile, "business_description")).casefold()
-    industry = _as_text(_profile_value(profile, "industry")).casefold()
+    context, _, _ = _trusted_context(profile)
     position = _as_text(_profile_value(profile, "market_positioning")).casefold()
-    products = _as_text(_profile_value(profile, "products_services")).casefold()
-    context = " ".join((description, industry, position, products))
+    personality = _as_text(_profile_value(profile, "brand_personality")).casefold()
+    goals = _as_text(_profile_value(profile, "business_goals")).casefold()
+    preferences = _as_text(_profile_value(profile, "brand_constraints")).casefold()
+    context = " ".join((context, position, personality, goals, preferences))
     if any(word in context for word in ("watch", "jewelry", "luxury", "artisan", "handmade", "craft")):
         candidates = [
             {"id": "craft-provenance", "name": "Material and provenance", "concept": "Make confirmed materials, making process and product detail the primary story.", "perception": "Considered, tactile and trustworthy", "visual": "Restrained compositions that give verified object details room; avoid unverified heritage cues.", "colour": "Start from supplied brand colors; otherwise keep color proposals provisional and validate contrast.", "type": "Pair a distinctive display face with highly legible product-detail typography; verify licensing.", "layout": ["Large product detail followed by concise evidence and specifications", "Editorial pacing with deliberate whitespace"], "imagery": "Original, licensed close-up imagery of actual products and confirmed process.", "ux": "Support inspection and comparison before asking for purchase or appointment.", "motion": ["Use only subtle transitions that clarify inspection; provide reduced-motion behavior."], "technical": "Prioritize responsive high-resolution imagery and fast product-detail delivery; avoid unnecessary 3D."},
@@ -41,10 +70,30 @@ def _build_candidates(profile):
             return [candidates[1], candidates[0]]
         return candidates
     if any(word in context for word in ("child", "children", "kid", "learning", "education", "school", "student")):
-        return [
+        candidates = [
             {"id": "guided-discovery", "name": "Guided discovery", "concept": "Organize the experience around a clear sequence of small learning or exploration steps.", "perception": "Encouraging, approachable and purposeful", "visual": "Warm, legible hierarchy with visual cues that clarify progress rather than decorate every surface.", "colour": "Use supplied identity colors; any additional palette is provisional and must pass contrast checks.", "type": "Choose friendly but highly readable type with clear hierarchy for the learner age range, which remains to be confirmed.", "layout": ["One primary task per view where the product supports it", "Progress and help remain easy to locate"], "imagery": "Use original illustrations or real imagery appropriate to the confirmed age group; avoid assumptions about users.", "ux": "Make instructions, progress and recovery from mistakes explicit; validate child and adult journeys separately.", "motion": ["Use short purposeful feedback only; respect reduced motion and allow interaction without animation."], "technical": "Prefer lightweight semantic components and touch/keyboard support; avoid canvas-only learning content."},
             {"id": "calm-learning-studio", "name": "Calm learning studio", "concept": "Create a focused environment that foregrounds lesson content, comprehension and trusted guidance.", "perception": "Calm, supportive and credible", "visual": "Low-clutter content layouts with predictable controls and visible separation between instruction and optional enrichment.", "colour": "Keep content contrast strong and chromatic decoration restrained; do not assert colors as the brand identity.", "type": "Use a legible text-first hierarchy for instructions, reading and adult-facing curriculum information.", "layout": ["Content-first lesson and curriculum pages", "Separate learner tasks from parent or educator information when needs differ"], "imagery": "Use imagery only when it supports comprehension or trust and has appropriate rights and alternatives.", "ux": "Prioritize predictable navigation, comprehension and parent/educator trust; confirm the primary user before detailed flows.", "motion": ["Default to minimal motion; add feedback only where it improves task understanding."], "technical": "Keep core learning accessible without animation or client-side visual effects."},
         ]
+        if any(word in context for word in ("technical", "platform", "professional", "formal", "certification")):
+            candidates[0]["id"] = "structured-learning"
+            candidates[0]["name"] = "Structured learning system"
+            candidates[0]["concept"] = "Make course structure, learner progress and verified outcomes easy to navigate."
+            candidates[0]["visual"] = "Use a clear instructional hierarchy with progress cues and a credible course catalogue."
+            candidates[0]["layout"] = ["Course catalogue organized by level and outcome", "Progress and lesson navigation remain predictable"]
+            candidates[0]["ux"] = "Prioritize course discovery, progress continuity and transparent requirements."
+        elif any(word in context for word in ("playful", "game", "fun", "imaginative")):
+            candidates[0]["id"] = "playful-learning"
+            candidates[0]["name"] = "Playful guided discovery"
+            candidates[0]["concept"] = "Use small playful challenges to make learning actions understandable and motivating."
+            candidates[0]["visual"] = "Use expressive but legible visual cues that reward progress without distracting from instructions."
+            candidates[0]["layout"] = ["Short challenge sequences with visible progress", "Adult guidance remains distinct from child tasks"]
+            candidates[0]["ux"] = "Use playful feedback to clarify progress and recovery, not as a substitute for instruction."
+        return candidates
+    if any(word in context for word in ("furniture", "modular", "interior", "sofa", "cabinet")):
+        craft_first = any(word in context for word in ("premium", "luxury", "handmade", "artisan", "bespoke", "studio"))
+        maker = {"id": "material-craft", "name": "Material and making", "concept": "Show how material choices and making detail create value, when those details are confirmed.", "perception": "Considered and tactile", "visual": "Use spacious compositions and close product detail; avoid unsupported heritage language.", "colour": "Start with supplied identity colors; otherwise keep palette proposals provisional.", "type": "Pair a distinctive heading style with readable specifications; verify licenses.", "layout": ["Room-setting imagery followed by material and dimension details", "Allow each product to have a considered visual sequence"], "imagery": "Use original, licensed imagery of the actual pieces, materials and finishes.", "ux": "Help customers understand materials, dimensions, customization and lead times before enquiry.", "motion": ["Use subtle image transitions only if they aid inspection; no 3D is required."], "technical": "Prioritize responsive product imagery and clear variants with a fast mobile experience."}
+        modular = {"id": "modular-planning", "name": "Modular planning system", "concept": "Make configuration, fit and purchase choices understandable through a practical product system.", "perception": "Accessible, practical and configurable", "visual": "Use consistent product cards, dimension diagrams and comparison layouts.", "colour": "Use functional contrast and supplied identity colors; don't infer affordability from color styling.", "type": "Favor concise labels, dimension data and comparison readability.", "layout": ["Group ranges by room, module or use case", "Keep configuration and dimension information near each product"], "imagery": "Show real configurations and clearly label illustrative room scenes.", "ux": "Support comparison, fit checking and configuration before conversion.", "motion": ["Only add configuration feedback where it clarifies a real choice; keep static alternatives."], "technical": "Use maintainable product data and responsive comparison; defer interactive 3D unless validated as useful."}
+        return [maker, modular] if craft_first else [modular, maker]
     if any(word in context for word in ("nonprofit", "conservation", "community", "advocacy", "charity")):
         return [
             {"id": "community-action", "name": "Community action", "concept": "Help visitors understand local relevance and take a clear, practical next step.", "perception": "Human, participatory and grounded", "visual": "People and place lead; use only authorized, accurately contextual imagery.", "colour": "Honor supplied identity; use restrained accessible contrast for action paths.", "type": "Use approachable, readable typography and clear action labels.", "layout": ["Local stories and participation paths", "Make volunteering, donating or learning actions easy to find without assuming which is primary"], "imagery": "Use consented, correctly captioned community imagery; never imply a story or outcome that is unverified.", "ux": "Clarify how to participate and what happens next.", "motion": ["Avoid motion that delays access to essential information."], "technical": "Favor lightweight pages, accessible forms and clear privacy notices."},
@@ -56,14 +105,76 @@ def _build_candidates(profile):
     ]
 
 
+def plan_retrieval(profile) -> list[tuple[str, str]]:
+    context, _, _ = _trusted_context(profile)
+    intents = []
+    industry = _profile_value(profile, "industry")
+    model = _profile_value(profile, "business_model")
+    audience = _profile_value(profile, "target_audience")
+    goals = _profile_value(profile, "business_goals")
+    positioning = _profile_value(profile, "market_positioning")
+    if industry or model:
+        intents.append(("industry_business_model", f"{_as_text(industry)} {_as_text(model)} {context} industry design patterns"))
+    if audience or goals:
+        intents.append(("audience_ux", f"{_as_text(audience)} {_as_text(goals)} user experience task flow"))
+    if positioning or _profile_value(profile, "brand_personality"):
+        intents.append(("positioning_visual_identity", f"{_as_text(positioning)} {_as_text(_profile_value(profile, 'brand_personality'))} visual identity typography color"))
+    intents.append(("accessibility_feasibility", "accessibility keyboard contrast responsive performance reduced motion"))
+    deduplicated = []
+    seen = set()
+    for intent, query in intents:
+        normalized = " ".join(query.casefold().split())
+        if normalized.strip() and normalized not in seen:
+            seen.add(normalized)
+            deduplicated.append((intent, normalized))
+    return deduplicated[:4]
+
+
+def _category_relevant(decision_category: str, knowledge_category: str) -> bool:
+    category = knowledge_category.casefold().replace("_", " ").replace("-", " ")
+    aliases = {
+        "visual": ("visual", "brand", "layout"),
+        "color": ("color", "colour", "accessibility", "contrast"),
+        "typography": ("typography", "type", "readability", "accessibility"),
+        "layout": ("layout", "information architecture", "navigation", "ux"),
+        "imagery": ("imagery", "image", "visual", "content"),
+        "ux": ("ux", "user experience", "conversion", "navigation", "accessibility"),
+        "motion": ("motion", "animation", "interaction", "accessibility"),
+        "technical": ("performance", "responsive", "technical", "accessibility"),
+    }
+    return any(alias in category for alias in aliases.get(decision_category, (decision_category,)))
+
+
+def validate_decision_evidence(decision: CreativeDecisionObject, evidence_by_id: dict[str, dict]) -> None:
+    relationship_ids = {relationship["evidence_id"] for relationship in decision.evidence_relationships}
+    if relationship_ids != set(decision.evidence_ids):
+        raise ValueError("Evidence relationship entries must match the decision evidence IDs")
+    topic_map = {
+        "visual": "visual identity layout composition", "color": "color contrast accessibility",
+        "typography": "typography readability", "layout": "layout navigation information architecture",
+        "imagery": "imagery accessibility content", "ux": "user experience navigation conversion",
+        "motion": "motion reduced motion performance", "technical": "performance responsive technical feasibility",
+    }
+    topic = _tokens(topic_map.get(decision.category, decision.category))
+    for evidence_id in decision.evidence_ids:
+        item = evidence_by_id.get(evidence_id)
+        if item is None or item.get("review_status") != "approved":
+            raise ValueError("Decision evidence must reference an approved retrieved knowledge item")
+        content_tokens = _tokens(f"{item['title']} {item['category']} {item['summary']} {item.get('details') or ''}")
+        if not _category_relevant(decision.category, item["category"]) or len(topic & content_tokens) < 2:
+            raise ValueError("Decision evidence is not sufficiently relevant to its topic")
+
+
 def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
     candidates = _build_candidates(profile)
-    search_queries = ["accessibility contrast keyboard responsive design", "typography readability hierarchy", "layout navigation user experience", "motion reduced motion performance"]
-    knowledge = retrieve_evidence(db, search_queries, limit_per_query=4)
+    retrieval_plan = plan_retrieval(profile)
+    knowledge = retrieve_evidence(db, [query for _, query in retrieval_plan], limit_per_query=3)
     evidence_by_id = {item["knowledge_item_id"]: item for item in knowledge["items"]}
     brand_attrs = [attribute for attribute in profile.attributes if attribute.value is not None]
     related_names = [attribute.attribute for attribute in brand_attrs]
-    unresolved = profile.missing_information
+    related_provenance = {attribute.attribute: attribute.provenance for attribute in brand_attrs}
+    conflicts = _profile_conflicts(profile)
+    unresolved = profile.missing_information + conflicts
 
     directions = []
     for candidate in candidates:
@@ -82,18 +193,22 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
         for index, (category, _field, recommendation, terms) in enumerate(decision_specs, 1):
             tokens = _tokens(terms)
             linked = [identifier for identifier, item in evidence_by_id.items()
-                      if len(tokens & _tokens(f"{item['title']} {item['category']} {item['summary']} {item.get('details') or ''}")) >= 2]
+                      if _category_relevant(category, item["category"])
+                      and len(tokens & _tokens(f"{item['title']} {item['category']} {item['summary']} {item.get('details') or ''}")) >= 2]
             evidence_ids.extend(linked)
             decisions.append(CreativeDecisionObject(
                 decision_id=f"{candidate['id']}-{category}", category=category,
                 recommendation=recommendation,
                 reasoning=f"This is a provisional design approach derived from the selected direction. General design evidence is linked only when retrieved content shares the decision topic; it does not establish a fact about the brand.",
                 related_profile_attributes=related_names,
+                related_attribute_provenance=related_provenance,
                 evidence_ids=linked,
+                evidence_relationships=[{"evidence_id": identifier, "relationship": f"The approved {evidence_by_id[identifier]['category']} item matches the decision topic; it supports general design reasoning, not a brand-specific fact."} for identifier in linked],
                 confidence="medium" if len(brand_attrs) >= 5 else "low",
                 assumptions=[], tradeoffs=["The direction is a concept for evaluation, not a tested outcome."],
                 unresolved_information=unresolved,
             ))
+            validate_decision_evidence(decisions[-1], evidence_by_id)
         directions.append(CreativeDirection(
             direction_id=candidate["id"], name=candidate["name"], core_concept=candidate["concept"],
             intended_perception=candidate["perception"], visual_philosophy=candidate["visual"],
@@ -103,28 +218,34 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
             accessibility_considerations=["Use semantic structure and keyboard-operable controls.", "Check text/control contrast and never communicate meaning by color alone.", "Provide reduced-motion behavior when motion is used."],
             technical_feasibility=candidate["technical"], decisions=decisions,
             rationale=f"The direction responds to available profile information: {', '.join(related_names)}. Unknown or inferred profile values remain uncertain and are not promoted to facts.",
-            assumptions=[], unresolved_questions=profile.questions,
+            assumptions=[], unresolved_questions=profile.questions + conflicts,
             advantages=["Provides a coherent organizing concept.", "Keeps accessibility and performance constraints explicit."],
             disadvantages=["Requires user review because no visual testing or brand-source verification has occurred."],
         ))
 
-    complete = all(_profile_value(profile, field) for field in ("target_audience", "business_goals"))
-    recommended = candidates[0]["id"] if complete else None
+    confirmed = {attribute.attribute for attribute in profile.attributes if attribute.value is not None and attribute.provenance == "user_provided"}
+    sufficient_for_recommendation = {"target_audience", "business_goals", "market_positioning"}.issubset(confirmed) and not conflicts
+    recommended = candidates[0]["id"] if sufficient_for_recommendation else None
+    tradeoffs = {
+        direction.direction_id: [direction.disadvantages[0], direction.decisions[0].tradeoffs[0]]
+        for direction in directions
+    }
     criteria = {
-        "brand_relevance": {candidate["id"]: "Uses the available offer and positioning as a distinct organizing strategy; confirm fit with the brand owner." for candidate in candidates},
+        "brand_relevance": {candidate["id"]: ("Supported by user-provided audience, goal and positioning; still requires user review." if sufficient_for_recommendation else "Provisional: positioning and/or audience-goal relationship is not established by user-provided profile facts.") for candidate in candidates},
         "audience_suitability": {candidate["id"]: ("Can be assessed against the supplied audience." if _profile_value(profile, "target_audience") else "Unknown: audience is missing.") for candidate in candidates},
         "accessibility": {candidate["id"]: "Both include semantic, keyboard, contrast and motion considerations; implementation must verify them." for candidate in candidates},
         "technical_feasibility": {candidate["id"]: candidate["technical"] for candidate in candidates},
         "evidence_support": {candidate["id"]: ("Some decisions cite retrieved approved knowledge." if any(decision.evidence_ids for decision in direction.decisions) else "No relevant approved evidence was retrieved for the decisions.") for candidate, direction in zip(candidates, directions, strict=True)},
-        "uncertainty": {candidate["id"]: ("Several key profile attributes remain unknown." if unresolved else "Review profile inferences and confirm creative fit.") for candidate in candidates},
+        "uncertainty": {candidate["id"]: ("Conflicting constraints need clarification." if conflicts else "Several key profile attributes remain unknown." if profile.missing_information else "Review profile inferences and confirm creative fit.") for candidate in candidates},
     }
     gaps = [f"No approved evidence was retrieved for {category}." for category in ("brand positioning", "colour identity", "industry-specific design patterns") if not any(category.split()[0] in item["category"].casefold() for item in evidence_by_id.values())]
     comparison = DirectionComparison(
         criteria=criteria,
         recommendation_status="recommended" if recommended else "needs_more_information",
         recommended_direction_id=recommended,
-        recommendation_rationale=("A direction can be tentatively recommended from supplied audience and goal fields, but user validation is still needed." if recommended else "Audience and/or business goal information is missing, so the system presents alternatives without selecting a winner."),
+        recommendation_rationale=(f"{recommended} is ordered first because the explicit user-provided audience, goal and positioning align with its rule-based context. This is a provisional fit judgment, not a success prediction." if recommended else "The user has not supplied enough confirmed audience, goal and positioning information to select a direction reliably; alternatives remain unranked."),
         knowledge_gaps=gaps,
+        tradeoffs=tradeoffs,
     )
     evidence_payload = [
         {

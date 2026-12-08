@@ -2,7 +2,7 @@
 
 ## Scope and current state
 
-Implementation update: the repository now includes `brand_profile.v2` and a deterministic `/api/v1/creative/directions` endpoint that returns two candidate directions, evidence-linked design decisions and a qualitative comparison. These are rule-based candidates, not LLM-generated creative strategy; evidence matching is lexical and does not assess source authority. Full blueprint generation and customer persistence remain future work.
+Implementation update: the repository now includes `brand_profile.v2`, profile-aware bounded retrieval, deterministic context-sensitive direction candidates, decision-level evidence references, qualitative comparisons and a 16-case repeatable evaluator. These are rule-based candidates, not LLM-generated creative strategy; evidence matching is lexical and does not assess source authority. Full blueprint generation and customer persistence remain future work. Evaluation details and human review rubric are in `CREATIVE_REASONING_EVALUATION.md`.
 
 This is an architecture and planning document. It makes no application or database changes. The audited checkout is commit `875e9def1f55a9cf416e98bb8ce4dec3a0f001f9` on `master`.
 

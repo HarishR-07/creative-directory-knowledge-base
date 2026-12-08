@@ -4,7 +4,7 @@ from app.models import Source
 from app.retrieval.service import search_knowledge
 
 
-def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int = 4) -> dict:
+def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int = 4, category: str | None = None) -> dict:
     """Return deduplicated, approved knowledge hits with item-level provenance."""
     if not 1 <= limit_per_query <= 10:
         raise ValueError("limit_per_query must be between 1 and 10")
@@ -12,7 +12,7 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
     collected: dict[str, dict] = {}
     modes: list[str] = []
     for query in dict.fromkeys(query.strip() for query in queries if query.strip()):
-        hits, mode = search_knowledge(db, query, limit=limit_per_query)
+        hits, mode = search_knowledge(db, query, category=category, limit=limit_per_query)
         modes.append(mode)
         for hit in hits:
             item = hit["item"]
@@ -38,5 +38,6 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
                     },
                     "retrieval_mode": mode,
                     "rank_score": hit["score"],
+                    "query": query,
                 }
     return {"items": list(collected.values()), "retrieval_modes": sorted(set(modes))}

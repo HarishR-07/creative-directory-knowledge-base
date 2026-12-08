@@ -7,7 +7,9 @@ from sqlalchemy.pool import StaticPool
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.creative_engine.evidence import retrieve_evidence
-from app.creative_engine.schemas import CreativeBriefRequest, CreativeBlueprint, ProfileAttribute, validate_blueprint_evidence
+from app.creative_engine.evaluation import FICTIONAL_CASES, evaluate_fictional_cases
+from app.creative_engine.reasoning import plan_retrieval, validate_decision_evidence
+from app.creative_engine.schemas import CreativeBriefRequest, CreativeBlueprint, CreativeDecisionObject, ProfileAttribute, validate_blueprint_evidence
 from app.creative_engine.service import understand_brand
 from app.creative_engine.providers import ProviderUnavailable
 from app.db import Base, get_db
@@ -243,7 +245,7 @@ class CreativeEngineTests(unittest.TestCase):
             "name": "Acorn", "business_description": "Learning games for children", "industry": "Education"
         }}).json()
         self.assertEqual(watches["directions"][0]["direction_id"], "craft-provenance")
-        self.assertEqual(education["directions"][0]["direction_id"], "guided-discovery")
+        self.assertEqual(education["directions"][0]["direction_id"], "playful-learning")
         self.assertNotEqual(watches["directions"][0]["core_concept"], education["directions"][0]["core_concept"])
 
     def test_same_industry_different_positioning_changes_directions(self):
@@ -293,3 +295,42 @@ class CreativeEngineTests(unittest.TestCase):
     def test_directions_api_rejects_invalid_input(self):
         response = self.client.post("/api/v1/creative/directions", json={"brand": {"name": "Missing description"}})
         self.assertEqual(response.status_code, 422)
+
+    def test_profile_aware_retrieval_plan_is_bounded_and_adaptive(self):
+        sparse = understand_brand(CreativeBriefRequest.model_validate({"brand": {"name": "Unknown", "business_description": "New service"}}))
+        detailed = understand_brand(CreativeBriefRequest.model_validate({"brand": {
+            "name": "Course Foundry", "business_description": "Technical learning platform",
+            "industry": "Education", "business_model": "Subscription", "target_audience": ["Developers"],
+            "market_positioning": "Formal technical certification", "brand_personality": ["precise"]
+        }}))
+        self.assertLessEqual(len(plan_retrieval(sparse)), 4)
+        self.assertLess(len(plan_retrieval(sparse)), len(plan_retrieval(detailed)))
+        self.assertIn("audience_ux", {intent for intent, _ in plan_retrieval(detailed)})
+
+    def test_decision_evidence_validator_rejects_fabricated_and_irrelevant_ids(self):
+        fabricated = CreativeDecisionObject(decision_id="x", category="typography", recommendation="Readable type", reasoning="Rationale", confidence="low", evidence_ids=["missing"], evidence_relationships=[{"evidence_id": "missing", "relationship": "claimed support"}])
+        with self.assertRaisesRegex(ValueError, "approved retrieved"):
+            validate_decision_evidence(fabricated, {})
+        irrelevant = {"item": {"title": "Farm volunteer stories", "category": "community", "summary": "Volunteer activities", "review_status": "approved"}}
+        decision = CreativeDecisionObject(decision_id="x", category="typography", recommendation="Readable type", reasoning="Rationale", confidence="low", evidence_ids=["item"], evidence_relationships=[{"evidence_id": "item", "relationship": "claimed support"}])
+        with self.assertRaisesRegex(ValueError, "not sufficiently relevant"):
+            validate_decision_evidence(decision, irrelevant)
+
+    def test_recommendation_requires_confirmed_context_and_conflicts_withhold(self):
+        conflict = self.client.post("/api/v1/creative/directions", json={"brand": {
+            "name": "Motion Maybe", "business_description": "Service company",
+            "target_audience": ["Managers"], "market_positioning": "Technical service",
+            "objectives": ["Request a demo"], "preferences": ["Use animation in the interface"],
+            "restrictions": ["No animation or motion"]
+        }}).json()
+        self.assertEqual(conflict["comparison"]["recommendation_status"], "needs_more_information")
+        self.assertTrue(any("conflict" in question for direction in conflict["directions"] for question in direction["unresolved_questions"]))
+
+    def test_repeatable_fictional_evaluation_suite(self):
+        first = evaluate_fictional_cases(self.db)
+        second = evaluate_fictional_cases(self.db)
+        self.assertGreaterEqual(len(FICTIONAL_CASES), 15)
+        self.assertEqual(first, second)
+        self.assertEqual(first["case_count"], len(FICTIONAL_CASES))
+        self.assertEqual(first["failed_cases"], [])
+        self.assertTrue(all(first["contrastive_checks"].values()))

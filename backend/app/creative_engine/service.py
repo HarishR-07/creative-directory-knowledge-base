@@ -36,6 +36,8 @@ def understand_brand(request: CreativeBriefRequest, db=None) -> BrandProfile:
     add("business_goals", brand.objectives)
     add("desired_user_action", brand.desired_action)
     add("brand_constraints", brand.restrictions)
+    if brand.preferences:
+        add("brand_preferences", brand.preferences)
     add("visual_identity", brand.existing_visual_identity.model_dump(exclude_none=True) if brand.existing_visual_identity.model_dump(exclude_none=True) else None)
 
     personality = brand.brand_personality

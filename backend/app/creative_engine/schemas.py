@@ -87,7 +87,9 @@ class CreativeDecisionObject(BaseModel):
     recommendation: str
     reasoning: str
     related_profile_attributes: list[str] = Field(default_factory=list)
+    related_attribute_provenance: dict[str, str] = Field(default_factory=dict)
     evidence_ids: list[str] = Field(default_factory=list)
+    evidence_relationships: list[dict[str, str]] = Field(default_factory=list)
     confidence: Literal["high", "medium", "low", "unknown"]
     assumptions: list[str] = Field(default_factory=list)
     tradeoffs: list[str] = Field(default_factory=list)
@@ -126,6 +128,7 @@ class DirectionComparison(BaseModel):
     recommended_direction_id: str | None
     recommendation_rationale: str
     knowledge_gaps: list[str]
+    tradeoffs: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class CreativeDirectionsResponse(BaseModel):
