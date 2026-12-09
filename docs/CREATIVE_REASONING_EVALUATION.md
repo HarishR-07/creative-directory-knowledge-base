@@ -1,5 +1,9 @@
 # Creative Reasoning Evaluation
 
+## Evaluation layers through Milestone 7
+
+Keep the results below separate: the earlier 16-case direction evaluation checks deterministic behavior and contrast; Milestone 6 generates 20 complete blueprints across 12 heuristic categories and checks five structural contrasts; Milestone 7's `test_evidence_curation` suite validates migration/data handling, provenance and approval gates, pending/hypothesis exclusion, and pattern impact using explicitly synthetic test fixtures. None measures factual correctness, source authority, creative quality, conversion, clinical/legal compliance or accessibility conformance. The eight researched records and three pilot profiles remain pending human review and are not represented by synthetic test fixtures.
+
 ## Purpose and limits
 
 `backend/app/creative_engine/evaluation.py` provides a repeatable deterministic evaluation over fictional briefs. It checks properties ordinary code can verify. It does **not** claim to measure creativity, brand suitability, likely conversion, accessibility conformance, or business success. Those require structured human review and, later, product testing.

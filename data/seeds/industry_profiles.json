@@ -6,12 +6,42 @@
     {"name":"Fashion and apparel","slug":"fashion-apparel"},
     {"name":"Beauty and skincare","slug":"beauty-skincare"},
     {"name":"Food and restaurants","slug":"food-restaurants"},
-    {"name":"Technology and SaaS","slug":"technology-saas"},
-    {"name":"Healthcare","slug":"healthcare"},
+    {
+      "name":"Technology and SaaS","slug":"technology-saas","review_status":"pending_review",
+      "profile_data": {
+        "profile_schema":"creative_industry_profile.v1","industry_category":"b2b_technology","scope":"B2B technology and SaaS website information architecture; enterprise and self-service models must be distinguished from the supplied brief.",
+        "audience_groups":["technical evaluators","business decision-makers","product users"],
+        "known_limits":["NN/G source is dated 2016.","No sources were inspected here for security certifications, pricing strategy, SaaS onboarding effectiveness or product-specific integrations."],
+        "unknowns":["actual product capabilities","security and compliance facts","trial/demo availability","sales and onboarding process","integration catalog"],
+        "decision_patterns":[
+          {"decision_category":"layout","business_model_tags":["enterprise_sales","self_service_saas"],"audience_tags":["technical"],"topic_terms":"buying groups decision makers product users content hierarchy","recommendation":"Make the information path useful to both product users and organizational decision-makers; give each role a clear route to the details it needs.","rationale":"This pattern is supported by the linked, approved B2B research finding. Adapt role labels and depth to the actual buying group.","evidence_title_refs":["B2B buying groups need content for both users and decision-makers"],"limitations":["Source is 2016 cross-vertical expert research; validate the current buying journey."]},
+          {"decision_category":"ux","business_model_tags":["enterprise_sales","self_service_saas"],"audience_tags":["technical"],"topic_terms":"integration compatibility technical evaluator product evaluation","recommendation":"Place verified integration and compatibility details where technical evaluators compare product fit; link deeper documentation when it exists.","rationale":"This uses an attributed expert recommendation from the source and does not assert that any integration exists.","evidence_title_refs":["Present B2B integration and compatibility details for technical evaluation"],"limitations":["Dated recommendation; publish only current, verified product capabilities."]}
+        ]
+      }
+    },
+    {"name":"Healthcare","slug":"healthcare","review_status":"pending_review","profile_data":{
+      "profile_schema":"creative_industry_profile.v1","industry_category":"healthcare","scope":"Patient portal UX and information architecture only; excludes medical advice and clinical outcome claims.",
+      "audience_groups":["patients","caregivers"],"known_limits":["AHRQ findings are US patient-portal-specific and based partly on nonrepresentative samples.","Portal findings do not directly establish needs for clinic marketing, appointment booking or other health website types."],
+      "unknowns":["services and departments","appointment availability and process","clinician credentials","locations and access","privacy practices","clinically approved content"],
+      "decision_patterns":[
+          {"decision_category":"layout","business_model_tags":["patient_portal"],"audience_tags":["patient"],"topic_terms":"patient portal information intuitive format patient needs","recommendation":"Organize patient-facing portal information around confirmed tasks and use plain, intuitive labels; validate the structure with intended patients and caregivers.","rationale":"The linked report identifies intuitive information presentation and subgroup needs as design concerns; the page structure remains a testable proposal.","evidence_title_refs":["Patient portal information should be presented in an intuitive format"],"limitations":["Scope is portal UX, not every healthcare website."]},
+        {"decision_category":"ux","business_model_tags":["patient_portal"],"audience_tags":["patient"],"topic_terms":"patient portal use technology comfort user groups accessibility","recommendation":"Test important patient tasks with people who have differing levels of technology comfort and relevant access needs; do not assume one interaction path works for everyone.","rationale":"The AHRQ report describes group differences in portal use and continuing access gaps; testing should determine which changes fit this service.","evidence_title_refs":["Patient portal use differs across user and technology-comfort groups"],"limitations":["Study samples and portal context limit generalization."]},
+        {"decision_category":"accessibility","business_model_tags":["patient_portal"],"audience_tags":["patient"],"topic_terms":"WCAG accessibility testable success criteria technology neutral","recommendation":"Use applicable WCAG 2.2 success criteria as testable implementation checkpoints, then separately assess actual conformance and applicable legal duties.","rationale":"This links to a W3C technical standard; no compliance claim is made about the proposed or submitted site.","evidence_title_refs":["WCAG 2.2 success criteria are testable and technology-neutral"],"limitations":["WCAG is not itself a jurisdiction-specific legal determination."]}
+      ]
+    }},
     {"name":"Education","slug":"education"},
     {"name":"Finance and fintech","slug":"finance-fintech"},
     {"name":"Real estate","slug":"real-estate"},
-    {"name":"Travel and hospitality","slug":"travel-hospitality"}
+    {"name":"Travel and hospitality","slug":"travel-hospitality"},
+    {"name":"Consumer ecommerce","slug":"consumer-ecommerce","review_status":"pending_review","profile_data":{
+      "profile_schema":"creative_industry_profile.v1","industry_category":"consumer_ecommerce","scope":"Consumer ecommerce product discovery, product-list information and checkout usability.",
+      "audience_groups":["online shoppers"],"known_limits":["Baymard findings describe its testing and benchmark samples; relevance varies with catalog, product type, market and device."],
+      "unknowns":["product catalog and variation structure","prices and availability","delivery and return policies","checkout/payment options","customer service and privacy terms"],
+      "decision_patterns":[
+        {"decision_category":"layout","business_model_tags":["ecommerce"],"audience_tags":["shopper"],"topic_terms":"product listings attributes product details selection comparison","recommendation":"Show only verified, decision-relevant product attributes in listings, chosen for the actual catalog and shopper task.","rationale":"Baymard's published product-list research links list-item information to shoppers' ability to evaluate products; select attributes per catalog.","evidence_title_refs":["Product listings should expose decision-relevant attributes"],"limitations":["Do not apply a fixed attribute list to every product category."]},
+        {"decision_category":"ux","business_model_tags":["ecommerce"],"audience_tags":["shopper"],"topic_terms":"checkout account fulfillment delivery required fields clear usability","recommendation":"Make account choice, delivery timing and required form fields clear during checkout; validate the flow on the store's actual mobile and desktop journeys.","rationale":"The linked research overview describes these as observed checkout usability issues; this is a scoped recommendation, not a guaranteed conversion improvement.","evidence_title_refs":["Checkout account and fulfillment choices should be clear"],"limitations":["The inspected overview does not expose all underlying guidelines; no brand-specific test was performed."]}
+      ]
+    }}
   ],
   "note":"These are placeholders only. Objectives, audience claims, design conventions, UX requirements, and technology recommendations require research and human review for each context. Do not treat an industry profile as a universal design prescription."
 }

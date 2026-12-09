@@ -93,6 +93,8 @@ INDUSTRY_PLANS = {
 def classify_industry(industry: str | None, description: str = "") -> tuple[str | None, str]:
     """Return a heuristic category and whether it came from a supplied field."""
     explicit = (industry or "").casefold().strip()
+    if explicit in INDUSTRY_PLANS:
+        return explicit, "user_provided"
     description_text = description.casefold()
     # More specific categories take precedence over broad overlapping aliases.
     ordered = ("healthcare", "education", "hospitality", "premium_products", "real_estate", "nonprofit",
@@ -110,6 +112,8 @@ def classify_industry(industry: str | None, description: str = "") -> tuple[str 
 def business_model_kind(value: str | None, description: str = "") -> str | None:
     text = f"{value or ''} {description}".casefold()
     for kind, terms in {
+        "self_service_saas": ("self-service saas", "self service saas", "product-led saas"),
+        "patient_portal": ("patient portal", "patient_portal"),
         "appointment": ("appointment", "booking", "consultation"),
         "subscription": ("subscription", "membership", "recurring"),
         "ecommerce": ("ecommerce", "e-commerce", "online store", "direct to consumer", "purchase", "retail"),

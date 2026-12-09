@@ -1,5 +1,41 @@
 # Knowledge Quality and Evidence Intelligence
 
+## Milestone 7 — typed evidence and researched pilot
+
+Migration `0008_knowledge_evidence_classification` adds nullable `evidence_classification` and `source_locator` fields to `knowledge_items`. Null is retained for legacy data rather than guessed. The seven accepted classes are `standard_or_regulation`, `technical_fact`, `research_finding`, `design_pattern`, `case_observation`, `expert_recommendation`, and `hypothesis`. Administrative create/update and manual ingestion accept these optional fields; classifications are enum-validated. Human approval requires a classification and, except for a hypothesis, a registered source URL. Creative evidence retrieval further requires approved status, a non-hypothesis classification and a source URL. Hypotheses may be reviewed as hypotheses but never presented as factual support. Existing approved legacy records without classification are excluded from the Creative Engine until a reviewer classifies and re-approves them.
+
+Source author/publisher, publication date, access date, revision/version and licence are retained only when known. Unknown metadata stays unset. `source_locator` points to a source section or criterion; it does not create claim-level citations. The current one-source-per-item relationship cannot record multiple independent sources for one claim.
+
+The seed fixtures add eight evidence records: 6 `research_finding`, 1 `expert_recommendation`, and 1 `standard_or_regulation`; all eight remain `pending_review`. Three structured B2B technology, consumer ecommerce, and healthcare patient-portal profiles also remain `pending_review`. The idempotent loader links profile patterns to item IDs and adds industry/audience/business-model facets. It does not auto-approve. The healthcare profile is limited to patient-portal UX; the available AHRQ report does not support generalized clinic-marketing or appointment-flow conclusions. The pilot lacks inspected sources sufficient for conclusions about product pricing, security, integrations, returns, clinician credentials, appointment availability, privacy policies or clinical claims.
+
+Only a human-approved profile pattern can change a generated decision. At runtime, the engine matches its industry category and optional model/audience tags, confirms every referenced item is still approved, classified and source-backed, then applies the existing category/topic/facet relevance gate. Its recommendation and item IDs appear on the decision; evidence class, locator, URL and limitations remain with the linked evidence. Without a matching pattern the provisional heuristic is used and the decision is labeled `system_interpretation`.
+
+### Human review rubric
+
+Reviewers should record a disposition and rationale for each dimension; automated checks do not decide approval.
+
+| Dimension | Reviewer check |
+|---|---|
+| Source credibility | Is the publisher/author identifiable and suitable for this claim? |
+| Evidence accuracy | Does the linked section substantively support the concise summary? |
+| Industry relevance | Does the source population/product/service match this profile's scope? |
+| Audience relevance | Are the roles/tasks evidenced rather than inferred from stereotypes? |
+| Scope and limitations | Are geography, date, sample, device, study type and exceptions represented accurately? |
+| Website decision usefulness | Does this support a real page/navigation/interaction choice, and is uncertain use reversible? |
+
+Approval requires a human to verify the record and its profile links. Source accessibility, a classification label, or passing tests is not a factual-correctness verdict.
+
+### Sources inspected for the pilot
+
+- [Nielsen Norman Group, “B2B vs. B2C Websites: Key UX Differences”](https://www.nngroup.com/articles/b2b-vs-b2c/) — Page Laubheimer, 2016-05-29. Used for buying-group roles and technical compatibility content; age is a material limitation.
+- [Baymard, “Product Listing UX: What Information to Display in Product Listings”](https://baymard.com/research-articles/product-listing-information) — Iva Olah, 2023-05-30. Used for catalog-dependent product attributes and comparison context.
+- [Baymard, “Product List UX 2025”](https://baymard.com/research-articles/current-state-product-list-and-filtering) — Mark Crowley, published 2024-08-22 and updated 2025-09-09. Used narrowly for discovery/filtering scope, not as a universal filter prescription.
+- [Baymard, Cart and Checkout UX Research](https://baymard.com/research/checkout-usability) — overview page inspected 2026-12-09. The page does not state a publication date or individual author; underlying premium guidelines were not inspected.
+- [AHRQ, “Designing for Demographics: Optimizing the Usability of Patient Portals — Final Report”](https://digital.ahrq.gov/sites/default/files/docs/citation/r03hs026289-ahmed-final-report-2022.pdf) — 2022. Used only for patient-portal population/access needs; samples are not nationally representative and this does not directly evidence clinic marketing or appointment websites.
+- [W3C, Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/) — current version is dated 2024-12-12. Used as a technical standard; it does not establish jurisdiction-specific legal obligations or prove site conformance.
+
+The seed catalogue records 2026-12-09 as the access/verification date for these inspected pages. No licence or usage permission was inferred; those fields remain unset. The seeded summaries are original concise paraphrases, not copied source text.
+
 ## Current implementation
 
 The knowledge audit is read-only and runs against the configured application database. From `backend/`:
@@ -17,9 +53,9 @@ The service in `backend/app/creative_engine/knowledge_quality.py` only issues re
 
 At this checkout, `backend/creative_directory.db` exists but contains only an empty `alembic_version` table; it has no application tables. The audit CLI therefore reports `database.status = unavailable` and deliberately produces no inventory counts. This does not mean that the knowledge base contains zero records. Seed JSON files are fixtures and are not represented as live database inventory. Run migrations and seed through the established local workflow if a live local inventory is needed; this audit does not initialize or mutate the database.
 
-As a separate, explicitly non-database snapshot, the committed seed fixtures currently contain 34 source catalogue rows, 10 knowledge starters, 10 industry profiles, 61 design-intelligence starters and 22 technology entries. The fixture files omit status in some places; the existing loader assigns the starters to pending review/research states and never auto-approves them. Seed metadata inspection found 29 of 34 source rows missing each of licence, repository revision and verification date; all 10 knowledge starters have no `source_url` field (and the current loader does not attach a `source_id` to them); 51 of 61 design-intelligence starters have no `source_url`; and all 10 industry starter profiles load with empty profile data. All 10 knowledge-starter summaries are at least 80 characters. These counts describe repository fixtures, not database contents or source truth.
+The pre-Milestone-7 fixture snapshot contained 34 source rows, 10 knowledge starters, 10 industry profiles, 61 design-intelligence starters and 22 technology entries. Milestone 7 adds six source references, eight evidence-backed knowledge drafts and one structured ecommerce profile; the technology/SaaS and healthcare placeholders become structured profiles. Current fixture totals are 40 sources, 18 knowledge records, 11 industry profiles, 61 design-intelligence records and 22 technologies. These are fixture counts only, not live database inventory or verified source quality.
 
-The loader assigns the 10 knowledge starters and 61 design-intelligence rows to `pending_review`, the 10 industry profiles to `pending_research`, and the technology fixtures to 20 `pending_research` plus 2 `pending_review`. Source catalogue records are references and do not have a review-status field. No seed status is treated as approved by this audit.
+The loader assigns all 18 knowledge records and 61 design-intelligence rows to `pending_review`; the three researched profiles are `pending_review` and the remaining eight profiles are `pending_research`. Technology fixtures remain 20 `pending_research` plus 2 `pending_review`. Source catalogue records are references and do not have a review-status field. No seed status is treated as approved by this audit.
 
 ## Review triage
 
@@ -27,7 +63,7 @@ The loader assigns the 10 knowledge starters and 61 design-intelligence rows to 
 
 High priority indicates an approved item that lacks traceable source attribution or usable summary, or a pending item with multiple material gaps. Medium indicates a pending record or at least one notable quality concern. Low is used for remaining non-approved items without material gaps. This is an ordering aid only; the existing human review workflow remains authoritative. Records are never auto-approved, rejected or archived.
 
-Catalogue model limitations are surfaced: some entity types do not have a direct `source_id` field (including industry profiles and palettes), so provenance cannot be consistently linked at record level without a future schema decision. No migration was introduced for this milestone.
+Catalogue model limitations are surfaced: some entity types do not have a direct `source_id` field (including industry profiles and palettes). Milestone 7 uses the existing profile JSON to reference supporting knowledge item IDs; knowledge items retain one direct source each. Multiple independent sources and sentence-level citations remain unrepresented.
 
 ## Source and evidence distinctions
 
@@ -38,7 +74,7 @@ The audit reports separately:
 - Retrieval relevance: deterministic decision/category/topic/context matching.
 - Source authority and factual accuracy: **not automatically assessed**.
 
-An approved item or complete source record is not automatically authoritative, current, or a factual proof. Items without complete source metadata can still be surfaced as general design knowledge if the approved content passes the relevance gate; the response includes limitations. No external source is fetched.
+An approved item or complete source record is not automatically authoritative, current, or factual proof. Creative evidence retrieval requires a source URL and a non-hypothesis classification, but other metadata gaps are carried as limitations. No external source is fetched at runtime.
 
 ## Decision-specific relevance gate
 

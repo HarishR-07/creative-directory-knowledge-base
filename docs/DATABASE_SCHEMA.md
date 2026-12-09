@@ -1,4 +1,4 @@
-# Database schema proposal
+# Database schema: implemented model and proposals
 
 This document describes the current relational design and its planned expansions. The implemented backend uses SQLAlchemy models and Alembic migrations, with SQLite as the no-cost local default and PostgreSQL available through configuration.
 
@@ -6,25 +6,21 @@ This document describes the current relational design and its planned expansions
 
 | Entity | Purpose | Main relationships |
 |---|---|---|
-| `sources` | Catalogue source identity, type, quality, permitted use, and canonical URL | One-to-many `source_versions`; referenced by knowledge citations and examples |
-| `source_versions` | Retrieval snapshots/metadata, hash, dates, and version details | Belongs to a source |
-| `knowledge_items` | Canonical reviewed knowledge with type, content, context, status, confidence, and version | Belongs to category; has citations, tags, relations, reviews, chunks |
-| `knowledge_categories` | Hierarchical taxonomy | Parent/child categories; many items |
-| `knowledge_tags` | Reusable industry, brand, and technology tags | Many-to-many with items through `knowledge_item_tags` |
-| `knowledge_relations` | Typed links such as supports, qualifies, or implemented_by | Links two knowledge items |
-| `knowledge_facets` | Search facets such as industry, technology, and general tags | Belongs to a knowledge item; indexed by normalized value |
-| `review_history` | Review actions, actor, timestamp, and notes | Belongs to an item |
-| `knowledge_citations` | Claim/item-to-source linkage, locator, and attribution | Joins items and sources, optionally source versions |
-| `technologies` | Catalogue record for each supplied implementation tool | Capabilities, constraints, examples, comparisons, citations |
-| `technology_comparisons` | Requirement-oriented trade-offs between technologies | Links two technology records and supporting knowledge |
-| `industry_profiles` | Structured profiles linked to knowledge items | May link to patterns, technologies, and sources |
+| `sources` | Source identity, URL, type, usage notes, optional licence/revision/verification date and research metadata | One-to-many `source_versions`; referenced by knowledge items and design examples |
+| `source_versions` | Manually supplied source snapshots, hash, retrieval time and extraction metadata | Belongs to a source |
+| `knowledge_items` | Knowledge text, category/type, review status, optional evidence class/locator and optional source ID | Has facets, reviews, chunks and embeddings through chunks |
+| `knowledge_facets` | Industry, business-model, audience, task, technology or tag values | Belongs to a knowledge item; indexed by normalized value |
+| `review_history` | Review actions, actor, timestamp and notes | Belongs to a knowledge item |
+| `technologies` | Catalogue record for implementation tools and research JSON | Optional source ID |
+| `industry_profiles` | Structured profiles and decision patterns stored in JSON | Pattern JSON may contain knowledge-item IDs; these are not foreign keys |
 | `design_examples` | Manually curated example metadata and review status | Source and observations |
 | `design_observations` | Original analytical observations with confidence and verification scope | Belongs to an example |
-| `ingestion_jobs` | Import/extraction lifecycle, counts, errors, and idempotency key | May create source versions and items |
+| `design_intelligence_records` | Domain/title plus flexible design-intelligence JSON and review status | Optional source ID |
+| `color_palettes` / `color_swatches` | Palette metadata and normalized color values | Swatches belong to a palette |
+| `ingestion_jobs` | Manual import lifecycle, counts, errors and idempotency key | May create source versions and knowledge items |
 | `knowledge_chunks` | Approved searchable text segments and content hashes | Belongs to item; embeddings cascade with the chunk |
 | `embeddings` | Vector plus provider/model/dimensions and generated time | Belongs to chunk; unique by chunk/provider/model |
 | `audit_logs` | Important administrative changes | Actor and target identifiers |
-| `evaluation_results` | Retrieval test run and result data | References evaluation query and retrieved item IDs |
 
 ## Structured domain data
 
@@ -32,16 +28,16 @@ Model color palettes and swatches separately, with HEX as canonical input and co
 
 Typography pairings, layout patterns, UX patterns, brand patterns, motion/3D patterns, and industry profiles can initially extend `knowledge_items` through typed structured payloads only where their fields differ substantially; keep stable, query-critical fields relational. Avoid one table per speculative concept.
 
-The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with a constrained domain and JSON data for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. Stage 4 adds `source_versions`, `ingestion_jobs`, and `audit_logs`; Stage 5 adds `knowledge_facets`, `knowledge_chunks`, and provider-aware `embeddings`. PostgreSQL uses pgvector's `VECTOR` type; local SQLite uses JSON for vectors. Current color palette fixtures intentionally contain no invented swatches.
+The implementation uses relational `color_palettes` and `color_swatches` tables, plus `design_intelligence_records` with JSON for extensible pattern records. `design_examples` and `design_observations` are separate so a reference is not confused with a claim about it. PostgreSQL uses pgvector's `VECTOR` type; local SQLite uses JSON for vectors. Current color palette fixtures intentionally contain no invented swatches.
 
-Migration `0007_source_research_metadata` adds nullable source licence, repository revision, and last-verified date fields plus JSON research metadata. It also adds technology `research_data` JSON for source-backed capability notes and trade-offs while the catalogue evolves. Motion remains `design_intelligence_records` with `domain=motion_pattern`; variable fields stay in `record_data`, avoiding a premature dedicated table. Dashboard filters use category and technology fields in this payload; review decisions are recorded in `audit_logs`.
+Migration `0007_source_research_metadata` adds nullable source licence, repository revision, and last-verified date fields plus JSON research metadata. It also adds technology `research_data` JSON. Migration `0008_knowledge_evidence_classification` adds nullable `knowledge_items.evidence_classification` and item-level `source_locator`; old records are intentionally not backfilled with guessed classifications. `IndustryProfile.profile_data` stores decision patterns and linked knowledge IDs without adding duplicate relational tables. The model still lacks multiple-source and claim-level citation relationships.
 
 ## Integrity and review
 
 - UUID primary keys; foreign keys with deliberate delete behavior.
 - Unique canonical URLs for sources where possible; unique normalized names for catalogue records.
-- Controlled status/type values with database checks or enums.
-- Timestamps and optimistic version number on editable knowledge.
+- API classification values are Pydantic-enum validated; review-status values remain application-managed strings rather than database enums/check constraints.
+- Created/updated timestamps on editable knowledge.
 - Required source citation for claims marked sourced; manually authored items identify their authorship basis.
 - Embeddings restricted to approved items by service logic and database safeguards.
 - Index status/category/date fields, join keys, normalized names, and full-text searchable content.
@@ -51,11 +47,12 @@ Migration `0007_source_research_metadata` adds nullable source licence, reposito
 
 ```text
 sources 1──* source_versions
-knowledge_items *──* sources (knowledge_citations)
-knowledge_items *──* knowledge_tags (knowledge_item_tags)
+sources 1──* knowledge_items (optional source_id per item)
+sources 1──* design_examples (optional source_id)
+knowledge_items 1──* knowledge_facets
 knowledge_items 1──* review_history
-knowledge_items *──* knowledge_items (knowledge_relations)
 knowledge_items 1──* knowledge_chunks 1──* embeddings
+industry_profiles 1──1 profile_data JSON (knowledge IDs are application-validated references)
 technologies 1──* technology_capabilities / constraints / examples
 technologies *──* technologies (technology_comparisons)
 design_examples 1──* design_observations

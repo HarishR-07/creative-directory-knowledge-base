@@ -90,7 +90,7 @@ class CreativeEngineTests(unittest.TestCase):
 
     def test_design_evidence_is_separate_and_not_brand_source_proof(self):
         source = Source(name="General design guide", url="https://example.test/design")
-        item = KnowledgeItem(title="Luxury typography guidance", normalized_title="luxury typography guidance", knowledge_type="curated", category="typography", summary="General editorial typography pattern.", review_status="approved", source=source)
+        item = KnowledgeItem(title="Luxury typography guidance", normalized_title="luxury typography guidance", knowledge_type="curated", category="typography", summary="General editorial typography pattern.", evidence_classification="design_pattern", review_status="approved", source=source)
         self.db.add(item)
         self.db.commit()
         request = CreativeBriefRequest.model_validate({"brand": {"name": "Clock Co", "business_description": "Luxury watch design"}})
@@ -136,7 +136,7 @@ class CreativeEngineTests(unittest.TestCase):
 
     def test_evidence_excludes_pending_and_carries_source_metadata(self):
         source = Source(name="Reviewed guide", url="https://example.test/guide", license="CC BY 4.0", repository_revision="abc123")
-        approved = KnowledgeItem(title="Accessible navigation", normalized_title="accessible navigation", knowledge_type="curated", category="accessibility", summary="Navigation guidance.", review_status="approved", source=source)
+        approved = KnowledgeItem(title="Accessible navigation", normalized_title="accessible navigation", knowledge_type="curated", category="accessibility", summary="Navigation guidance.", evidence_classification="standard_or_regulation", review_status="approved", source=source)
         pending = KnowledgeItem(title="Pending navigation", normalized_title="pending navigation", knowledge_type="ai_draft", category="accessibility", summary="Unreviewed claim.", review_status="pending_review")
         self.db.add_all([approved, pending])
         self.db.commit()
@@ -207,7 +207,7 @@ class CreativeEngineTests(unittest.TestCase):
 
     def test_api_excludes_unapproved_evidence_and_preserves_approved_citations(self):
         source = Source(name="Trusted source", url="https://example.test", license="CC BY 4.0")
-        approved = KnowledgeItem(title="Accessible navigation", normalized_title="accessible navigation", knowledge_type="curated", category="accessibility", summary="Keyboard navigation guidance", review_status="approved", source=source)
+        approved = KnowledgeItem(title="Accessible navigation", normalized_title="accessible navigation", knowledge_type="curated", category="accessibility", summary="Keyboard navigation guidance", evidence_classification="standard_or_regulation", review_status="approved", source=source)
         pending = KnowledgeItem(title="Unreviewed accessibility", normalized_title="unreviewed accessibility", knowledge_type="ai_draft", category="accessibility", summary="unreviewed", review_status="pending_review")
         self.db.add_all([approved, pending])
         self.db.commit()
@@ -225,7 +225,8 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertNotIn("sensitive", response.text)
 
     def test_complete_website_blueprint_api_honors_explicit_direction_and_is_stateless(self):
-        approved = KnowledgeItem(title="Approved accessible learning layout", normalized_title="approved accessible learning layout", knowledge_type="curated", category="accessibility", summary="Color contrast and accessibility guidance for keyboard use in learning interfaces.", review_status="approved")
+        source = Source(name="Learning accessibility standard", url="https://example.test/standard")
+        approved = KnowledgeItem(title="Approved accessible learning layout", normalized_title="approved accessible learning layout", knowledge_type="curated", category="accessibility", summary="Color contrast and accessibility guidance for keyboard use in learning interfaces.", evidence_classification="standard_or_regulation", review_status="approved", source=source)
         pending = KnowledgeItem(title="Pending animation claims", normalized_title="pending animation claims", knowledge_type="draft", category="motion", summary="Animation performance and engagement claims.", review_status="pending_review")
         self.db.add_all([approved, pending])
         self.db.commit()
@@ -362,7 +363,8 @@ class CreativeEngineTests(unittest.TestCase):
         self.assertNotEqual(first["directions"][0]["core_concept"], second["directions"][0]["core_concept"])
 
     def test_direction_decisions_link_only_approved_relevant_evidence(self):
-        approved = KnowledgeItem(title="Accessible keyboard contrast patterns", normalized_title="accessible keyboard contrast patterns", knowledge_type="curated", category="accessibility", summary="Accessibility contrast keyboard responsive design guidance.", review_status="approved")
+        source = Source(name="Accessibility pattern source", url="https://example.test/accessibility")
+        approved = KnowledgeItem(title="Accessible keyboard contrast patterns", normalized_title="accessible keyboard contrast patterns", knowledge_type="curated", category="accessibility", summary="Accessibility contrast keyboard responsive design guidance.", evidence_classification="design_pattern", review_status="approved", source=source)
         pending = KnowledgeItem(title="Pending motion performance", normalized_title="pending motion performance", knowledge_type="draft", category="motion", summary="Motion reduced motion performance recommendations.", review_status="pending_review")
         rejected = KnowledgeItem(title="Rejected type guidance", normalized_title="rejected type guidance", knowledge_type="draft", category="typography", summary="Typography readability hierarchy.", review_status="rejected")
         self.db.add_all([approved, pending, rejected])

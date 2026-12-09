@@ -26,7 +26,7 @@ from app.models import AuditLog, IngestionJob, KnowledgeFacet, KnowledgeItem, Re
 from app.retrieval.providers import EmbeddingProviderUnavailable, get_embedding_provider
 from app.retrieval.service import generate_item_embeddings, search_knowledge
 from app.security.middleware import RequestBodyLimitMiddleware
-from app.schemas import ContrastRequest, ContrastResponse, EmbeddingGenerationResult, ImportIssue, ImportResult, IngestionJobRead, KnowledgeCreate, KnowledgeFacetUpdate, KnowledgeImportRequest, KnowledgeRead, KnowledgeSearchResponse, KnowledgeUpdate, LoginRequest, ManualIngestionCreate, ReviewDecision, SourceCreate, SourceRead, TokenResponse
+from app.schemas import ContrastRequest, ContrastResponse, EmbeddingGenerationResult, ImportIssue, ImportResult, IngestionJobRead, KnowledgeCreate, KnowledgeFacetUpdate, KnowledgeImportRequest, KnowledgeRead, KnowledgeSearchResponse, KnowledgeUpdate, LoginRequest, ManualIngestionCreate, ReviewDecision, SourceCreate, SourceRead, TokenResponse, VALID_EVIDENCE_CLASSIFICATIONS
 
 
 @asynccontextmanager
@@ -261,6 +261,13 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
     item = db.get(KnowledgeItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Knowledge item not found")
+    if decision.status == "approved":
+        if item.evidence_classification not in VALID_EVIDENCE_CLASSIFICATIONS:
+            raise HTTPException(status_code=422, detail="Assign a valid evidence classification before approval")
+        if item.evidence_classification != "hypothesis":
+            source = db.get(Source, item.source_id) if item.source_id else None
+            if source is None or not source.url:
+                raise HTTPException(status_code=422, detail="A traceable source URL is required before approval")
     review = ReviewHistory(
         knowledge_item_id=item.id,
         previous_status=item.review_status,

@@ -1,5 +1,9 @@
 # Knowledge taxonomy
 
+## Evidence classification (Milestone 7)
+
+Every new reviewed knowledge record should be assigned one explicit evidence class: `standard_or_regulation`, `technical_fact`, `research_finding`, `design_pattern`, `case_observation`, `expert_recommendation`, or `hypothesis`. These describe the kind of support, not a quality score. Hypotheses are ideas and cannot be retrieved as factual evidence; recommendations remain attributed opinions; observations are scoped to the examined example. Older rows remain unclassified until a human reviews them. See `KNOWLEDGE_QUALITY_AND_EVIDENCE.md` for approval gates and review criteria.
+
 ## Domains
 
 1. Colour: fundamentals, relationships/harmony, semantic roles, themes, contrast, cultural context.

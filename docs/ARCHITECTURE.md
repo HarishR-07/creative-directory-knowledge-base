@@ -2,6 +2,10 @@
 
 ## Purpose and scope
 
+### Implemented status through Milestone 7
+
+The repository also contains a deterministic Creative Engine prototype: brand profiling, approved-only evidence retrieval, creative directions, complete stateless website blueprints, a read-only knowledge-quality audit, and provisional industry planning. Milestone 7 adds nullable `knowledge_items.evidence_classification` and `source_locator` fields, curated source metadata in the existing `Source.research_metadata`, and reusable `IndustryProfile.profile_data.decision_patterns`. No parallel knowledge store was introduced. Three pilot profiles and eight researched knowledge records are seeded as pending review. The engine may use a stored pattern only when the profile and every cited, classified, source-backed knowledge item are approved; Milestone 6 heuristics remain the fallback. See `CREATIVE_ENGINE_ARCHITECTURE.md` and `KNOWLEDGE_QUALITY_AND_EVIDENCE.md` for details and limitations.
+
 This repository will provide the internal, evidence-aware knowledge base that a future Creative Directory application can query. It will not generate complete customer websites, render previews, or produce website code.
 
 ## Proposed system shape
@@ -67,4 +71,4 @@ Sources and manual entries flow through validation and normalization into draft 
 5. pgvector embeddings, filtered retrieval, and evaluation (provider-neutral foundation and local test path are implemented; provider/PostgreSQL validation remains pending).
 6. Security review, tests, documentation completion, and deployment preparation.
 
-Stages 4 and 5 remain incomplete; Stage 6 security/deployment preparation is underway. Stage A dashboard code is implemented and pushed. Backend tests, local SQLite migrations/seeding, frontend typecheck, and production build passed; HTTP/browser integration and PostgreSQL remain unverified. See `DEVELOPMENT_PROGRESS.md` and `REMAINING_WORK.md` for the exact verification results.
+The current milestone sequence additionally includes a deterministic Creative Engine through Milestone 7; see the status note above and `DEVELOPMENT_PROGRESS.md`. Safe URL extraction, AI-assisted ingestion/provider use, production PostgreSQL/pgvector, customer auth/tenancy and public deployment remain incomplete or unverified. See `REMAINING_WORK.md` for operational gates.

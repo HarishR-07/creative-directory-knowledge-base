@@ -5,10 +5,11 @@ from hashlib import sha256
 import math
 import re
 
-from sqlalchemy import exists, or_, select
+from sqlalchemy import exists, func, or_, select
 from sqlalchemy.orm import Session
 
-from app.models import AuditLog, KnowledgeChunk, KnowledgeEmbedding, KnowledgeFacet, KnowledgeItem
+from app.models import AuditLog, KnowledgeChunk, KnowledgeEmbedding, KnowledgeFacet, KnowledgeItem, Source
+from app.knowledge_taxonomy import TRUSTED_EVIDENCE_CLASSIFICATIONS
 from app.retrieval.providers import EmbeddingProvider
 from app.retrieval.types import validate_vector
 
@@ -115,8 +116,14 @@ def cosine_similarity(left: list[float], right: list[float]) -> float:
     return dot / (norm_left * norm_right)
 
 
-def _filtered_items(category: str | None, industry: str | None, technology: str | None):
+def _filtered_items(category: str | None, industry: str | None, technology: str | None, evidence_only: bool = False):
     statement = select(KnowledgeItem).where(KnowledgeItem.review_status == "approved")
+    if evidence_only:
+        statement = statement.where(
+            KnowledgeItem.evidence_classification.in_(TRUSTED_EVIDENCE_CLASSIFICATIONS),
+            KnowledgeItem.source_id.is_not(None),
+            exists(select(Source.id).where(Source.id == KnowledgeItem.source_id, Source.url.is_not(None), func.trim(Source.url) != "")),
+        )
     if category:
         statement = statement.where(KnowledgeItem.category == category)
     for kind, value in (("industry", industry), ("technology", technology)):
@@ -143,12 +150,13 @@ def search_knowledge(
     technology: str | None = None,
     provider: EmbeddingProvider | None = None,
     limit: int = 20,
+    evidence_only: bool = False,
 ) -> tuple[list[dict], str]:
     terms = list(dict.fromkeys(re.findall(r"[\w-]+", query.casefold())))
     if not terms:
         return [], "keyword"
 
-    statement = _filtered_items(category, industry, technology)
+    statement = _filtered_items(category, industry, technology, evidence_only)
     keyword_conditions = []
     for term in terms:
         escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
@@ -173,7 +181,7 @@ def search_knowledge(
         if len(query_vectors) != 1:
             raise ValueError("Embedding provider must return exactly one query vector")
         query_vector = validate_vector(query_vectors[0])
-        base = _filtered_items(category, industry, technology)
+        base = _filtered_items(category, industry, technology, evidence_only)
         if db.bind is not None and db.bind.dialect.name == "postgresql":
             distance = KnowledgeEmbedding.vector_data.cosine_distance(query_vector)
             ranked = db.execute(

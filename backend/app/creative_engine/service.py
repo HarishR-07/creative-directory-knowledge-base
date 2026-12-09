@@ -71,6 +71,8 @@ def understand_brand(request: CreativeBriefRequest, db=None) -> BrandProfile:
             "title": item["title"],
             "category": item["category"],
             "summary": item["summary"],
+            "evidence_classification": item["evidence_classification"],
+            "source_locator": item["source_locator"],
             "source": item["source"],
             "retrieval_mode": item["retrieval_mode"],
             "rank_score": item["rank_score"],

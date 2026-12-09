@@ -1,5 +1,9 @@
 # Creative Reasoning Engine: Phase 2 Plan
 
+## Implemented status through Milestone 7
+
+The plan below remains an evolving architecture proposal; Milestones 1–7 are now implemented as a deterministic backend prototype. Milestone 7 adds nullable evidence-classification and item-level locator fields, typed/source-backed retrieval gates, human approval requirements, structured decision patterns in existing industry-profile JSON, a read-only audit extension, and three pending-review research pilots. It does not add an LLM, URL ingestion, customer tenancy, blueprint persistence, or a claim-level citation graph. See `KNOWLEDGE_QUALITY_AND_EVIDENCE.md` for source scope, counts and human-review criteria.
+
 ## Scope and current state
 
 Implementation update: the repository includes `brand_profile.v2`, bounded retrieval, deterministic directions, stateless full blueprint generation, and a read-only knowledge audit/triage CLI. Decision evidence now passes category, topic overlap, and available industry/audience/business-model facet checks; evidence output carries relationship reasons, retrieval intent/mode, rank, source metadata and limitations. Ten synthetic retrieval scenarios test misleading industry/category matches and non-approved statuses. No persistence or migrations were added. This remains deterministic; relevance does not assess source authority or claim entailment. See `KNOWLEDGE_QUALITY_AND_EVIDENCE.md` for measured local database availability and limits.
@@ -94,7 +98,7 @@ The current KB can retrieve approved knowledge items by text/category/industry/t
 6. **Accessibility:** current WCAG criteria with version, success criterion, level and scope; keyboard, semantics, focus, forms, motion, contrast, zoom/reflow and assistive-technology guidance. Do not infer conformance from a visual example.
 7. **Motion and 3D trade-offs:** user purpose, reduced-motion alternatives, mobile/performance cost, interaction semantics, build effort, alternatives and verified technology support.
 8. **Technical feasibility:** reviewed framework/tool compatibility, maintenance, licensing, performance and operational constraints; timestamp volatile technical assertions.
-9. **Provenance model:** current `KnowledgeItem` has a single optional `source_id`; it cannot represent multiple claim-level citations or locators. Prefer a future additive citation relation only if curation/evaluation shows it is necessary. Do not duplicate Source or SourceVersion.
+9. **Provenance model:** `KnowledgeItem` now has a single optional `source_id`, optional evidence classification and an item-level source locator. It still cannot represent multiple claim-level citations. Consider a citation relation only if curation/evaluation demonstrates a need; do not duplicate Source or SourceVersion.
 10. **Retrieval evaluation set:** query-to-relevant-item judgments for every content domain, with approved-status fixtures and known source metadata. Search ranking is not a measure of evidence quality.
 
 Recommended new categories include `brand_positioning`, `audience_jobs`, `business_model`, `industry_context`, `conversion_ux`, `content_strategy`, `visual_systems`, `layout_and_spacing`, `mobile_patterns`, `accessibility_criteria`, `motion_tradeoffs`, `3d_tradeoffs`, and `technical_constraints`. These are taxonomy recommendations, not new database tables; first map to existing categories/facets and knowledge item type. Add a dedicated field/table only when validated queries or integrity requirements cannot be represented cleanly in current models.

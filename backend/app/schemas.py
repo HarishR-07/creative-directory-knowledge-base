@@ -3,6 +3,14 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
 
+from app.knowledge_taxonomy import EVIDENCE_CLASSIFICATIONS
+
+EvidenceClassification = Literal[
+    "standard_or_regulation", "technical_fact", "research_finding", "design_pattern",
+    "case_observation", "expert_recommendation", "hypothesis",
+]
+VALID_EVIDENCE_CLASSIFICATIONS = frozenset(EVIDENCE_CLASSIFICATIONS)
+
 
 class SourceCreate(BaseModel):
     name: str = Field(min_length=1, max_length=240)
@@ -27,6 +35,8 @@ class KnowledgeCreate(BaseModel):
     category: str = Field(min_length=1, max_length=120)
     summary: str = Field(min_length=1, max_length=8000)
     details: str | None = Field(default=None, max_length=50000)
+    evidence_classification: EvidenceClassification | None = None
+    source_locator: str | None = Field(default=None, max_length=500)
     review_status: Literal["draft", "pending_review"] = "pending_review"
     source_id: str | None = None
 
@@ -45,6 +55,8 @@ class KnowledgeUpdate(BaseModel):
     category: str | None = Field(default=None, min_length=1, max_length=120)
     summary: str | None = Field(default=None, min_length=1, max_length=8000)
     details: str | None = Field(default=None, max_length=50000)
+    evidence_classification: EvidenceClassification | None = None
+    source_locator: str | None = Field(default=None, max_length=500)
     source_id: str | None = None
 
 
@@ -70,6 +82,8 @@ class ManualIngestionCreate(BaseModel):
     category: str = Field(min_length=1, max_length=120)
     summary: str = Field(min_length=1, max_length=8000)
     extracted_text: str = Field(min_length=1, max_length=50000)
+    evidence_classification: EvidenceClassification | None = None
+    source_locator: str | None = Field(default=None, max_length=500)
 
 
 class IngestionJobRead(BaseModel):
@@ -88,6 +102,9 @@ FacetValue = Annotated[str, StringConstraints(strip_whitespace=True, min_length=
 
 class KnowledgeFacetUpdate(BaseModel):
     industry: list[FacetValue] = Field(default_factory=list, max_length=30)
+    business_model: list[FacetValue] = Field(default_factory=list, max_length=30)
+    audience: list[FacetValue] = Field(default_factory=list, max_length=30)
+    task: list[FacetValue] = Field(default_factory=list, max_length=30)
     technology: list[FacetValue] = Field(default_factory=list, max_length=30)
     tag: list[FacetValue] = Field(default_factory=list, max_length=30)
 

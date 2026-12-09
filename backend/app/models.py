@@ -40,6 +40,8 @@ class KnowledgeItem(Base):
     category: Mapped[str] = mapped_column(String(120), index=True)
     summary: Mapped[str] = mapped_column(Text)
     details: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evidence_classification: Mapped[str | None] = mapped_column(String(40), nullable=True, index=True)
+    source_locator: Mapped[str | None] = mapped_column(String(500), nullable=True)
     review_status: Mapped[str] = mapped_column(String(32), default="pending_review", index=True)
     source_id: Mapped[str | None] = mapped_column(ForeignKey("sources.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)

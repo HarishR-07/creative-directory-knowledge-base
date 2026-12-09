@@ -1,7 +1,10 @@
 import re
 
-from app.creative_engine.evidence import rank_relevant_evidence, retrieve_evidence
-from app.creative_engine.industry_intelligence import resolve_industry_plan
+from sqlalchemy import select
+
+from app.creative_engine.evidence import assess_evidence_relevance, rank_relevant_evidence, retrieve_evidence
+from app.creative_engine.industry_intelligence import business_model_kind, classify_industry, resolve_industry_plan
+from app.models import IndustryProfile, KnowledgeItem, Source
 from app.creative_engine.schemas import (
     CreativeDecisionObject,
     CreativeDirection,
@@ -132,6 +135,8 @@ def _build_candidates(profile):
         if any(word in context for word in ("engineering", "precision", "instrument")):
             return [candidates[1], candidates[0]]
         return candidates
+
+
     if any(word in context for word in ("child", "children", "kid", "learning", "education", "school", "student")):
         candidates = [
             {"id": "guided-discovery", "name": "Guided discovery", "concept": "Organize the experience around a clear sequence of small learning or exploration steps.", "perception": "Encouraging, approachable and purposeful", "visual": "Warm, legible hierarchy with visual cues that clarify progress rather than decorate every surface.", "colour": "Use supplied identity colors; any additional palette is provisional and must pass contrast checks.", "type": "Choose friendly but highly readable type with clear hierarchy for the learner age range, which remains to be confirmed.", "layout": ["One primary task per view where the product supports it", "Progress and help remain easy to locate"], "imagery": "Use original illustrations or real imagery appropriate to the confirmed age group; avoid assumptions about users.", "ux": "Make instructions, progress and recovery from mistakes explicit; validate child and adult journeys separately.", "motion": ["Use short purposeful feedback only; respect reduced motion and allow interaction without animation."], "technical": "Prefer lightweight semantic components and touch/keyboard support; avoid canvas-only learning content."},
@@ -166,6 +171,67 @@ def _build_candidates(profile):
         {"id": "editorial-narrative", "name": "Editorial narrative", "concept": "Explain the offer through a deliberate narrative from audience need to verified value and action.", "perception": "Distinctive and considered", "visual": "Strong type hierarchy, intentional pacing and a small number of high-value visual moments.", "colour": "Use supplied brand colors; otherwise label any palette proposal as provisional and validate contrast.", "type": "Pair an expressive heading style with a highly readable body face, subject to licensing review.", "layout": ["Use narrative sequencing to make the offer understandable", "Give evidence and key actions clear visual prominence"], "imagery": "Use original, licensed imagery tied to verified products, services or process.", "ux": "Guide users from understanding to a relevant action without unsupported claims.", "motion": ["Use motion only to explain transitions or state; honor reduced-motion preferences."], "technical": "Keep the experience semantic, responsive and performant; add libraries only for demonstrated interaction needs."},
         {"id": "functional-clarity", "name": "Functional clarity", "concept": "Reduce friction by making choices, information and the next action immediately legible.", "perception": "Dependable, direct and easy to use", "visual": "A modular information system with predictable patterns and minimal decorative competition.", "colour": "Use supplied identity colors with contrast checks; avoid inventing a brand palette.", "type": "Favor readable type sizes, stable hierarchy and clear labels over stylistic novelty.", "layout": ["Group content by user task and decision", "Keep navigation and action placement consistent across pages"], "imagery": "Use imagery selectively where it clarifies a product, place or service.", "ux": "Prioritize task completion, transparent expectations and accessible controls.", "motion": ["Default to no decorative motion; animate only useful feedback with an accessible alternative."], "technical": "Prefer maintainable components, lightweight assets and progressive enhancement."},
     ]
+
+
+def _profile_decision_patterns(db, industry: str | None, audience: str | None, business_model: str | None) -> dict[str, dict]:
+    """Load only reviewed, data-driven patterns whose cited items remain eligible."""
+    category, _ = classify_industry(industry)
+    if not category or db is None:
+        return {}
+    model_kind = business_model_kind(business_model)
+    audience_text = (audience or "").casefold()
+    profiles = db.scalars(select(IndustryProfile).where(IndustryProfile.review_status == "approved").order_by(IndustryProfile.slug)).all()
+    matched: dict[str, dict] = {}
+    for profile in profiles:
+        data = profile.profile_data or {}
+        if data.get("industry_category") != category:
+            continue
+        for pattern in data.get("decision_patterns", []):
+            decision_category = pattern.get("decision_category")
+            if not decision_category or decision_category in matched:
+                continue
+            model_tags = pattern.get("business_model_tags", [])
+            audience_tags = pattern.get("audience_tags", [])
+            if model_tags and (not model_kind or model_kind not in model_tags):
+                continue
+            if audience_tags and not any(tag.casefold() in audience_text for tag in audience_tags):
+                continue
+            evidence_ids = pattern.get("evidence_item_ids", [])
+            if not evidence_ids:
+                continue
+            items = db.scalars(select(KnowledgeItem).where(KnowledgeItem.id.in_(evidence_ids), KnowledgeItem.review_status == "approved").order_by(KnowledgeItem.id)).all()
+            eligible = []
+            for item in items:
+                if not item.evidence_classification or item.evidence_classification == "hypothesis" or not item.source_id:
+                    continue
+                facets = {}
+                for facet in item.facets:
+                    facets.setdefault(facet.facet_type, []).append(facet.value)
+                source = db.get(Source, item.source_id)
+                if source is None or not source.url or not source.url.strip():
+                    continue
+                candidate = {
+                    "knowledge_item_id": item.id, "title": item.title, "category": item.category,
+                    "summary": item.summary, "details": item.details, "review_status": item.review_status,
+                    "evidence_classification": item.evidence_classification, "source_locator": item.source_locator, "facets": facets,
+                    "source": None if source is None else {"source_id": source.id, "name": source.name, "url": source.url,
+                        "license": source.license, "repository_revision": source.repository_revision,
+                        "last_verified_date": source.last_verified_date.isoformat() if source.last_verified_date else None,
+                        "research_metadata": source.research_metadata or {}},
+                }
+                assessment = assess_evidence_relevance(candidate, decision_category=decision_category,
+                    topic_terms=pattern.get("topic_terms", ""), industry=industry, audience=audience, business_model=business_model)
+                if assessment["eligible"]:
+                    assessment["limitations"] = list(dict.fromkeys(
+                        assessment.get("limitations", []) + pattern.get("limitations", [])
+                    ))
+                    candidate["relevance"] = assessment
+                    candidate["retrieval_mode"] = "approved_profile_pattern"
+                    candidate["rank_score"] = 0.0
+                    eligible.append(candidate)
+            if eligible:
+                matched[decision_category] = {**pattern, "evidence": eligible}
+    return matched
 
 
 def plan_retrieval(profile) -> list[tuple[str, str]]:
@@ -211,6 +277,7 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
     industry = _as_text(_profile_value(profile, "industry")) or None
     audience = _as_text(_profile_value(profile, "target_audience")) or None
     business_model = _as_text(_profile_value(profile, "business_model")) or None
+    profile_patterns = _profile_decision_patterns(db, industry, audience, business_model)
     topic_by_category = {
         "visual": "visual identity layout composition", "color": "color contrast accessibility",
         "typography": "typography readability", "layout": "layout navigation information architecture",
@@ -249,6 +316,10 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
                 topic_terms=topic_by_category[category], industry=industry,
                 audience=audience, business_model=business_model, limit=2,
             )
+            pattern = profile_patterns.get(category)
+            if pattern:
+                relevant = pattern["evidence"]
+                recommendation = pattern["recommendation"]
             linked = []
             for item in relevant:
                 identifier = item["knowledge_item_id"]
@@ -261,12 +332,15 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
                     "reason": item["relevance"]["reason"],
                     "rank_score": item.get("rank_score"),
                     "retrieval_intent": category,
+                    "evidence_classification": item.get("evidence_classification") or "",
+                    "source_locator": item.get("source_locator") or "",
                 }
                 relevance_by_id.setdefault(identifier, []).append(relevance)
             decisions.append(CreativeDecisionObject(
                 decision_id=f"{candidate['id']}-{category}", category=category,
                 recommendation=recommendation,
-                reasoning=f"This is a provisional design approach derived from the selected direction. General design evidence is linked only when retrieved content shares the decision topic; it does not establish a fact about the brand.",
+                reasoning=(pattern.get("rationale", "This reviewed industry-profile pattern is applied only because its cited approved knowledge passed the decision relevance gate; it remains general guidance, not a fact about the submitted brand.") if pattern else "This is a provisional system interpretation derived from the selected direction. Retrieved evidence, if any, is contextual and does not establish a fact about the brand."),
+                decision_type="recommendation" if pattern else "system_interpretation",
                 related_profile_attributes=related_names,
                 related_attribute_provenance=related_provenance,
                 evidence_ids=linked,
@@ -279,6 +353,9 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
                     "decision_category": category,
                     "reason": evidence_by_id[identifier]["relevance"]["reason"],
                     "limitations": "; ".join(evidence_by_id[identifier]["relevance"].get("limitations", [])),
+                    "evidence_classification": evidence_by_id[identifier].get("evidence_classification") or "",
+                    "source_locator": evidence_by_id[identifier].get("source_locator") or "",
+                    "source_url": (evidence_by_id[identifier].get("source") or {}).get("url") or "",
                 } for identifier in linked],
                 confidence="medium" if len(brand_attrs) >= 5 else "low",
                 assumptions=[], tradeoffs=["The direction is a concept for evaluation, not a tested outcome."],
@@ -334,6 +411,8 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
             "title": item["title"],
             "category": item["category"],
             "summary": item["summary"],
+            "evidence_classification": item["evidence_classification"],
+            "source_locator": item["source_locator"],
             "source": item["source"],
             "retrieval_mode": item["retrieval_mode"],
             "rank_score": item["rank_score"],

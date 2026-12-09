@@ -26,7 +26,8 @@ def ingest_manual_text(
 
     request_fingerprint = sha256(
         "\x1f".join(
-            [payload.source_id, payload.title.strip(), payload.category.strip(), payload.summary.strip(), cleaned_text]
+            [payload.source_id, payload.title.strip(), payload.category.strip(), payload.summary.strip(), cleaned_text,
+             payload.evidence_classification or "", payload.source_locator or ""]
         ).encode("utf-8")
     ).hexdigest()
 
@@ -91,6 +92,8 @@ def ingest_manual_text(
                 category=payload.category.strip(),
                 summary=payload.summary.strip(),
                 details=None,
+                evidence_classification=payload.evidence_classification,
+                source_locator=payload.source_locator,
                 review_status="pending_review",
                 source_id=source.id,
             )

@@ -2,6 +2,8 @@ import re
 
 from sqlalchemy.orm import Session
 
+from app.creative_engine.industry_intelligence import business_model_kind, classify_industry
+from app.knowledge_taxonomy import EVIDENCE_CLASSIFICATIONS
 from app.models import Source
 from app.retrieval.service import search_knowledge
 
@@ -39,6 +41,15 @@ def assess_evidence_relevance(
         result["rejection_reason"] = "review_status_not_approved"
         result["reason"] = "Only approved knowledge can support a creative decision."
         return result
+    classification = item.get("evidence_classification")
+    if classification not in EVIDENCE_CLASSIFICATIONS:
+        result["rejection_reason"] = "evidence_classification_invalid"
+        result["reason"] = "Missing or invalid evidence classification cannot support a creative decision."
+        return result
+    if classification == "hypothesis":
+        result["rejection_reason"] = "hypothesis_not_factual_evidence"
+        result["reason"] = "A hypothesis may be considered as an idea, but cannot be presented as established evidence."
+        return result
     category = str(item.get("category") or "").casefold().replace("_", " ").replace("-", " ")
     category_terms = _CATEGORY_TERMS.get(decision_category, {decision_category})
     category_match = any(re.search(rf"\b{re.escape(term)}\b", category) for term in category_terms)
@@ -63,6 +74,14 @@ def assess_evidence_relevance(
         if not normalized or not available:
             continue
         matched = normalized in available
+        if facet_type == "industry" and normalized:
+            requested_category, _ = classify_industry(normalized)
+            available_categories = {classify_industry(value)[0] for value in available}
+            matched = matched or (requested_category is not None and requested_category in available_categories)
+        if facet_type == "business_model" and normalized:
+            requested_model = business_model_kind(normalized)
+            available_models = {business_model_kind(value) for value in available}
+            matched = matched or (requested_model is not None and requested_model in available_models)
         if facet_type != "industry" and not matched:
             matched = any(re.search(rf"\b{re.escape(value)}\b", normalized) for value in available)
         if not matched:
@@ -127,11 +146,13 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
     collected: dict[str, dict] = {}
     modes: list[str] = []
     for query in dict.fromkeys(query.strip() for query in queries if query.strip()):
-        hits, mode = search_knowledge(db, query, category=category, limit=limit_per_query)
+        hits, mode = search_knowledge(db, query, category=category, limit=limit_per_query, evidence_only=True)
         modes.append(mode)
         for hit in hits:
             item = hit["item"]
             if item.review_status != "approved":
+                continue
+            if not item.evidence_classification or item.evidence_classification == "hypothesis":
                 continue
             if item.id not in collected:
                 source = db.get(Source, item.source_id) if item.source_id else None
@@ -139,6 +160,8 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
                     "knowledge_item_id": item.id,
                     "title": item.title,
                     "knowledge_type": item.knowledge_type,
+                    "evidence_classification": item.evidence_classification,
+                    "source_locator": item.source_locator,
                     "category": item.category,
                     "summary": item.summary,
                     "details": item.details,
@@ -150,6 +173,7 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
                         "license": source.license,
                         "repository_revision": source.repository_revision,
                         "last_verified_date": source.last_verified_date.isoformat() if source.last_verified_date else None,
+                        "research_metadata": source.research_metadata or {},
                     },
                     "retrieval_mode": mode,
                     "rank_score": hit["score"],

@@ -3,6 +3,54 @@
   "catalogue_note": "A source entry is a place to research, not verified knowledge. Access terms and automated-use permissions must be checked before extraction.",
   "sources": [
     {
+      "name": "Nielsen Norman Group — B2B vs. B2C Websites",
+      "url": "https://www.nngroup.com/articles/b2b-vs-b2c/",
+      "source_type": "ux_research_article",
+      "usage_notes": "Original summaries only. Article is dated 2016; treat as scoped expert research and revalidate against current buyers and products.",
+      "last_verified_date": "2026-12-09",
+      "research_metadata": {"publisher": "Nielsen Norman Group", "author": "Page Laubheimer", "publication_date": "2016-05-29", "accessed_date": "2026-12-09", "verification_status": "page_inspected", "license_status": "not_recorded"}
+    },
+    {
+      "name": "Baymard — Product Listing Information",
+      "url": "https://baymard.com/research-articles/product-listing-information",
+      "source_type": "ux_research_article",
+      "usage_notes": "Original concise summaries only. Research scope is ecommerce product-list usability; published 2023.",
+      "last_verified_date": "2026-12-09",
+      "research_metadata": {"publisher": "Baymard Institute", "author": "Iva Olah", "publication_date": "2023-05-30", "accessed_date": "2026-12-09", "verification_status": "page_inspected", "license_status": "not_recorded"}
+    },
+    {
+      "name": "Baymard — Product List UX 2025",
+      "url": "https://baymard.com/research-articles/current-state-product-list-and-filtering",
+      "source_type": "ux_research_article",
+      "usage_notes": "Updated 2025; benchmark scope is leading ecommerce sites and product-list/filtering usability. Keep benchmark findings distinct from universal rules.",
+      "last_verified_date": "2026-12-09",
+      "research_metadata": {"publisher": "Baymard Institute", "author": "Mark Crowley", "publication_date": "2024-08-22", "updated_date": "2025-09-09", "accessed_date": "2026-12-09", "verification_status": "page_inspected", "license_status": "not_recorded"}
+    },
+    {
+      "name": "Baymard — Cart and Checkout UX Research",
+      "url": "https://baymard.com/research/checkout-usability",
+      "source_type": "ux_research_summary",
+      "usage_notes": "Research overview inspected; not a substitute for access to underlying guidelines or brand-specific usability tests. Publication date and individual author were not stated on the inspected overview.",
+      "last_verified_date": "2026-12-09",
+      "research_metadata": {"publisher": "Baymard Institute", "publication_date": null, "accessed_date": "2026-12-09", "verification_status": "overview_page_inspected", "license_status": "not_recorded"}
+    },
+    {
+      "name": "AHRQ — Designing for Demographics: Patient Portal Final Report",
+      "url": "https://digital.ahrq.gov/sites/default/files/docs/citation/r03hs026289-ahmed-final-report-2022.pdf",
+      "source_type": "government_research_report",
+      "usage_notes": "US patient-portal study; findings are not universal healthcare-site requirements and do not constitute medical advice.",
+      "last_verified_date": "2026-12-09",
+      "research_metadata": {"publisher": "Agency for Healthcare Research and Quality", "authors": ["Naheed Ahmed", "J. Brown", "C. Parau", "A. McCullers", "K. Sanghavi", "R. Littlejohn", "D. Wesley"], "publication_date": "2022", "accessed_date": "2026-12-09", "verification_status": "report_inspected", "license_status": "not_recorded"}
+    },
+    {
+      "name": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "source_type": "technical_standard",
+      "usage_notes": "Normative W3C Recommendation. WCAG is not itself a jurisdiction-specific legal determination; verify applicable law and conformance separately.",
+      "last_verified_date": "2026-12-09",
+      "research_metadata": {"publisher": "World Wide Web Consortium (W3C)", "publication_date": "2024-12-12", "accessed_date": "2026-12-09", "verification_status": "recommendation_page_inspected", "license_status": "not_recorded", "version": "WCAG 2.2 Recommendation, current version 2024-12-12"}
+    },
+    {
       "name": "Awwwards",
       "url": "https://www.awwwards.com/",
       "source_type": "design_inspiration_gallery",

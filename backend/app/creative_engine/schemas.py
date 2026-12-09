@@ -80,6 +80,8 @@ class DesignKnowledgeReference(BaseModel):
     title: str
     category: str
     summary: str
+    evidence_classification: str | None = None
+    source_locator: str | None = None
     source: dict | None = None
     retrieval_mode: str
     rank_score: float
@@ -98,6 +100,7 @@ class CreativeDecisionObject(BaseModel):
     category: Literal["concept", "perception", "visual", "color", "typography", "layout", "imagery", "ux", "motion", "accessibility", "technical"]
     recommendation: str
     reasoning: str
+    decision_type: Literal["recommendation", "system_interpretation", "verified_technical_requirement", "hypothesis"] = "system_interpretation"
     related_profile_attributes: list[str] = Field(default_factory=list)
     related_attribute_provenance: dict[str, str] = Field(default_factory=dict)
     evidence_ids: list[str] = Field(default_factory=list)

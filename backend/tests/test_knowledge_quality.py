@@ -34,7 +34,7 @@ class KnowledgeQualityTests(unittest.TestCase):
         approved = KnowledgeItem(title="Healthcare typography guidance", normalized_title="healthcare typography guidance",
                                  knowledge_type="curated", category="typography",
                                  summary="Typography guidance improves readable healthcare instructions and patient-facing labels for diverse users.",
-                                 review_status="approved", source=complete)
+                                 evidence_classification="research_finding", review_status="approved", source=complete)
         untraceable = KnowledgeItem(title="Accessibility patterns", normalized_title="accessibility patterns",
                                     knowledge_type="curated", category="accessibility",
                                     summary="Accessibility guidance for keyboard use, screen reader labels and clear focus states.",
@@ -86,6 +86,28 @@ class KnowledgeQualityTests(unittest.TestCase):
         self.assertEqual(report["inventory"]["knowledge_items"]["by_status"]["approved"], 0)
         self.assertEqual(report["coverage"]["topics"]["accessibility"]["state"], "no_knowledge")
 
+    def test_audit_flags_possible_conflicts_and_broad_outcome_claims_read_only(self):
+        source = Source(name="Conflict audit source", url="https://example.test/checkout")
+        first = KnowledgeItem(title="Checkout account creation prompt", normalized_title="checkout account creation prompt",
+            knowledge_type="curated", category="ux", summary="Always require account creation before checkout; this will increase conversion.",
+            details="Scope: one synthetic example. Limitation: not generalizable.", evidence_classification="expert_recommendation",
+            review_status="pending_review", source=source)
+        second = KnowledgeItem(title="Checkout account creation choice", normalized_title="checkout account creation choice",
+            knowledge_type="curated", category="ux", summary="Never require account creation before checkout.",
+            details="Scope: one synthetic example. Limitation: not generalizable.", evidence_classification="expert_recommendation",
+            review_status="pending_review", source=source)
+        self.db.add_all([first, second])
+        self.db.commit()
+        before_count = self.db.query(KnowledgeItem).count()
+        report = build_knowledge_audit(self.db, as_of=date(2026, 12, 8))
+        after_count = self.db.query(KnowledgeItem).count()
+        self.assertEqual(before_count, after_count)
+        findings = report["quality_findings"]["recommended_improvements"]
+        self.assertTrue(any(row.get("record_type") == "possible_conflict_candidate" for row in findings))
+        first_priority = next(row for row in report["review"]["prioritized_records"] if row["record_id"] == first.id)
+        self.assertIn("Absolute or outcome language needs human scope verification", first_priority["quality_concerns"])
+        self.assertTrue(any("no contradiction is asserted" in row.get("finding", "") for row in findings if row.get("record_type") == "possible_conflict_candidate"))
+
     def test_stale_source_is_flagged_for_review_without_changing_approval(self):
         source = Source(name="Old but approved source", url="https://example.test", license="CC BY 4.0",
                         repository_revision="old-revision", last_verified_date=date(2020, 1, 1))
@@ -110,7 +132,7 @@ class KnowledgeQualityTests(unittest.TestCase):
 
     def test_relevance_gate_uses_category_topic_and_facets_not_keyword_score_alone(self):
         intended = {"knowledge_item_id": "good", "title": "Hospitality booking navigation", "category": "ux",
-                    "summary": "Navigation and user experience guidance for booking steps.", "review_status": "approved",
+                    "summary": "Navigation and user experience guidance for booking steps.", "evidence_classification": "research_finding", "review_status": "approved",
                     "rank_score": 0.01, "facets": {"industry": ["hospitality"]}, "source": None}
         lexical_decoy = {**intended, "knowledge_item_id": "wrong-industry", "rank_score": 0.99,
                          "facets": {"industry": ["healthcare"]}}
@@ -124,10 +146,12 @@ class KnowledgeQualityTests(unittest.TestCase):
 
     def test_database_retrieval_admits_only_approved_records(self):
         statuses = ("approved", "draft", "pending_review", "rejected", "archived")
+        source = Source(name="Retrieval source", url="https://example.test/retrieval")
         self.db.add_all([
             KnowledgeItem(title=f"Keyboard guidance {status}", normalized_title=f"keyboard guidance {status}",
                           knowledge_type="curated", category="accessibility",
-                          summary="Keyboard accessibility guidance for focus and readable interface controls.", review_status=status)
+                          summary="Keyboard accessibility guidance for focus and readable interface controls.",
+                          evidence_classification="research_finding", review_status=status, source=source)
             for status in statuses
         ])
         self.db.commit()
@@ -138,7 +162,7 @@ class KnowledgeQualityTests(unittest.TestCase):
     def test_general_relevant_knowledge_is_labeled_without_inventing_brand_support(self):
         item = {"knowledge_item_id": "general", "title": "Responsive service navigation", "category": "layout",
                 "summary": "Navigation and information architecture for clear service pages.", "review_status": "approved",
-                "facets": {}, "source": None}
+                "evidence_classification": "design_pattern", "facets": {}, "source": None}
         assessment = assess_evidence_relevance(item, decision_category="layout", topic_terms="layout navigation information architecture", industry="Healthcare")
         self.assertTrue(assessment["eligible"])
         self.assertEqual(assessment["relationship"], "general_design_knowledge")

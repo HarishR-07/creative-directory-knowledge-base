@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from datetime import date, timedelta
+from itertools import combinations
 import re
 from urllib.parse import urlsplit
 
@@ -158,12 +159,26 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
     ]
 
     missing_source_metadata = Counter()
+    source_inspection_status = Counter()
     stale_sources = []
     stale_before = as_of - timedelta(days=730)
     for source in sources.values():
         for field, value in (("url", source.url), ("license", source.license), ("repository_revision", source.repository_revision), ("last_verified_date", source.last_verified_date)):
             if value is None or (isinstance(value, str) and not value.strip()):
                 missing_source_metadata[field] += 1
+        research_metadata = source.research_metadata or {}
+        verification_status = str(research_metadata.get("verification_status") or "unrecorded")
+        if "inaccessible" in verification_status or "could_not_verify" in verification_status:
+            source_inspection_status["inaccessible_or_unverified"] += 1
+        elif verification_status == "unrecorded":
+            source_inspection_status["unrecorded"] += 1
+        else:
+            source_inspection_status["inspected_status_recorded"] += 1
+        for field in ("publisher", "publication_date", "accessed_date", "verification_status"):
+            if not research_metadata.get(field):
+                missing_source_metadata[f"research_metadata.{field}"] += 1
+        if not (research_metadata.get("author") or research_metadata.get("authors")):
+            missing_source_metadata["research_metadata.author_or_authors"] += 1
         if source.last_verified_date and source.last_verified_date < stale_before:
             stale_sources.append({"source_id": source.id, "last_verified_date": source.last_verified_date.isoformat(), "age_days": (as_of - source.last_verified_date).days})
     stale_sources.sort(key=lambda row: row["source_id"])
@@ -187,6 +202,26 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             duplicate_candidates.append({"kind": "same_summary", "category": category, "knowledge_item_ids": sorted(item.id for item in group), "finding": "Same category and normalized summary; inspect for duplicate or conflicting records."})
     duplicate_candidates.sort(key=lambda row: (row["kind"], row["knowledge_item_ids"]))
 
+    contradiction_candidates = []
+    opposing_terms = (("always", "never"), ("include", "exclude"), ("increase", "decrease"),
+                      ("required", "optional"), ("show", "hide"), ("use", "avoid"),
+                      ("must", "must not"), ("supports", "does not support"))
+    for left, right in combinations(knowledge, 2):
+        if left.category.casefold() != right.category.casefold():
+            continue
+        left_title, right_title = _tokens(left.title), _tokens(right.title)
+        union = left_title | right_title
+        overlap = len(left_title & right_title) / len(union) if union else 0
+        if overlap < 0.5:
+            continue
+        left_text = f"{left.summary} {left.details or ''}".casefold()
+        right_text = f"{right.summary} {right.details or ''}".casefold()
+        conflicts = [pair for pair in opposing_terms if (pair[0] in left_text and pair[1] in right_text) or (pair[1] in left_text and pair[0] in right_text)]
+        if conflicts:
+            contradiction_candidates.append({"kind": "possible_contradiction", "knowledge_item_ids": sorted((left.id, right.id)),
+                "conflicting_language": [list(pair) for pair in conflicts],
+                "finding": "Similar category/title and opposing language need human comparison; no contradiction is asserted."})
+
     quality_by_item: dict[str, list[str]] = {}
     critical_findings = []
     recommended_findings = []
@@ -202,6 +237,19 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             issues.append("Summary is empty")
         elif len(summary) < MIN_USEFUL_SUMMARY_CHARS or len(_tokens(summary)) < 10:
             issues.append("Summary may be too short to support meaningful retrieval")
+        if not item.evidence_classification:
+            issues.append("Evidence classification is missing")
+        elif item.evidence_classification == "hypothesis":
+            issues.append("Hypothesis is not factual evidence and is excluded from the creative evidence pack")
+        if item.source_id and item.source_id in sources and not item.source_locator:
+            issues.append("Source locator is missing; attribution is item-level only")
+        if not (item.details or "").strip():
+            issues.append("Record scope and limitations are not documented")
+        elif not re.search(r"\b(scope|limitation|limitations|applies to|does not|not a universal)\b", item.details, re.IGNORECASE):
+            issues.append("Record scope or limitations may be unclear")
+        broad_claim_pattern = r"\b(always|never|every|guarantee[sd]?|proves?|will\s+(?:increase|improve|boost)\s+(?:conversion|engagement|sales))\b"
+        if re.search(broad_claim_pattern, f"{item.title} {item.summary} {item.details or ''}", re.IGNORECASE):
+            issues.append("Absolute or outcome language needs human scope verification")
         if item.source_id in sources:
             source = sources[item.source_id]
             if not source.license:
@@ -211,7 +259,7 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             if not source.last_verified_date:
                 issues.append("Source verification date is missing")
         quality_by_item[item.id] = issues
-        critical = [issue for issue in issues if issue in {"No traceable source attribution", "Summary is empty"}]
+        critical = [issue for issue in issues if issue in {"No traceable source attribution", "Summary is empty", "Evidence classification is missing"}]
         recommended = [issue for issue in issues if issue not in critical]
         if item.review_status == "approved" and critical:
             critical_findings.append({"record_id": item.id, "title": item.title, "issues": critical})
@@ -224,6 +272,7 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
         # Source IDs are intentionally not expanded here; counts remain the safe summary.
         recommended_findings.append({"record_type": "source", "missing_field": field, "count": missing_fields})
     recommended_findings.extend({"record_type": "duplicate_candidate", **candidate} for candidate in duplicate_candidates)
+    recommended_findings.extend({"record_type": "possible_conflict_candidate", **candidate} for candidate in contradiction_candidates)
     critical_findings.sort(key=lambda row: row["record_id"])
     recommended_findings.sort(key=lambda row: (row.get("record_id", ""), row.get("record_type", ""), row.get("missing_field", "")))
     informational_findings.sort(key=lambda row: row["record_id"])
@@ -237,7 +286,7 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
         elif item.review_status != "approved":
             reasons.append(f"Current status is {item.review_status}; not approved for evidence use")
         reasons.extend(issues)
-        if item.review_status == "approved" and any(text in issues for text in ("No traceable source attribution", "Summary is empty")):
+        if item.review_status == "approved" and any(text in issues for text in ("No traceable source attribution", "Summary is empty", "Evidence classification is missing")):
             priority = "high"
         elif item.review_status in {"pending_review", "pending_research"} and len(issues) >= 2:
             priority = "high"
@@ -250,6 +299,8 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             priorities.append({
                 "record_id": item.id, "title": item.title, "category": item.category,
                 "review_status": item.review_status, "source": _safe_source(source),
+                "evidence_classification": item.evidence_classification,
+                "source_locator": item.source_locator,
                 "missing_provenance": [issue for issue in issues if "source" in issue.casefold() or "licence" in issue.casefold() or "revision" in issue.casefold() or "verification" in issue.casefold()],
                 "quality_concerns": issues, "priority": priority, "reasons": reasons,
                 "automated_correctness_score": None,
@@ -286,6 +337,18 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
                 concerns.append("Design example has no recorded observations")
             elif entity_name == "technologies" and not record.category:
                 concerns.append("Technology category is missing")
+            if entity_name == "industry_profiles":
+                patterns = (record.profile_data or {}).get("decision_patterns", [])
+                usable_patterns = [pattern for pattern in patterns if any(
+                    (item := next((knowledge_item for knowledge_item in knowledge if knowledge_item.id == evidence_id), None)) is not None
+                    and item.review_status == "approved" and bool(item.evidence_classification)
+                    and item.evidence_classification != "hypothesis" and item.source_id in sources
+                    for evidence_id in pattern.get("evidence_item_ids", [])
+                )]
+                if patterns and not usable_patterns:
+                    concerns.append("Profile patterns have no currently approved, classified, sourced knowledge references")
+                elif not patterns:
+                    concerns.append("Industry profile has no evidence-linked decision patterns")
             reasons = ([f"Current status is {status}; not approved for evidence use"] if status not in {"approved", "rejected", "archived"} else []) + concerns
             if status in {"pending_review", "pending_research"} and len(concerns) >= 2:
                 priority = "high"
@@ -344,7 +407,7 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
         rows = records[name]
         review_by_entity[name] = _counts(getattr(row, "review_status", None) for row in rows)
     excluded_statuses = Counter(item.review_status for item in knowledge if item.review_status != "approved")
-    usable_approved = [item for item in knowledge if item.review_status == "approved" and bool((item.summary or "").strip()) and len(_tokens(item.summary)) >= 5]
+    usable_approved = [item for item in knowledge if item.review_status == "approved" and bool(item.evidence_classification) and item.evidence_classification != "hypothesis" and bool((item.summary or "").strip()) and len(_tokens(item.summary)) >= 5]
 
     return {
         "report_version": "knowledge_quality_audit.v1",
@@ -362,6 +425,9 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             "catalogue_records_missing_source_reference": dict(sorted(catalogue_unlinked.items())),
             "entity_types_without_direct_source_reference": ["industry_profiles", "color_palettes"],
             "source_records_missing_metadata": dict(sorted(missing_source_metadata.items())),
+            "source_inspection_status": dict(sorted(source_inspection_status.items())),
+            "evidence_classification_counts": dict(sorted(_counts(item.evidence_classification for item in knowledge).items())),
+            "knowledge_items_missing_classification": sum(not item.evidence_classification for item in knowledge),
             "stale_source_verifications_over_730_days": stale_sources,
             "duplicate_or_conflict_candidates": duplicate_candidates,
             "source_authority_assessed": False,
@@ -383,6 +449,9 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             "approved_items_with_incomplete_source_reference": sum(item.review_status == "approved" for item in unlinked),
             "excluded_by_nonapproved_status": dict(sorted(excluded_statuses.items())),
             "approved_items_with_quality_concerns": sum(item.review_status == "approved" and bool(quality_by_item[item.id]) for item in knowledge),
+            "approved_items_missing_classification": sum(item.review_status == "approved" and not item.evidence_classification for item in knowledge),
+            "approved_hypotheses_excluded_from_evidence": sum(item.review_status == "approved" and item.evidence_classification == "hypothesis" for item in knowledge),
+            "policy": "Creative evidence retrieval admits only approved, classified, non-hypothesis knowledge linked to a source URL; pending/rejected/archived items are excluded before relevance ranking.",
         },
         "limitations": ["Approval is not a source-authority verdict.", "Source metadata completeness does not establish truth or relevance.", "Coverage uses category/title/summary/facet metadata and may miss undocumented relationships.", "Duplicate findings are candidates for human inspection, not asserted duplicates."],
     }
