@@ -4,7 +4,7 @@ Milestone 11 adds a deterministic `design_system.v1` object inside the existing 
 
 ## Inputs and provenance
 
-The layer consumes the normalized brand brief, M10 `WebsiteStrategy`, the selected creative direction, applicable constraints, and the approved evidence already included in the blueprint request result. It does not fetch URLs, call an LLM or paid service, write catalogue records, or use pending palette/example entries as evidence.
+The layer consumes the normalized brand brief, M10 `WebsiteStrategy`, the selected creative direction, applicable constraints, and the approved evidence already included in the blueprint request result. It serializes the eight typed strategy signals and preserves unresolved strategy fields in `strategy_unknowns`. It does not fetch URLs, call an LLM or paid service, write catalogue records, or use pending palette/example entries as evidence.
 
 Every decision identifies its origin, confidence, brief attributes, evidence IDs, rationale, and assumptions. Direct user colors remain user-provided and their semantic role is still subject to confirmation. Accent proposals without supplied brand colors use bounded deterministic cues from the selected direction's color language; these remain low-confidence proposals. If no cue matches, the output explains the neutral fallback. This is a heuristic proposal, not a claim about brand identity or color psychology.
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 from colorsys import hls_to_rgb, rgb_to_hls
 
 from app.creative_engine.schemas import DesignSystem, DesignSystemDecision
+from app.creative_engine.strategy import StrategySignal
 from app.intelligence.colors import contrast_ratio
 
 
@@ -57,8 +58,10 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
     attrs = {}
     signals = {}
     for name, signal in strategy:
-        signals[name] = signal.model_dump()
-        attrs[name] = signal.source_attributes
+        if isinstance(signal, StrategySignal):
+            signals[name] = signal
+            attrs[name] = signal.source_attributes
+    unknowns = list(strategy.unknowns)
 
     supplied = list(brand.existing_visual_identity.colors)
     accent, accent_reason = _accent_from_direction(direction)
@@ -124,7 +127,8 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
         "review_required": ["Check contrast in every rendered state and size", "Confirm color roles and supplied brand assets", "Review typography in target languages and browsers", "Validate layout and interaction behavior with users"],
     }
     return DesignSystem(
-        strategy_signals=signals, color_tokens=colors, typography_roles=typography,
+        strategy_signals=signals, strategy_unknowns=unknowns,
+        color_tokens=colors, typography_roles=typography,
         layout_tokens=layout, component_patterns=components, interaction_patterns=interactions,
         visual_asset_guidance={"recommendation": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.", "direction": direction.imagery_approach, "avoid": ["fabricated testimonials or outcomes", "unverified product screens", "decorative assets that obscure task information"], "motion_3d": "No generated assets, paid APIs, or 3D dependency is required."},
         decisions=decisions, validation=validation,

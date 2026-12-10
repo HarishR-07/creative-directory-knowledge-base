@@ -257,6 +257,7 @@ class CreativeEngineTests(unittest.TestCase):
         design_system = blueprint["design_system"]
         self.assertEqual(design_system["schema_version"], "design_system.v1")
         self.assertEqual(design_system["strategy_signals"]["primary_conversion"]["value"], "start a trial")
+        self.assertEqual(design_system["strategy_unknowns"], [])
         self.assertEqual(design_system["decisions"]["color"]["origin"], "user_provided")
         self.assertEqual(design_system["interaction_patterns"][-1]["pattern"], "motion")
         self.assertIn("No motion recommendations", design_system["interaction_patterns"][-1]["behavior"])
