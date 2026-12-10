@@ -1,0 +1,374 @@
+{
+  "status": "pending_independent_review",
+  "reviewers": [],
+  "cases": {
+    "Case 01": {
+      "benchmark_case_id": "linear",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 02": {
+      "benchmark_case_id": "atlassian-jira",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 03": {
+      "benchmark_case_id": "stripe",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 04": {
+      "benchmark_case_id": "shopify",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 05": {
+      "benchmark_case_id": "duolingo",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 06": {
+      "benchmark_case_id": "coursera",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 07": {
+      "benchmark_case_id": "airbnb",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    },
+    "Case 08": {
+      "benchmark_case_id": "marriott",
+      "reviewer_scores": {
+        "Brand specificity": {
+          "score": null,
+          "explanation": null
+        },
+        "Business-model understanding": {
+          "score": null,
+          "explanation": null
+        },
+        "Audience relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Direction distinctiveness": {
+          "score": null,
+          "explanation": null
+        },
+        "Visual-system coherence": {
+          "score": null,
+          "explanation": null
+        },
+        "Page architecture relevance": {
+          "score": null,
+          "explanation": null
+        },
+        "Section usefulness": {
+          "score": null,
+          "explanation": null
+        },
+        "Evidence grounding and factual reliability": {
+          "score": null,
+          "explanation": null
+        },
+        "Implementation practicality": {
+          "score": null,
+          "explanation": null
+        },
+        "Motion/3D appropriateness": {
+          "score": null,
+          "explanation": null
+        }
+      },
+      "status": "pending"
+    }
+  }
+}
