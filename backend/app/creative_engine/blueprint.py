@@ -174,8 +174,15 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
                 selected_sections = [("Use cases by team", "Group supplied use cases by the stated audience roles."), ("Shared capabilities", "Explain confirmed capabilities and dependencies across teams."), ("Evaluation and adoption", "Show verified evaluation or onboarding steps only when supplied.")]
         elif plan["category"] == "education":
             if strategy.audience_emphasis.value.startswith("multiple"):
-                page_name, slug = "Programs and audience routes", "/programs-and-audiences"
-                selected_sections = [("Learning catalog", "Organize verified courses, credentials, and programs."), ("Routes by learner or organization", "Separate confirmed individual and organizational routes."), ("Credential requirements", "State provider, eligibility, and completion requirements only when verified.")]
+                if strategy.business_model.value == "multi-sided platform":
+                    page_name, slug = "Programs and audience routes", "/programs-and-audiences"
+                    selected_sections = [("Learning catalog", "Organize verified courses, credentials, and programs."), ("Routes by learner or organization", "Separate confirmed individual and organizational routes."), ("Credential requirements", "State provider, eligibility, and completion requirements only when verified.")]
+                else:
+                    page_name, slug = "Programs and learning paths", "/programs"
+                    if any(word in audience_text for word in ("parent", "guardian")):
+                        selected_sections = [("Programs and learner fit", "Show confirmed level, format, and intended learner group."), ("Family guidance", "Explain family involvement only when confirmed."), ("Enrollment and support", "State verified eligibility, schedules, and support details.")]
+                    else:
+                        selected_sections = [("Learning paths", "Organize verified formats and subjects for the stated learners."), ("Course structure", "Clarify lesson sequence and format only when supplied."), ("Getting started", "Explain the confirmed next step and support options.")]
             else:
                 page_name, slug = "Learning experience", "/learning-experience"
                 selected_sections = [("Start learning", "Explain the first confirmed learning task or lesson."), ("Learning format", "Show verified lesson format, sequence, and support."), ("Continue or explore", "Describe the actual next step without assuming outcomes.")]

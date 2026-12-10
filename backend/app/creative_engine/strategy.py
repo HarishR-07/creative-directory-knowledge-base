@@ -81,6 +81,8 @@ def derive_website_strategy(profile) -> WebsiteStrategy:
     audience_parts = raw_audience.value if raw_audience and isinstance(raw_audience.value, list) else [audience]
     if any(word in audience for word in ("individual learner", "individual learners")) and any(word in audience for word in ("employer", "university", "organization", "partner")):
         audience_mode = "multiple audiences including individual learners and organizations"
+    elif len(audience_parts) == 1 and " and " in audience and any(word in audience for word in ("parent", "guardian", "child", "learner", "student", "caregiver", "buyer", "seller")):
+        audience_mode = "multiple roles or audience routes"
     elif len(audience_parts) > 1 and any(word in audience for word in ("employer", "university", "organization", "partner")):
         audience_mode = "multiple audiences including organizational decision-makers"
     elif len(audience_parts) > 1 and any(word in audience for word in ("developer", "engineer", "technical evaluator")):
