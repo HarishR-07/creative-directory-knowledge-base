@@ -4,7 +4,7 @@ from io import StringIO
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -180,31 +180,53 @@ def create_knowledge(payload: KnowledgeCreate, db: DbSession, actor: AdminUser):
     return item
 
 
-@app.get("/api/v1/knowledge", response_model=list[KnowledgeRead])
+@app.get("/api/v1/knowledge")
 def list_knowledge(
     db: DbSession,
     _: AdminUser,
     category: str | None = None,
-    status: str | None = Query(default=None, alias="review_status"),
+    status: str | None = None,
     q: str | None = None,
-    limit: int = Query(default=50, ge=1, le=200),
+    industry: str | None = None,
+    source_id: str | None = None,
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=200),
 ):
-    statement = select(KnowledgeItem)
+    statement = select(KnowledgeItem).outerjoin(KnowledgeItem.source).outerjoin(KnowledgeItem.facets)
     if category:
         statement = statement.where(KnowledgeItem.category == category)
     if status:
         statement = statement.where(KnowledgeItem.review_status == status)
     if q:
-        statement = statement.where(KnowledgeItem.title.ilike(f"%{q}%") | KnowledgeItem.summary.ilike(f"%{q}%"))
-    return list(db.scalars(statement.order_by(KnowledgeItem.updated_at.desc()).limit(limit)))
+        pattern = f"%{q}%"
+        statement = statement.where(KnowledgeItem.title.ilike(pattern) | KnowledgeItem.summary.ilike(pattern) | KnowledgeItem.details.ilike(pattern))
+    if industry:
+        statement = statement.where(KnowledgeFacet.facet_type == "industry", KnowledgeFacet.normalized_value == " ".join(industry.casefold().split()))
+    if source_id:
+        statement = statement.where(KnowledgeItem.source_id == source_id)
+    count_statement = select(func.count(func.distinct(KnowledgeItem.id))).select_from(KnowledgeItem).outerjoin(KnowledgeItem.facets)
+    if category:
+        count_statement = count_statement.where(KnowledgeItem.category == category)
+    if status:
+        count_statement = count_statement.where(KnowledgeItem.review_status == status)
+    if q:
+        count_statement = count_statement.where(KnowledgeItem.title.ilike(pattern) | KnowledgeItem.summary.ilike(pattern) | KnowledgeItem.details.ilike(pattern))
+    if industry:
+        count_statement = count_statement.where(KnowledgeFacet.facet_type == "industry", KnowledgeFacet.normalized_value == " ".join(industry.casefold().split()))
+    if source_id:
+        count_statement = count_statement.where(KnowledgeItem.source_id == source_id)
+    total = db.scalar(count_statement) or 0
+    items = list(db.scalars(statement.distinct().order_by(KnowledgeItem.updated_at.desc()).offset((page - 1) * page_size).limit(page_size)).unique())
+    serialized = [KnowledgeRead.model_validate(item) for item in items]
+    return {"items": serialized, "total": total, "page": page, "page_size": page_size, "pages": (total + page_size - 1) // page_size}
 
 
-@app.get("/api/v1/knowledge/{item_id}", response_model=KnowledgeRead)
+@app.get("/api/v1/knowledge/{item_id}")
 def get_knowledge(item_id: str, db: DbSession, _: AdminUser):
     item = db.get(KnowledgeItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Knowledge item not found")
-    return item
+    return {"item": KnowledgeRead.model_validate(item), "source": SourceRead.model_validate(item.source) if item.source else None, "facets": [{"type": facet.facet_type, "value": facet.value} for facet in item.facets], "reviews": [{"previous_status": review.previous_status, "new_status": review.new_status, "actor": review.actor, "note": review.note, "created_at": review.created_at.isoformat()} for review in sorted(item.reviews, key=lambda review: review.created_at, reverse=True)]}
 
 
 @app.patch("/api/v1/knowledge/{item_id}", response_model=KnowledgeRead)
@@ -261,13 +283,22 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
     item = db.get(KnowledgeItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Knowledge item not found")
+    allowed_transitions = {"draft": {"pending_review", "research_required", "rejected", "archived"}, "pending_review": {"approved", "rejected", "research_required", "archived"}, "research_required": {"pending_review", "rejected", "archived"}, "approved": {"archived"}, "rejected": {"pending_review", "archived"}, "archived": {"pending_review"}}
+    if decision.status not in allowed_transitions.get(item.review_status, set()):
+        raise HTTPException(status_code=409, detail=f"Cannot transition knowledge from {item.review_status} to {decision.status}")
     if decision.status == "approved":
+        confirmations = (decision.source_inspected, decision.claim_supported,
+                         decision.classification_appropriate, decision.limitations_accurate)
+        if not all(confirmations):
+            raise HTTPException(status_code=422, detail="Approval requires source inspection, claim support, classification, and limitations confirmations")
         if item.evidence_classification not in VALID_EVIDENCE_CLASSIFICATIONS:
             raise HTTPException(status_code=422, detail="Assign a valid evidence classification before approval")
         if item.evidence_classification != "hypothesis":
             source = db.get(Source, item.source_id) if item.source_id else None
             if source is None or not source.url:
                 raise HTTPException(status_code=422, detail="A traceable source URL is required before approval")
+    if decision.status in {"approved", "rejected", "research_required", "archived"} and len(decision.note.strip()) < 8:
+        raise HTTPException(status_code=422, detail="A meaningful rationale is required")
     review = ReviewHistory(
         knowledge_item_id=item.id,
         previous_status=item.review_status,
@@ -276,6 +307,8 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
         note=decision.note,
     )
     item.review_status = decision.status
+    if decision.status != "approved":
+        item.chunks.clear()
     db.add(review)
     db.add(
         AuditLog(
@@ -283,7 +316,8 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
             action="knowledge.reviewed",
             entity_type="knowledge_item",
             entity_id=item.id,
-            details={"previous_status": review.previous_status, "new_status": decision.status},
+            details={"previous_status": review.previous_status, "new_status": decision.status,
+                     "note": decision.note, "confirmations": decision.model_dump(exclude={"status", "note"})},
         )
     )
     db.commit()

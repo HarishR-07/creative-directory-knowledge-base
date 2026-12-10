@@ -65,7 +65,7 @@ class EvidenceCurationTests(unittest.TestCase):
         self.assertEqual(raised.exception.status_code, 422)
         item.source = Source(name="Reviewed source", url="https://example.test/source")
         self.db.commit()
-        reviewed = review_knowledge(item.id, ReviewDecision(status="approved"), self.db, "reviewer")
+        reviewed = review_knowledge(item.id, ReviewDecision(status="approved", note="Verified classification and source", source_inspected=True, claim_supported=True, classification_appropriate=True, limitations_accurate=True), self.db, "reviewer")
         self.assertEqual(reviewed.review_status, "approved")
 
     def test_evidence_adapter_excludes_unclassified_hypotheses_and_unapproved_items(self):

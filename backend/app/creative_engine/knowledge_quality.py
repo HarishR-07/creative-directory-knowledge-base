@@ -53,7 +53,7 @@ TOPIC_TERMS = {
     "technical implementation": ("technical", "implementation", "frontend", "architecture"),
 }
 
-KNOWN_STATUSES = ("draft", "pending_review", "approved", "rejected", "archived")
+KNOWN_STATUSES = ("draft", "pending_review", "approved", "rejected", "research_required", "archived")
 MIN_USEFUL_SUMMARY_CHARS = 80
 MIN_INDUSTRY_ITEMS = 3
 MIN_INDUSTRY_SOURCES = 2

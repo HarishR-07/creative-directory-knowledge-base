@@ -45,7 +45,7 @@ class KnowledgeRead(KnowledgeCreate):
     id: str
     created_at: datetime
     updated_at: datetime
-    review_status: Literal["draft", "pending_review", "approved", "rejected", "archived"]
+    review_status: Literal["draft", "pending_review", "approved", "rejected", "research_required", "archived"]
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -61,8 +61,12 @@ class KnowledgeUpdate(BaseModel):
 
 
 class ReviewDecision(BaseModel):
-    status: Literal["approved", "rejected", "archived"]
-    note: str | None = Field(default=None, max_length=4000)
+    status: Literal["approved", "rejected", "research_required", "archived"]
+    note: str = Field(default="", max_length=4000)
+    source_inspected: bool = False
+    claim_supported: bool = False
+    classification_appropriate: bool = False
+    limitations_accurate: bool = False
 
 
 class LoginRequest(BaseModel):

@@ -8,6 +8,7 @@ type View =
   | "typography" | "layouts" | "ux" | "accessibility" | "brand" | "motion" | "technologies" | "examples"
   | "imports" | "ingestion" | "search";
 type Row = Record<string, unknown>;
+type KnowledgePage = { items: Row[]; total: number; page: number; page_size: number; pages: number };
 type KnowledgeForm = { title: string; category: string; summary: string; details: string; source_id: string };
 const emptyKnowledge: KnowledgeForm = { title: "", category: "", summary: "", details: "", source_id: "" };
 const nav: { group: string; items: { id: View; label: string; icon: string }[] }[] = [
@@ -75,6 +76,12 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [industryFilter, setIndustryFilter] = useState("");
+  const [sourceFilter, setSourceFilter] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageInfo, setPageInfo] = useState({ total: 0, pages: 0 });
+  const [detail, setDetail] = useState<Row | null>(null);
+  const [loading, setLoading] = useState(false);
   const [motionCategory, setMotionCategory] = useState("");
   const [motionTechnology, setMotionTechnology] = useState("");
   const [form, setForm] = useState<KnowledgeForm>(emptyKnowledge);
@@ -96,7 +103,7 @@ export default function Home() {
   }, []);
 
   async function refresh() {
-    setError("");
+    setError(""); setLoading(true);
     try {
       if (view === "overview") {
         const [summary, recentAudit] = await Promise.all([
@@ -109,12 +116,15 @@ export default function Home() {
       }
       if (view === "knowledge" || view === "review") {
         const params = new URLSearchParams();
-        const status = view === "review" ? "pending_review" : statusFilter;
+        const status = statusFilter || (view === "review" ? "pending_review" : "");
         if (status) params.set("review_status", status);
         if (categoryFilter) params.set("category", categoryFilter);
+        if (industryFilter) params.set("industry", industryFilter);
+        if (sourceFilter) params.set("source_id", sourceFilter);
         if (query) params.set("q", query);
-        params.set("limit", "200");
-        setRows(await api<Row[]>(`knowledge?${params.toString()}`));
+        params.set("page", String(page)); params.set("page_size", "25");
+        const result = await api<KnowledgePage>(`knowledge?${params.toString()}`);
+        setRows(result.items); setPageInfo({ total: result.total, pages: result.pages });
         setSources(await api<Row[]>("sources"));
         return;
       }
@@ -135,10 +145,10 @@ export default function Home() {
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load this section");
-    }
+    } finally { setLoading(false); }
   }
 
-  useEffect(() => { if (authenticated) void refresh(); }, [authenticated, view, query, statusFilter, categoryFilter, motionCategory, motionTechnology]);
+  useEffect(() => { if (authenticated) void refresh(); }, [authenticated, view, query, statusFilter, categoryFilter, industryFilter, sourceFilter, page, motionCategory, motionTechnology]);
 
   const title = headings[view];
   const pendingCount = count(object(overview.knowledge_by_status).pending_review);
@@ -172,11 +182,14 @@ export default function Home() {
     finally { setBusy(false); }
   }
 
-  async function reviewItem(id: string, status: "approved" | "rejected") {
-    const note = window.prompt(`Optional note for ${status} decision:`) ?? "";
+  async function reviewItem(id: string, status: "approved" | "rejected" | "research_required" | "archived" | "pending_review") {
+    const note = window.prompt(`Required reviewer rationale for ${status}:`) ?? "";
+    if (note.trim().length < 8) { setError("Enter a reviewer note of at least 8 characters."); return; }
+    const approval = status === "approved" ? { source_inspected: window.confirm("Have you inspected the source?"), claim_supported: window.confirm("Does the source support the claim?"), classification_appropriate: window.confirm("Is the evidence classification appropriate?"), limitations_accurate: window.confirm("Are limitations accurately described?") } : {};
+    if (status === "approved" && !Object.values(approval).every(Boolean)) { setError("Approval requires confirming every evidence check."); return; }
     setError("");
     try {
-      await api(`knowledge/${id}/review`, { method: "POST", body: JSON.stringify({ status, note: note || null }) });
+      await api(`knowledge/${id}/review`, { method: "POST", body: JSON.stringify({ status, note, ...approval }) });
       setMessage(`Record ${status}.`); setSelected(null); setEditorOpen(false); await refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Review action failed"); }
   }
@@ -238,9 +251,10 @@ export default function Home() {
   }
 
   function openKnowledge(row: Row) {
-    setSelected(row); setEditorOpen(true);
+    setSelected(row); setDetail(null); setEditorOpen(true);
     setEditingId(text(row, "id", ""));
     setForm({ title: text(row, "title", ""), category: text(row, "category", ""), summary: text(row, "summary", ""), details: text(row, "details", ""), source_id: text(row, "source_id", "") === "—" ? "" : text(row, "source_id", "") });
+    void api<Row>(`knowledge/${encodeURIComponent(text(row, "id", ""))}`).then(setDetail).catch((cause) => setError(cause instanceof Error ? cause.message : "Could not load record details"));
   }
 
   if (checkingSession) return <div className="loading-screen">Opening your workspace…</div>;
@@ -268,9 +282,10 @@ export default function Home() {
         </section>}
 
         {(view === "knowledge" || view === "review") && <section className="panel">
-          <div className="toolbar"><input aria-label="Search knowledge" placeholder="Search titles and summaries…" value={query} onChange={(e) => setQuery(e.target.value)} /><select aria-label="Filter status" value={view === "review" ? "pending_review" : statusFilter} disabled={view === "review"} onChange={(e) => setStatusFilter(e.target.value)}><option value="">All statuses</option><option value="draft">Draft</option><option value="pending_review">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="archived">Archived</option></select><input aria-label="Filter category" placeholder="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} /></div>
-          <div className="table-wrap"><table><thead><tr><th>Knowledge item</th><th>Category</th><th>Source</th><th>Status</th><th>Updated</th><th /></tr></thead><tbody>{rows.map((row) => { const sourceId = text(row, "source_id", ""); const source = sources.find((entry) => text(entry, "id", "") === sourceId); const sourceUrl = safeHttpUrl(source?.url); return <tr key={text(row, "id")}><td><button className="record-link" onClick={() => openKnowledge(row)}><strong>{text(row, "title")}</strong><small>{text(row, "summary").slice(0, 100)}</small></button></td><td>{text(row, "category")}</td><td>{source ? sourceUrl ? <a href={sourceUrl} target="_blank" rel="noreferrer">{text(source, "name")}</a> : text(source, "name") : "Unlinked"}</td><td><span className={`badge ${text(row, "review_status")}`}>{text(row, "review_status").replaceAll("_", " ")}</span></td><td>{text(row, "updated_at", text(row, "created_at")).slice(0, 10)}</td><td><button className="small-button" onClick={() => openKnowledge(row)}>Open</button></td></tr>; })}</tbody></table>{rows.length === 0 && <Empty>No knowledge records match this view.</Empty>}</div>
-          {editorOpen && <div className="detail-editor"><div className="panel-heading"><div><h2>{editingId ? "Edit knowledge" : "Add knowledge"}</h2><p>Changes to approved records return them to pending review.</p></div><button className="icon-button" onClick={() => { setSelected(null); setEditorOpen(false); setEditingId(""); setForm(emptyKnowledge); }}>×</button></div><form className="form-grid" onSubmit={saveKnowledge}><label>Title<input required maxLength={300} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></label><label>Category<input required maxLength={120} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} /></label><label>Source<select value={form.source_id} onChange={(e) => setForm({ ...form, source_id: e.target.value })}><option value="">No source linked</option>{sources.map((source) => <option value={text(source, "id")} key={text(source, "id")}>{text(source, "name")}</option>)}</select></label><label className="wide">Summary<textarea required maxLength={8000} rows={3} value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} /></label><label className="wide">Details<textarea maxLength={50000} rows={5} value={form.details} onChange={(e) => setForm({ ...form, details: e.target.value })} /></label><div className="form-actions"><button className="button primary" disabled={busy}>{busy ? "Saving…" : editingId ? "Save changes" : "Create pending record"}</button><button className="button quiet" type="button" onClick={() => { setSelected(null); setEditorOpen(false); setEditingId(""); }}>Cancel</button></div></form>{editingId && text(selected ?? {}, "review_status") === "pending_review" && <div className="review-actions"><span>Human review</span><button className="button success-button" onClick={() => reviewItem(editingId, "approved")}>Approve</button><button className="button danger-button" onClick={() => reviewItem(editingId, "rejected")}>Reject</button></div>}</div>}
+          <div className="toolbar"><input aria-label="Search knowledge" placeholder="Search titles and summaries…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} /><select aria-label="Filter status" value={statusFilter || (view === "review" ? "pending_review" : "")} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}><option value="">All statuses</option><option value="draft">Draft</option><option value="pending_review">Pending review</option><option value="research_required">Research required</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="archived">Archived</option></select><input aria-label="Filter category" placeholder="Category" value={categoryFilter} onChange={(e) => { setCategoryFilter(e.target.value); setPage(1); }} /><input aria-label="Filter industry" placeholder="Industry" value={industryFilter} onChange={(e) => { setIndustryFilter(e.target.value); setPage(1); }} /><select aria-label="Filter source" value={sourceFilter} onChange={(e) => { setSourceFilter(e.target.value); setPage(1); }}><option value="">All sources</option>{sources.map((source) => <option key={text(source, "id")} value={text(source, "id")}>{text(source, "name")}</option>)}</select></div>
+          {loading ? <p role="status">Loading knowledge…</p> : <div className="table-wrap"><table><thead><tr><th>Knowledge item</th><th>Category</th><th>Source</th><th>Status</th><th>Updated</th><th /></tr></thead><tbody>{rows.map((row) => { const sourceId = text(row, "source_id", ""); const source = sources.find((entry) => text(entry, "id", "") === sourceId); const sourceUrl = safeHttpUrl(source?.url); return <tr key={text(row, "id")}><td><button className="record-link" onClick={() => openKnowledge(row)}><strong>{text(row, "title")}</strong><small>{text(row, "summary").slice(0, 100)}</small></button></td><td>{text(row, "category")}</td><td>{source ? sourceUrl ? <a href={sourceUrl} target="_blank" rel="noreferrer">{text(source, "name")}</a> : text(source, "name") : "Unlinked"}</td><td><span className={`badge ${text(row, "review_status")}`}>{text(row, "review_status").replaceAll("_", " ")}</span></td><td>{text(row, "updated_at", text(row, "created_at")).slice(0, 10)}</td><td><button className="small-button" onClick={() => openKnowledge(row)}>Open</button></td></tr>; })}</tbody></table>{rows.length === 0 && <Empty>No knowledge records match this view.</Empty>}</div>}
+          <div className="toolbar"><span>{pageInfo.total} records · page {page} of {Math.max(1, pageInfo.pages)}</span><button className="small-button" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)}>Previous</button><button className="small-button" disabled={page >= pageInfo.pages || loading} onClick={() => setPage(page + 1)}>Next</button></div>
+          {editorOpen && <div className="detail-editor"><div className="panel-heading"><div><h2>{editingId ? text(object(detail?.item), "title", text(selected ?? {}, "title")) : "Add knowledge"}</h2><p>Changes to approved records return them to pending review.</p></div><button className="icon-button" aria-label="Close details" onClick={() => { setSelected(null); setDetail(null); setEditorOpen(false); setEditingId(""); setForm(emptyKnowledge); }}>×</button></div>{editingId && <><button className="text-button" onClick={() => { setEditorOpen(false); setDetail(null); }}>← Back to queue</button>{detail ? <><p><span className={`badge ${text(object(detail.item), "review_status")}`}>{text(object(detail.item), "review_status").replaceAll("_", " ")}</span></p><p>{text(object(detail.item), "summary")}</p><p>{text(object(detail.item), "details", "No additional details stored.")}</p><p>Evidence: {text(object(detail.item), "evidence_classification", "Not classified")} · Locator: {text(object(detail.item), "source_locator", "Not recorded")}</p><p>Source: {text(object(detail.source), "name", "No source linked")} {safeHttpUrl(detail.source && object(detail.source).url) && <a href={safeHttpUrl(object(detail.source).url) ?? undefined} target="_blank" rel="noreferrer">Open source ↗</a>}</p><p>Industry: {Array.isArray(detail.facets) ? (detail.facets as Row[]).filter((facet) => facet.type === "industry").map((facet) => text(facet, "value")).join(", ") || "Not specified" : "Not specified"}</p><h3>Review history</h3>{Array.isArray(detail.reviews) && (detail.reviews as Row[]).length ? (detail.reviews as Row[]).map((review, index) => <p key={index}>{text(review, "previous_status")} → {text(review, "new_status")} · {text(review, "actor")} · {text(review, "created_at")}<br />{text(review, "note", "No note recorded")}</p>) : <p>No review history.</p>}</> : <p>Loading record details…</p>}</>}{!editingId || detail ? <form className="form-grid" onSubmit={saveKnowledge}><label>Title<input required maxLength={300} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></label><label>Category<input required maxLength={120} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} /></label><label>Source<select value={form.source_id} onChange={(e) => setForm({ ...form, source_id: e.target.value })}><option value="">No source linked</option>{sources.map((source) => <option value={text(source, "id")} key={text(source, "id")}>{text(source, "name")}</option>)}</select></label><label className="wide">Summary<textarea required maxLength={8000} rows={3} value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} /></label><label className="wide">Details<textarea maxLength={50000} rows={5} value={form.details} onChange={(e) => setForm({ ...form, details: e.target.value })} /></label><div className="form-actions"><button className="button primary" disabled={busy}>{busy ? "Saving…" : editingId ? "Edit and resubmit" : "Create pending record"}</button><button className="button quiet" type="button" onClick={() => { setSelected(null); setEditorOpen(false); setEditingId(""); }}>Cancel</button></div></form> : null}{editingId && detail && <div className="review-actions"><span>Review actions</span>{text(object(detail.item), "review_status") === "pending_review" && <><button disabled={busy} className="button success-button" onClick={() => void reviewItem(editingId, "approved")}>Approve</button><button disabled={busy} className="button danger-button" onClick={() => void reviewItem(editingId, "rejected")}>Reject</button><button disabled={busy} className="button quiet" onClick={() => void reviewItem(editingId, "research_required")}>Request research</button></>}{text(object(detail.item), "review_status") === "approved" && <button disabled={busy} className="button danger-button" onClick={() => void reviewItem(editingId, "archived")}>Revoke approval</button>}{["research_required", "rejected", "archived"].includes(text(object(detail.item), "review_status")) && <button disabled={busy} className="button quiet" onClick={() => void reviewItem(editingId, "pending_review")}>Return to pending review</button>}</div>}</div>}
         </section>}
 
         {view === "sources" && <div className="split-layout"><section className="panel"><div className="panel-heading"><div><h2>Registered sources</h2><p>{sources.length} records in the database</p></div></div><div className="source-list">{sources.map((source) => <article className="source-row" key={text(source, "id")}><div className="source-icon">↗</div><div><strong>{text(source, "name")}</strong><small>{text(source, "source_type")} · {text(source, "usage_notes", "No use notes recorded")}</small>{typeof source.license === "string" && <small>Licence: {text(source, "license")}</small>}{typeof source.repository_revision === "string" && <small>Revision: <code>{text(source, "repository_revision")}</code></small>}{typeof source.last_verified_date === "string" && <small>Checked: {text(source, "last_verified_date")}</small>}{typeof source.url === "string" && <a href={source.url} target="_blank" rel="noreferrer">{source.url}</a>}</div></article>)}{sources.length === 0 && <Empty>No registered sources.</Empty>}</div></section><section className="panel"><div className="panel-heading"><div><h2>Register a source</h2><p>Registration records provenance; it does not verify the source.</p></div></div><form className="stack" onSubmit={createSource}><label>Name<input required maxLength={240} value={sourceForm.name} onChange={(e) => setSourceForm({ ...sourceForm, name: e.target.value })} /></label><label>URL<input type="url" value={sourceForm.url} onChange={(e) => setSourceForm({ ...sourceForm, url: e.target.value })} /></label><label>Type<input required maxLength={64} value={sourceForm.source_type} onChange={(e) => setSourceForm({ ...sourceForm, source_type: e.target.value })} /></label><label>Use notes<textarea maxLength={4000} rows={4} value={sourceForm.usage_notes} onChange={(e) => setSourceForm({ ...sourceForm, usage_notes: e.target.value })} /></label><button className="button primary" disabled={busy}>Register source</button></form></section></div>}
