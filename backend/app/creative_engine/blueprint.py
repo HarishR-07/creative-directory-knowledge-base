@@ -391,13 +391,22 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
     strategy = derive_website_strategy(profile)
     design_system = build_design_system(request.brand, strategy, selected, evidence, constraints)
     colors = []
-    for token in design_system.color_tokens:
+    # Preserve the legacy color_system contract: a supplied brand color is
+    # presented first as the primary color, while design_system keeps its
+    # semantic token order and roles.
+    legacy_color_tokens = list(design_system.color_tokens)
+    if request.brand.existing_visual_identity.colors:
+        legacy_color_tokens.sort(key=lambda token: token.origin != "user_provided")
+    for token in legacy_color_tokens:
+        supplied_primary = token.origin == "user_provided"
+        legacy_role = "primary" if supplied_primary else token.role
+        legacy_name = "Brand color" if supplied_primary else token.name.replace("_", " ").title()
         checks = []
-        if token.role in {"body_text", "accent"}:
+        if legacy_role in {"body_text", "accent", "primary"}:
             ratio = round(contrast_ratio(token.value, "#FFFFFF"), 2)
             checks.append({"foreground": token.value, "background": "#FFFFFF", "ratio": ratio, "note": "Pairwise ratio only; actual size, use and applicable criterion must be checked."})
         colors.append(BlueprintColor(
-            name=token.name.replace("_", " ").title(), hex_value=token.value, role=token.role,
+            name=legacy_name, hex_value=token.value, role=legacy_role,
             provenance="user_provided" if token.origin == "user_provided" else "proposal",
             usage=f"Semantic token for {token.role}; validate against each real component state.",
             rationale=token.rationale, contrast_checks=checks,
