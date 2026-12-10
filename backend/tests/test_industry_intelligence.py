@@ -9,7 +9,9 @@ from app.creative_engine.evaluation import (
     CONTRASTIVE_BLUEPRINT_PAIRS,
     INDUSTRY_BLUEPRINT_CASES,
     evaluate_industry_blueprints,
+    evaluate_real_brand_strategies,
 )
+from app.creative_engine.strategy import derive_website_strategy
 from app.creative_engine.industry_intelligence import classify_industry, resolve_industry_plan
 from app.creative_engine.schemas import WebsiteBlueprintRequest
 from app.creative_engine.reasoning import generate_creative_directions
@@ -99,6 +101,45 @@ class IndustryIntelligenceTests(unittest.TestCase):
         executive = build("Executives and procurement leaders")
         self.assertNotEqual(technical[0], executive[0])
         self.assertNotEqual(technical[1], executive[1])
+
+    def test_real_brand_contrasts_detect_strategy_and_architecture_changes(self):
+        report = evaluate_real_brand_strategies(self.db)
+        self.assertEqual(report["case_count"], 8)
+        self.assertEqual([item["case_ids"] for item in report["contrasts"]],
+                         [["linear", "atlassian-jira"], ["duolingo", "coursera"]])
+        for contrast in report["contrasts"]:
+            self.assertTrue(contrast["passed"], contrast)
+            self.assertTrue(contrast["dimensions"]["page_selection"])
+            self.assertTrue(contrast["dimensions"]["section_selection"])
+            self.assertTrue(contrast["dimensions"]["interaction_requirements"])
+        self.assertFalse(report["contrasts"][0]["dimensions"]["conversion_strategy"])
+        self.assertTrue(report["contrasts"][1]["dimensions"]["conversion_strategy"])
+
+    def test_counterfactual_strategy_sensitivity(self):
+        def strategy(**changes):
+            brief = {"name": "Synthetic platform", "industry": "B2B SaaS",
+                     "business_description": "Hosted personal notes",
+                     "business_model": "Subscription software", "target_audience": ["Technical practitioners"],
+                     "products_services": ["Simple note-taking tool"], "objectives": ["Explore the product"],
+                     "desired_action": "Explore the product"}
+            brief.update(changes)
+            profile = understand_brand(CreativeBriefRequest.model_validate({"brand": brief}), self.db)
+            return derive_website_strategy(profile)
+
+        baseline = strategy()
+        audience_changed = strategy(target_audience=["Executives and procurement leaders"])
+        model_changed = strategy(business_model="Enterprise sales")
+        goal_changed = strategy(objectives=["Request a consultation"], desired_action="Request a consultation")
+        complexity_changed = strategy(business_description="Complex API infrastructure with integrations and configuration")
+        trust_changed = strategy(business_description="Financial security and payment infrastructure")
+        self.assertNotEqual(baseline.audience_emphasis.value, audience_changed.audience_emphasis.value)
+        self.assertNotEqual(baseline.business_model.value, model_changed.business_model.value)
+        self.assertNotEqual(baseline.journey.value, goal_changed.journey.value)
+        self.assertNotEqual(baseline.product_complexity.value, complexity_changed.product_complexity.value)
+        self.assertNotEqual(baseline.trust_requirement.value, trust_changed.trust_requirement.value)
+        self.assertEqual(baseline.business_model.origin, "system_inference")
+        self.assertEqual(baseline.primary_conversion.origin, "user_provided")
+        self.assertTrue(baseline.business_model.source_attributes)
 
     def test_direction_snapshot_is_enforced_in_blueprint(self):
         case = INDUSTRY_BLUEPRINT_CASES[0]

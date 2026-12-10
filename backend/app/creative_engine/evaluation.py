@@ -4,6 +4,7 @@ from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.evidence import rank_relevant_evidence
 from app.creative_engine.blueprint import build_website_blueprint
 from app.creative_engine.schemas import WebsiteBlueprintRequest
+from app.creative_engine.strategy import derive_website_strategy
 
 
 FICTIONAL_CASES = [
@@ -168,6 +169,65 @@ def evaluate_industry_blueprints(db) -> dict:
     }
 
 
+def evaluate_real_brand_strategies(db) -> dict:
+    """Run the committed eight-case benchmark and report structural contrasts, not quality scores."""
+    cases_path = Path(__file__).resolve().parents[3] / "data" / "benchmarks" / "real_brand_cases.json"
+    cases = json.loads(cases_path.read_text(encoding="utf-8"))["cases"]
+    records = {}
+    for case in cases:
+        brand = {"name": case["name"], "business_description": case["description"],
+                 "industry": case["industry"], "business_model": case["business_model"],
+                 "products_services": case["products_services"], "target_audience": case["audience"],
+                 "market_positioning": case["positioning"], "differentiators": case["differentiators"],
+                 "objectives": case["objectives"], "desired_action": case["action"]}
+        profile = understand_brand(CreativeBriefRequest.model_validate({"brand": brand}), db)
+        directions = generate_creative_directions(profile, db)
+        direction = directions.directions[0]
+        blueprint = build_website_blueprint(WebsiteBlueprintRequest.model_validate(
+            {"brand": brand, "selected_direction_id": direction.direction_id}), db).blueprint
+        records[case["id"]] = {
+            "strategy": derive_website_strategy(profile).model_dump(mode="json"),
+            "direction": {"name": direction.name, "concept": direction.core_concept,
+                          "layout": direction.layout_principles, "journey": direction.ux_interaction_philosophy},
+            "pages": [{"name": page.name, "slug": page.slug,
+                       "sections": [section.name for section in page.sections],
+                       "actions": [action for section in page.sections for action in section.actions],
+                       "interactions": [item for section in page.sections for item in section.interaction_behavior]}
+                      for page in blueprint.pages],
+        }
+    contrasts = []
+    def conversion_class(record):
+        action = record["strategy"]["primary_conversion"]["value"].casefold()
+        if any(term in action for term in ("buy", "purchase", "subscribe", "enroll", "enrol", "trial", "lesson")):
+            return "direct transaction or activation"
+        if any(term in action for term in ("demo", "consult", "proposal", "contact", "request", "enquiry", "inquiry")):
+            return "contact or sales evaluation"
+        if any(term in action for term in ("explore", "evaluate", "assess", "find", "understand")):
+            return "guided discovery"
+        return "unconfirmed"
+
+    for left_id, right_id in (("linear", "atlassian-jira"), ("duolingo", "coursera")):
+        left, right = records[left_id], records[right_id]
+        dimensions = {
+            "business_strategy": left["strategy"]["business_model"]["value"] != right["strategy"]["business_model"]["value"],
+            "audience_emphasis": left["strategy"]["content_need"]["value"] != right["strategy"]["content_need"]["value"],
+            "positioning": left["direction"]["concept"] != right["direction"]["concept"],
+            "creative_direction": left["direction"]["layout"] != right["direction"]["layout"],
+            "visitor_journey": left["strategy"]["journey"]["value"] != right["strategy"]["journey"]["value"],
+            "homepage_architecture": left["pages"][0]["sections"] != right["pages"][0]["sections"],
+            "page_selection": [(p["slug"], p["name"]) for p in left["pages"]] != [(p["slug"], p["name"]) for p in right["pages"]],
+            "section_selection": [p["sections"] for p in left["pages"]] != [p["sections"] for p in right["pages"]],
+            "conversion_strategy": conversion_class(left) != conversion_class(right),
+            "interaction_requirements": [p["interactions"] for p in left["pages"]] != [p["interactions"] for p in right["pages"]],
+        }
+        structural = sum(dimensions[key] for key in ("homepage_architecture", "page_selection", "section_selection", "conversion_strategy", "interaction_requirements"))
+        contrasts.append({"case_ids": [left_id, right_id], "dimensions": dimensions,
+                          "passed": structural >= 2 and sum(dimensions.values()) >= 4})
+    return {"case_count": len(records), "cases": records, "contrasts": contrasts,
+            "limitations": ["Compares deterministic structure and explicit strategy signals only; it is not a human creative-quality rating.",
+                            "Heuristic classifications are planning inferences from the committed briefs, not validated customer research."]}
+
+
 def evaluate_retrieval_cases() -> dict:
     """Exercise deterministic relevance decisions against synthetic evidence."""
     results = []
@@ -238,3 +298,5 @@ def evaluate_fictional_cases(db) -> dict:
         "contrastive_checks": contrastive,
         "limitations": ["Automated checks validate provenance, schema structure, evidence ID integrity and deterministic rule effects; they do not score creative quality.", "Human review is required for distinctiveness, suitability, accessibility quality and business outcomes."],
     }
+import json
+from pathlib import Path

@@ -160,3 +160,16 @@ The original smallest milestone was Phase 1, which is now implemented. The next 
 **Not implemented:** live knowledge inventory in this checkout (application tables are absent from the configured local DB), verified brand-specific source ingestion, rich profile inference beyond narrow rules, catalogue-specific approved adapters, semantic conflict/authority assessment, persisted user selection, rendered customer UI, completed multi-reviewer quality evaluation, provider retries/timeouts/cost budgets, customer auth/tenancy, URL ingestion, paid LLM adapters, and production PostgreSQL/pgvector validation.
 
 **Recommendation:** human-review the fictional blueprint cases and refine content-specific archetypes and evidence relevance before enabling any external provider or customer-facing access. See `CREATIVE_REASONING_EVALUATION.md`.
+# Milestone 10: deterministic strategy and blueprint sensitivity
+
+The current strategy layer is implemented in `backend/app/creative_engine/strategy.py`. `derive_website_strategy(profile)` reads existing profile attributes and returns typed signals for business model, audience emphasis, conversion journey, requested action, proof/content needs, product complexity, trust requirements, and unknowns. A signal links to its source profile attributes and preserves whether those attributes were user-provided, inferred, or unknown. Its confidence is a cautious rule label, not a calibrated probability. No external website is fetched and no brand-specific evidence is inferred from design-knowledge retrieval.
+
+`reasoning.py` uses the strategy together with actual positioning, differentiators, audience, and product/service fields to shape candidate concept, layout, and UX. `blueprint.py` uses the same interpretation to prioritize homepage content and select page purpose, section selection, and route interactions. Industry plans remain as secondary planning defaults; the business-specific signals can specialize their page choices. When source inputs do not distinguish an appropriate strategy, deterministic alternatives remain provisional and unknowns stay visible.
+
+Run the focused strategy checks from `backend/`:
+
+```powershell
+..\.venv\Scripts\python.exe -m unittest tests.test_industry_intelligence -v
+```
+
+This covers the 20-case synthetic planner checks, all eight committed real-brand briefs, Linear/Jira and Duolingo/Coursera contrasts, and counterfactual changes to audience, model, goal, complexity, and trust requirements. The human evaluation packet remains the required source for subjective fit; its ratings are pending.

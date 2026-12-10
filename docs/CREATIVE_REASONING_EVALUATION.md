@@ -1,5 +1,35 @@
 # Creative Reasoning Evaluation
 
+## Milestone 10 strategy regression report
+
+### Method
+
+`evaluate_real_brand_strategies(db)` in `backend/app/creative_engine/evaluation.py` reads all eight committed briefs from `data/benchmarks/real_brand_cases.json` and generates profiles, directions, and complete blueprints. It reports comparisons across business strategy, audience emphasis, positioning, creative direction, visitor journey, homepage architecture, page selection, section selection, conversion, and interaction requirements. A pair passes only when at least two structural dimensions and four total dimensions differ. Direction names alone cannot pass. The report is deterministic and does not award subjective quality points.
+
+### Contrast results
+
+Before Milestone 10, the committed output snapshot recorded identical direction names and page architecture for Linear/Jira and Duolingo/Coursera. On the current implementation, both required pairs pass the structural threshold:
+
+| Pair | Differing dimensions | Observed structural distinction |
+|---|---|---|
+| Linear / Jira | 8 of 10 | Linear receives specialist workflow and product-depth hierarchy with `/specialist-workflows`; Jira receives cross-role use-case routes with `/team-use-cases`. Homepage hierarchy, page and section selection, and route interactions differ. Both conversion actions classify as guided discovery, and both model classifications remain broad and shared. |
+| Duolingo / Coursera | 9 of 10 | Duolingo receives an individual learning-experience page (`/learning-experience`); Coursera receives programs and audience routes (`/programs-and-audiences`) with separate learner/organization framing. Homepage hierarchy, page/section selection, route interactions, and conversion intent differ. Business-model classification remains broad and shared. |
+
+The evaluator compares generated fields from all eight cases but applies required contrast pass criteria to the two pairs above. The six other records are included in every run as regression coverage; their presence is not a claim that every pair is distinct or high quality. Run the full deterministic comparison with the test suite below or call `evaluate_real_brand_strategies()` from a database session. Case-level results use the committed briefs and are not written back to generated snapshots.
+
+### Counterfactual coverage
+
+`test_counterfactual_strategy_sensitivity` holds a synthetic business stable while changing (1) target audience, (2) business model, (3) primary goal/action, (4) product complexity language, and (5) trust-sensitive language. It asserts a corresponding strategy signal changes and that user-provided provenance/source attributes remain recorded. Existing audience contrast tests also verify selected direction and page-section changes. These are deterministic policy-sensitivity checks, not evidence that the inferred audience or complexity is factually correct.
+
+### Interpretation, limitations, and ranked follow-up
+
+1. **Improve deterministic reasoning (highest expected impact):** continue extending counterfactual coverage and add stronger distinctions for product adoption stages, pricing/transparency needs, and evidence requirements. Current labels and lexical triggers are heuristic; ambiguous phrasing can still collapse distinct businesses or over-classify them.
+2. **Improve reviewed knowledge (high impact after review):** curate and approve sourced patterns for audience tasks, model-specific decision friction, trust evidence, and learning/product journeys. Current benchmark runs use no brand-specific source evidence; provenance links and uncertainty labels do not make these strategic inferences source-validated.
+3. **Independent human review (required before quality claims):** have reviewers score the blinded Milestone 9B packet and capture concrete disagreements. Human scores remain pending; this report contains no invented reviewer identity, score, or quote.
+4. **Future LLM (later, conditional):** consider only after deterministic and reviewed-knowledge evaluation identifies ambiguity that needs synthesis. It is not implemented, required, or evaluated in this milestone; any future use needs validation, provenance, privacy, and cost gates.
+
+Automated contrasts now detect structural variation where the prior benchmark found duplication. They cannot determine whether either new strategy is appropriate, whether inputs are comprehensive, or whether design would work with actual visitors. The benchmark input snapshots are unchanged, the generator remains deterministic, and Milestone 9B independent human ratings are still explicitly **pending**.
+
 ## Evaluation layers through Milestone 7
 
 Keep the results below separate: the earlier 16-case direction evaluation checks deterministic behavior and contrast; Milestone 6 generates 20 complete blueprints across 12 heuristic categories and checks five structural contrasts; Milestone 7's `test_evidence_curation` suite validates migration/data handling, provenance and approval gates, pending/hypothesis exclusion, and pattern impact using explicitly synthetic test fixtures. None measures factual correctness, source authority, creative quality, conversion, clinical/legal compliance or accessibility conformance. The eight researched records and three pilot profiles remain pending human review and are not represented by synthetic test fixtures.

@@ -1,5 +1,13 @@
 # Creative Engine: Phase 1 Architecture Proposal
 
+## Milestone 10 implementation update
+
+`backend/app/creative_engine/strategy.py` now derives a typed, deterministic website-strategy object from provenance-aware profile attributes. Each signal records its value, input attribute names, confidence, origin, and rationale; missing model, audience, positioning, goal, or action remains explicitly unknown. Inferences are labeled as such and do not create brand facts or evidence citations.
+
+The strategy carries model type, audience emphasis, visitor journey, requested conversion, proof/content needs, product-complexity hypothesis, trust-information needs, and unknown inputs. Direction reasoning uses those signals alongside positioning, differentiators, audience, and offers. Blueprint planning now changes homepage section emphasis, inner-page purpose/selection, and interaction guidance for distinct specialist workflow, cross-role use-case, and multi-audience learning needs. Existing API schemas remain unchanged; this is an internal deterministic policy layer.
+
+`evaluate_real_brand_strategies()` reads the committed eight-case input file and reports two required contrast pairs across ten strategy and structure dimensions. It is a regression detector, not a quality score. Synthetic counterfactual tests vary audience, model, goal, product complexity, and trust language. Automated contrast success does not establish a fit judgment; Milestone 9B independent human ratings remain pending.
+
 ## Implemented status through Milestone 7
 
 This proposal is now partly implemented as a deterministic prototype. Knowledge items have explicit evidence classification and an item-level source locator. Industry profiles can store optional decision patterns linked to knowledge item IDs and applicability tags. A reviewed profile pattern can replace a matching provisional decision only when its audience/business-model tags match and each referenced source-backed, classified knowledge record is approved and passes the existing relevance check. Otherwise the Milestone 6 heuristic remains. The three researched pilot profiles and eight records are currently pending review, so none is active. This is a data-driven extension, not an LLM or a claim that industry research proves facts about an individual brand.

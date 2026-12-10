@@ -165,3 +165,6 @@ Automated gates: schema-valid outputs; no citation outside evidence pack; eviden
 - Generate multiple creative routes only when meaningfully supported; permit restraint, uncertainty and clarification.
 - Evaluate differentiation across a varied fictional benchmark with human scoring plus deterministic gates.
 - Keep provider implementations optional and mock-first; no paid API, custom model, GPU, URL fetch or persistence in this phase.
+# Milestone 10 implementation checkpoint: business-specific deterministic strategy
+
+The deterministic prototype now includes the typed profile-derived strategy layer, strategy-sensitive direction and blueprint planning, eight real benchmark case evaluations, required contrastive pairs, and audience/model/goal/complexity/trust counterfactual tests. See `CREATIVE_REASONING_EVALUATION.md` for measured results and limitations. This does not complete the independent human review: Milestone 9B scores remain pending, and no subjective quality or human-validation claim is made. No public API contract or database schema changed.

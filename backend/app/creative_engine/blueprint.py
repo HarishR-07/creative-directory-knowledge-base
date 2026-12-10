@@ -9,6 +9,7 @@ from app.creative_engine.schemas import (
     WebsiteBlueprintRequest,
     WebsiteBlueprintResponse,
 )
+from app.creative_engine.strategy import derive_website_strategy
 from app.creative_engine.service import understand_brand
 from app.creative_engine.industry_intelligence import business_model_kind, resolve_industry_plan
 from app.intelligence.colors import contrast_ratio
@@ -55,6 +56,7 @@ def _section(name: str, purpose: str, problem: str, message: str, elements: list
 
 
 def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[str]) -> list[BlueprintPage]:
+    strategy = derive_website_strategy(profile)
     context = _category_context(profile, direction)
     audience = _profile_text(profile, "target_audience", "Audience to be confirmed")
     action = _profile_text(profile, "desired_user_action", "Primary action to be confirmed")
@@ -78,6 +80,45 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
         section("Proof and reassurance", "Answer relevant trust questions using verified business material.", "Visitors may need evidence before acting.", "Use approved proof supplied by the business; do not invent testimonials, credentials or results.", ["Verified case study, process details, policy or credentials if available"], "Place proof near the decision it supports.", "Use clear labels distinguishing verified evidence from explanatory copy.", ["Use only authorized, accurately contextual assets."], [], [], "Keep proof concise and accessible; omit if no verified material is available.", "Trust signals are requirements for content collection, not existing claims.", ux_ids, [], ["No testimonials or performance claims are supplied."]),
         section("Primary next step", "Let visitors take the requested business action.", "Visitors need a predictable next action and expectation.", action, ["Action label", "What happens after activation, once confirmed"], "Separate the primary action from secondary navigation.", direction.visual_philosophy, [], ["Provide a clear focus state and confirmation/error feedback."], [action], "Use a thumb-accessible control without a persistent overlay obscuring content.", f"Supports the stated goal: {goals}.", ux_ids, sorted(evidence_ids), ["Confirm fulfillment timing and post-action process."]),
     ]
+    if strategy.audience_emphasis.value.startswith("multiple"):
+        home_sections[1] = home_sections[1].model_copy(update={
+            "name": "Audience pathways",
+            "purpose": "Route the stated audiences to relevant offers or use cases.",
+            "user_problem": "Visitors with different roles need to identify the route relevant to them.",
+            "key_message": f"Organize confirmed offers for: {audience}.",
+            "rationale": "The supplied brief names multiple audiences; distinct routes are a planning response, not evidence of their exact needs.",
+        })
+    if strategy.content_need.value == "specialist workflow inspection and product depth":
+        home_sections[1] = home_sections[1].model_copy(update={
+            "name": "Focused workflow preview",
+            "purpose": "Show how the supplied specialist workflows relate to the named product offers.",
+            "user_problem": "Specialist visitors need to inspect relevant workflow structure before exploring details.",
+            "rationale": "The supplied positioning and differentiators emphasize specialist workflow depth; show only confirmed product behavior.",
+        })
+    elif strategy.content_need.value == "routes across roles, use cases, or partner offers":
+        home_sections[1] = home_sections[1].model_copy(update={
+            "name": "Team use-case routes",
+            "purpose": "Help visitors locate the stated team or partner use case relevant to their goal.",
+            "user_problem": "Visitors across several roles need a route to relevant use cases and confirmed details.",
+            "rationale": "The supplied brief identifies multiple roles or broad use cases; route by confirmed content without inventing capabilities.",
+        })
+    elif strategy.journey.value == "direct trial, enrollment, or purchase":
+        home_sections[1] = home_sections[1].model_copy(update={
+            "name": "Choose an offer",
+            "purpose": "Help visitors compare the available offers before beginning the stated action.",
+            "rationale": "The supplied action indicates direct trial, enrollment, or purchase; include comparison only for confirmed offers.",
+        })
+    elif strategy.journey.value == "considered evaluation followed by contact":
+        home_sections[1] = home_sections[1].model_copy(update={
+            "name": "Fit and evaluation",
+            "purpose": "Help visitors assess scope and fit before contacting the business.",
+            "rationale": "The stated action involves a request or consultation, so decision information should precede contact.",
+        })
+    home_sections[2] = home_sections[2].model_copy(update={
+        "name": "Decision evidence",
+        "purpose": strategy.proof_need.value,
+        "rationale": "Evidence is a content requirement only; use approved or business-confirmed proof and omit unsupported claims.",
+    })
     home = BlueprintPage(name="Home", slug="/", purpose=f"Introduce the offer and route visitors toward {goals}.", intended_audience=audience, primary_action=action, secondary_actions=["Explore relevant offer details"], content_requirements=["Verified value proposition", "Confirmed offer information", "Approved proof only"], navigation_relationships=["Links to the offer-specific page", "Links to the primary action"], sections=home_sections)
     pages = [home]
 
@@ -122,6 +163,23 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
         if plan["category"] == "nonprofit" and any(word in audience_text for word in ("donor", "funder", "grant")):
             selected_sections = [("Programs and scope", "Explain current work, geography and intended participants."), ("Funding and governance", "Provide budgets, governance and funding use only from approved material."), ("Impact evidence", "Present measured outcomes with dates, methods and source context.")]
 
+        if plan["category"] == "b2b_technology":
+            if strategy.content_need.value == "specialist workflow inspection and product depth":
+                page_name, slug = "Specialist workflows", "/specialist-workflows"
+                purpose = "Let the stated specialist audience inspect focused workflows and product structure."
+                selected_sections = [("Focused workflows", "Show supplied core tasks and how the named offers relate."), ("Product structure", "Explain confirmed workflows, capabilities, and boundaries."), ("Product evaluation", "Describe only a real exploration, trial, or setup path.")]
+            elif strategy.content_need.value == "routes across roles, use cases, or partner offers":
+                page_name, slug = "Team use cases", "/team-use-cases"
+                purpose = "Help visitors across stated roles compare use cases and confirmed product paths."
+                selected_sections = [("Use cases by team", "Group supplied use cases by the stated audience roles."), ("Shared capabilities", "Explain confirmed capabilities and dependencies across teams."), ("Evaluation and adoption", "Show verified evaluation or onboarding steps only when supplied.")]
+        elif plan["category"] == "education":
+            if strategy.audience_emphasis.value.startswith("multiple"):
+                page_name, slug = "Programs and audience routes", "/programs-and-audiences"
+                selected_sections = [("Learning catalog", "Organize verified courses, credentials, and programs."), ("Routes by learner or organization", "Separate confirmed individual and organizational routes."), ("Credential requirements", "State provider, eligibility, and completion requirements only when verified.")]
+            else:
+                page_name, slug = "Learning experience", "/learning-experience"
+                selected_sections = [("Start learning", "Explain the first confirmed learning task or lesson."), ("Learning format", "Show verified lesson format, sequence, and support."), ("Continue or explore", "Describe the actual next step without assuming outcomes.")]
+
         plan_decision_ids = layout_ids + ux_ids
         page_sections = []
         for index, (title, purpose_text) in enumerate(selected_sections):
@@ -132,7 +190,9 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
                 ["Business-confirmed content", "Clearly labeled unknowns where facts are missing"],
                 direction.layout_principles[min(index, len(direction.layout_principles) - 1)],
                 direction.visual_philosophy, ["Use only accurate, authorized assets; use a labeled placeholder when none are supplied."],
-                [], [action], "Keep the task and its key information in a single-column reading order on narrow screens.",
+                (["Use direct navigation to the relevant confirmed workflow."] if strategy.content_need.value == "specialist workflow inspection and product depth" else
+                 ["Let visitors choose a team, program, or use-case route, then link to its confirmed details."] if strategy.audience_emphasis.value.startswith("multiple") else
+                 ["Use clear links between an option and its relevant details."]), [action], "Keep the task and its key information in a single-column reading order on narrow screens.",
                 f"Provisional {plan['category'].replace('_', ' ')} planning hypothesis: {purpose_text} {plan['trust']}",
                 plan_decision_ids, sorted(evidence_ids), ["Confirm this audience and content need with the business owner."],
             ))
@@ -182,6 +242,49 @@ def _plan_pages(profile, direction, evidence_ids: set[str], assumptions: list[st
             section("Service scope", "Explain what the service includes and excludes.", "Visitors need to determine fit before contacting the business.", offerings, ["Confirmed scope", "Process", "Eligibility or service area"], "Group information by customer task and decision order.", direction.visual_philosophy, [], [], [action], "Use short sections and clear labels on small screens.", "Makes the supplied offer actionable without adding unsupported claims.", layout_ids, sorted(evidence_ids), ["Service boundaries and pricing are not supplied."]),
             section("Enquiry preparation", "Help visitors understand what information is needed to proceed.", "A vague enquiry process can create friction.", "Explain the next step after contact once confirmed.", ["Contact method", "Expected response process when verified"], "Place the enquiry action after enough scope information.", direction.visual_philosophy, [], ["Show field-level errors and submission confirmation."], [action], "Use a single-column form with appropriate input types.", "Supports the user action while leaving service expectations as a placeholder.", ux_ids, sorted(evidence_ids), ["Response time and intake requirements need confirmation."]),
         ]))
+
+    model_text = _profile_text(profile, "business_model").casefold()
+    audience_text = audience.casefold()
+    product_text = offerings.casefold()
+    if any(word in model_text for word in ("marketplace", "platform", "institutional", "catalog")) or strategy.audience_emphasis.value.startswith("multiple"):
+        strategic_name, strategic_slug = "Audience and offer routes", "/audiences"
+        strategic_purpose = "Help each stated audience find relevant offers, requirements, and next steps."
+        strategic_sections = [("Routes by audience", f"Organize only the audiences stated in the brief: {audience}."), ("Offer and eligibility details", "Show verified scope, formats, access requirements, and terms beside the relevant route."), ("Next steps by route", f"Connect each route to the stated action: {action}.")]
+    elif any(word in f"{model_text} {product_text}" for word in ("software", "saas", "subscription")):
+        if strategy.content_need.value == "specialist workflow inspection and product depth":
+            strategic_name, strategic_slug = "Specialist workflows", "/specialist-workflows"
+            strategic_purpose = "Let the stated specialist audience inspect the focused workflows and product structure relevant to its work."
+            strategic_sections = [("Focused workflows", "Show supplied core tasks and their relationship to the named product offers."), ("Product structure", "Explain confirmed objects, workflows, and boundaries without inventing capabilities."), ("Product evaluation", "Describe only a real exploration, trial, or setup path.")]
+        elif strategy.content_need.value == "routes across roles, use cases, or partner offers":
+            strategic_name, strategic_slug = "Team use cases", "/team-use-cases"
+            strategic_purpose = "Help visitors across stated roles compare relevant use cases and confirmed product paths."
+            strategic_sections = [("Use cases by team", "Group supplied use cases by the stated audience roles."), ("Shared capabilities", "Explain confirmed capabilities and dependencies across teams."), ("Evaluation and adoption", "Show verified evaluation, onboarding, or procurement steps only when supplied.")]
+        else:
+            strategic_name, strategic_slug = "Product workflows", "/workflows"
+            strategic_purpose = "Let visitors inspect how the stated product or service supports their work before acting."
+            strategic_sections = [("Core workflows", f"Explain supplied offers and tasks for {audience}."), ("Capabilities and boundaries", "Describe only capabilities and limitations confirmed by the business."), ("Evaluation and setup", "Explain a real trial, setup, or evaluation path only when supplied.")]
+    elif any(word in f"{model_text} {product_text} {audience_text}" for word in ("learning", "course", "learner", "education", "credential", "student")):
+        strategic_name, strategic_slug = "Learning options", "/learning-options"
+        strategic_purpose = "Help learners or learning decision-makers compare the stated formats and next steps."
+        strategic_sections = [("Learning formats", "Describe only the confirmed format, level, and schedule."), ("Programs and credentials", "List supplied programs, credentials, partners, and requirements only when verified."), ("Choose a next step", f"Connect the relevant option to: {action}.")]
+    else:
+        strategic_name = strategic_slug = None
+    if strategic_name:
+        pages.append(BlueprintPage(name=strategic_name, slug=strategic_slug, purpose=strategic_purpose,
+            intended_audience=audience, primary_action=action, secondary_actions=["Return to the home page"],
+            content_requirements=["Use supplied or approved facts only", "Keep unsupported details explicitly unconfirmed"],
+            navigation_relationships=["Linked from the homepage section serving this audience or decision task"],
+            sections=[section(title, purpose, f"The stated audience ({audience}) needs information to decide whether to {action}.",
+                purpose, ["Confirmed offer information", "Clear unknowns and requirements"],
+                direction.layout_principles[min(index, len(direction.layout_principles) - 1)],
+                direction.visual_philosophy, [],
+                (["Use direct navigation to the relevant confirmed workflow."] if strategy.content_need.value == "specialist workflow inspection and product depth" else
+                 ["Let visitors choose a team or use-case route, then link to its confirmed details."] if strategy.content_need.value == "routes across roles, use cases, or partner offers" else
+                 ["Use clear links between the option and its relevant details."]), [action],
+                "Keep each decision task readable and operable in a single-column mobile flow.",
+                f"Chosen because the strategy indicates {strategy.business_model.value} and {strategy.audience_emphasis.value}; verify content with the business owner.",
+                layout_ids + ux_ids, sorted(evidence_ids), ["Confirm details, policies, and route ownership before production."])
+                for index, (title, purpose) in enumerate(strategic_sections)]))
 
     pages.append(BlueprintPage(name="Contact and next steps", slug="/contact", purpose="Complete the requested action or route the visitor to an appropriate contact method.", intended_audience=audience, primary_action=action, secondary_actions=["Return to the relevant offer"], content_requirements=["Verified contact details, service area and response expectations"], navigation_relationships=["Available from global primary action and footer"], sections=[
         section("Contact action", "Collect only information needed for the requested action.", "Visitors need a clear, accessible way to proceed.", action, ["Required contact fields confirmed by the business", "Privacy notice and success state"], "Show minimal fields first; add conditional questions only if justified.", "Keep the form visually calm and clearly labeled.", [], ["Associate labels and errors programmatically; announce confirmation."], [action], "Use full-width controls and avoid multi-column form layouts.", "Implements the requested user action; data fields remain placeholders until defined.", ux_ids, sorted(evidence_ids), ["Contact details, retention notice and response process are not supplied."]),

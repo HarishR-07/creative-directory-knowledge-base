@@ -11,6 +11,7 @@ from app.creative_engine.schemas import (
     CreativeDirectionsResponse,
     DirectionComparison,
 )
+from app.creative_engine.strategy import derive_website_strategy
 
 STOP_WORDS = {"about", "after", "also", "and", "are", "audience", "brand", "for", "from", "into", "its", "that", "the", "their", "this", "with"}
 
@@ -274,6 +275,29 @@ def validate_decision_evidence(decision: CreativeDecisionObject, evidence_by_id:
 
 def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
     candidates = _build_candidates(profile)
+    strategy = derive_website_strategy(profile)
+    audience = _as_text(_profile_value(profile, "target_audience")).casefold()
+    positioning = _as_text(_profile_value(profile, "market_positioning")).casefold()
+    differentiators = _as_text(_profile_value(profile, "differentiators")).casefold()
+    product_scope = _as_text(_profile_value(profile, "products_services")).casefold()
+    business_context = f"{audience} {positioning} {differentiators} {product_scope}"
+    specific_workflow = any(term in business_context for term in ("purpose-built", "team-specific", "specialist", "specialized", "focused"))
+    broad_workflow = any(term in business_context for term in ("flexible", "broad", "cross-functional", "across teams", "across an organization", "marketplace", "partners", "multiple credentials", "business learning", "organizations"))
+    if specific_workflow or broad_workflow:
+        emphasis = "specialist workflow depth" if specific_workflow and not broad_workflow else "routes across roles and use cases"
+        source = "The supplied audience, positioning, differentiators, and offers indicate " + emphasis + "."
+        for index, candidate in enumerate(candidates):
+            if index == 0:
+                candidate["name"] = "Workflow-led product evaluation" if specific_workflow and not broad_workflow else "Audience pathways and use cases"
+                candidate["concept"] = f"Organize product discovery around {emphasis}, then connect confirmed capabilities to the requested next step."
+                candidate["layout"] = [f"Lead with {emphasis}", "Place relevant capability detail and verified proof beside each use case"]
+                candidate["ux"] = f"Help {audience or 'the stated audience'} assess fit through {emphasis}; keep the supplied action visible."
+            else:
+                candidate["name"] = "Capability-led exploration" if specific_workflow and not broad_workflow else "Catalog-led comparison"
+                candidate["concept"] = f"Let visitors inspect the product or offer set through {emphasis}, with transparent boundaries and a clear action."
+                candidate["layout"] = ["Expose product or program structure before broad brand narrative", f"Route visitors by {emphasis}"]
+                candidate["ux"] = f"Support self-directed comparison across {emphasis}; do not imply unsupported features or results."
+            candidate["visual"] += " " + source
     industry = _as_text(_profile_value(profile, "industry")) or None
     audience = _as_text(_profile_value(profile, "target_audience")) or None
     business_model = _as_text(_profile_value(profile, "business_model")) or None
@@ -336,10 +360,11 @@ def generate_creative_directions(profile, db) -> CreativeDirectionsResponse:
                     "source_locator": item.get("source_locator") or "",
                 }
                 relevance_by_id.setdefault(identifier, []).append(relevance)
+            strategy_reason = f"Website strategy hypothesis: model={strategy.business_model.value}; audience={strategy.audience_emphasis.value}; journey={strategy.journey.value}; conversion={strategy.primary_conversion.value}. {strategy.journey.rationale}"
             decisions.append(CreativeDecisionObject(
                 decision_id=f"{candidate['id']}-{category}", category=category,
                 recommendation=recommendation,
-                reasoning=(pattern.get("rationale", "This reviewed industry-profile pattern is applied only because its cited approved knowledge passed the decision relevance gate; it remains general guidance, not a fact about the submitted brand.") if pattern else "This is a provisional system interpretation derived from the selected direction. Retrieved evidence, if any, is contextual and does not establish a fact about the brand."),
+                reasoning=(pattern.get("rationale", "This reviewed industry-profile pattern is applied only because its cited approved knowledge passed the decision relevance gate; it remains general guidance, not a fact about the submitted brand.") if pattern else "This is a provisional system interpretation derived from the selected direction. Retrieved evidence, if any, is contextual and does not establish a fact about the brand. " + strategy_reason),
                 decision_type="recommendation" if pattern else "system_interpretation",
                 related_profile_attributes=related_names,
                 related_attribute_provenance=related_provenance,
