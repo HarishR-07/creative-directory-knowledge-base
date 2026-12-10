@@ -10,6 +10,7 @@ from app.creative_engine.schemas import (
     WebsiteBlueprintResponse,
 )
 from app.creative_engine.strategy import derive_website_strategy
+from app.creative_engine.design_system import build_design_system
 from app.creative_engine.service import understand_brand
 from app.creative_engine.industry_intelligence import business_model_kind, resolve_industry_plan
 from app.intelligence.colors import contrast_ratio
@@ -308,6 +309,12 @@ def _validate_blueprint(blueprint: WebsiteBlueprint, evidence_ids: set[str], sel
         raise ValueError("Blueprint page slugs must be unique")
     if blueprint.visual_strategy.get("selected_direction_id") != selected_direction_id:
         raise ValueError("Blueprint visual strategy does not match the selected direction")
+    if set(blueprint.design_system.validation.get("evidence_ids", [])) - evidence_ids:
+        raise ValueError("Design system references evidence outside the supplied evidence pack")
+    if any(set(decision.evidence_ids) - evidence_ids for decision in blueprint.design_system.decisions.values()):
+        raise ValueError("Design system decision references evidence outside the supplied evidence pack")
+    if blueprint.design_system.schema_version != "design_system.v1":
+        raise ValueError("Unsupported design-system schema version")
     if selected_direction is not None and not any(
         section.visual_treatment == selected_direction.visual_philosophy
         for page in blueprint.pages for section in page.sections
@@ -381,30 +388,25 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
         )
         for decision in selected.decisions
     ]
-    supplied_colors = request.brand.existing_visual_identity.colors
-    color_values = [
-        ("Brand color", supplied_colors[0], "primary", "user_provided", "User-supplied brand color; confirm its semantic role."),
-        ("Page background", "#FFFFFF", "background", "proposal", "Neutral proposal to support content legibility; not an existing brand color."),
-        ("Body text", "#202124", "body_text", "proposal", "Dark neutral proposal; verify each actual text/background pairing."),
-        ("Accent", "#315B68", "accent", "proposal", "Provisional accent proposal; replace or confirm during brand review."),
-    ] if supplied_colors else [
-        ("Page background", "#FFFFFF", "background", "proposal", "Neutral proposal to support content legibility; not an existing brand color."),
-        ("Body text", "#202124", "body_text", "proposal", "Dark neutral proposal; verify each actual text/background pairing."),
-        ("Primary accent", "#315B68", "primary", "proposal", "Provisional design proposal; not an asserted brand color."),
-        ("Secondary accent", "#8A5B3D", "secondary", "proposal", "Optional supporting accent proposal; confirm against brand positioning."),
-    ]
+    strategy = derive_website_strategy(profile)
+    design_system = build_design_system(request.brand, strategy, selected, evidence, constraints)
     colors = []
-    for name, hex_value, role, provenance, rationale in color_values:
+    for token in design_system.color_tokens:
         checks = []
-        if role in {"body_text", "primary", "accent", "secondary"}:
-            ratio = round(contrast_ratio(hex_value, "#FFFFFF"), 2)
-            checks.append({"foreground": hex_value, "background": "#FFFFFF", "ratio": ratio, "note": "Pairwise ratio only; actual size, use and applicable criterion must be checked."})
-        colors.append(BlueprintColor(name=name, hex_value=hex_value, role=role, provenance=provenance, usage="Proposed semantic token; validate against actual component states.", rationale=rationale, contrast_checks=checks))
-
-    typography = [
-        BlueprintTypography(family="Georgia", role="Display headings", weight="Regular or bold as hierarchy requires", fallbacks=["serif"], usage="Use selectively for the chosen direction's display hierarchy.", rationale=selected.visual_philosophy, licensing_status="Verify availability, embedding rights and project licensing before production."),
-        BlueprintTypography(family="Arial", role="Body and interface text", weight="Regular and bold", fallbacks=["Helvetica", "sans-serif"], usage="Use for labels, body copy and controls where familiar legibility is preferred.", rationale="Readable baseline proposal; test actual language, size and rendering.", licensing_status="Verify availability and platform rendering; no commercial licensing claim is made."),
-    ]
+        if token.role in {"body_text", "accent"}:
+            ratio = round(contrast_ratio(token.value, "#FFFFFF"), 2)
+            checks.append({"foreground": token.value, "background": "#FFFFFF", "ratio": ratio, "note": "Pairwise ratio only; actual size, use and applicable criterion must be checked."})
+        colors.append(BlueprintColor(
+            name=token.name.replace("_", " ").title(), hex_value=token.value, role=token.role,
+            provenance="user_provided" if token.origin == "user_provided" else "proposal",
+            usage=f"Semantic token for {token.role}; validate against each real component state.",
+            rationale=token.rationale, contrast_checks=checks,
+        ))
+    typography = [BlueprintTypography(
+        family=item.family, role=item.role.title(), weight=str(item.weight),
+        fallbacks=item.fallbacks, usage=f"Responsive role sizes: {item.size_px}; line height {item.line_height}.",
+        rationale=f"Direction: {selected.typography_strategy}", licensing_status=item.licensing,
+    ) for item in design_system.typography_roles]
     pages = _plan_pages(profile, selected, evidence_ids, unresolved)
     motion = [] if no_motion else selected.motion_recommendations
     motion_report = {
@@ -442,7 +444,7 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
             "constraints": request.constraints + request.brand.restrictions,
         },
         visual_strategy={"selected_direction_id": selected.direction_id, "selected_direction_name": selected.name, "personality": _profile_text(profile, "brand_personality", "Unknown; confirm with the brand owner"), "philosophy": selected.visual_philosophy, "hierarchy": selected.layout_principles, "colour": selected.colour_strategy, "typography": selected.typography_strategy, "layout": selected.layout_principles, "imagery": selected.imagery_approach, "motifs": "No brand-specific motif is asserted; propose only after reviewing supplied assets."},
-        color_system=colors, typography_system=typography, pages=pages,
+        color_system=colors, typography_system=typography, design_system=design_system, pages=pages,
         header_navigation={"structure": [page.name for page in pages], "desktop_behavior": "Persistent, non-sticky header by default; confirm long-page needs before making sticky.", "mobile_behavior": "Compact menu button with accessible name, expanded state and keyboard operation.", "sticky": False, "primary_action": _profile_text(profile, "desired_user_action", "To be confirmed"), "accessibility": ["Use a navigation landmark", "Expose menu state and focus behavior"]},
         footer={"content": ["Verified business contact details", "Relevant policy links supplied by the business", "Page navigation"], "organization": "Group contact, navigation and policy links; omit unavailable facts rather than inserting placeholders as claims."},
         ux_conversion_strategy={"journeys": [{"audience": _profile_text(profile, "target_audience", "Audience to be confirmed"), "steps": ["Understand offer", "Review relevant details", _profile_text(profile, "desired_user_action", "Choose an action")]}], "goal": _profile_text(profile, "business_goals", "To be confirmed"), "trust": "Use only verified proof supplied by the business.", "forms": "Collect only fields required for the selected action; exact fields require business input.", "friction": ["Audience and offer details may be incomplete", "Response expectations are unknown"]},

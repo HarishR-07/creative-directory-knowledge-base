@@ -1,6 +1,7 @@
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from app.creative_engine.strategy import StrategySignal
 
 
 class ExistingVisualIdentity(BaseModel):
@@ -207,6 +208,73 @@ class BlueprintTypography(BaseModel):
     licensing_status: str
 
 
+class DesignSystemDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    recommendation: str
+    rationale: str
+    origin: Literal["user_provided", "system_inference", "approved_knowledge", "provisional"]
+    confidence: Literal["high", "medium", "low", "unknown"]
+    source_attributes: list[str] = Field(default_factory=list)
+    evidence_ids: list[str] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+
+
+class DesignSystemColorToken(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    value: str = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
+    role: Literal["background", "surface", "body_text", "border", "accent"]
+    origin: Literal["user_provided", "system_inference", "approved_knowledge", "provisional"]
+    confidence: Literal["high", "medium", "low", "unknown"]
+    rationale: str
+    evidence_ids: list[str] = Field(default_factory=list)
+    contrast_on_page: float = Field(ge=1, le=21)
+
+
+class DesignSystemTypographyRole(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: Literal["display", "body", "interface"]
+    family: str
+    weight: int = Field(ge=100, le=900)
+    size_px: dict[str, int]
+    line_height: float = Field(gt=0)
+    fallbacks: list[str]
+    licensing: str
+
+
+class DesignSystemComponentPattern(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    pattern: str
+    selection: str
+    behavior: str
+
+
+class DesignSystemInteractionPattern(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    pattern: str
+    behavior: str
+
+
+class DesignSystem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["design_system.v1"] = "design_system.v1"
+    strategy_signals: dict[str, StrategySignal]
+    color_tokens: list[DesignSystemColorToken]
+    typography_roles: list[DesignSystemTypographyRole]
+    layout_tokens: dict
+    component_patterns: list[DesignSystemComponentPattern]
+    interaction_patterns: list[DesignSystemInteractionPattern]
+    visual_asset_guidance: dict
+    decisions: dict[str, DesignSystemDecision]
+    validation: dict
+
+
 class WebsiteBlueprintSection(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -250,6 +318,7 @@ class WebsiteBlueprint(BaseModel):
     visual_strategy: dict
     color_system: list[BlueprintColor]
     typography_system: list[BlueprintTypography]
+    design_system: DesignSystem
     pages: list[BlueprintPage] = Field(min_length=1, max_length=20)
     header_navigation: dict
     footer: dict

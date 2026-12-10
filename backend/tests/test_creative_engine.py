@@ -252,8 +252,16 @@ class CreativeEngineTests(unittest.TestCase):
         for key in ("executive_summary", "visual_strategy", "color_system", "typography_system", "pages",
                     "header_navigation", "footer", "ux_conversion_strategy", "content_storytelling",
                     "imagery_visual_assets", "motion_interaction_3d", "responsive_behavior",
-                    "accessibility_performance", "technical_implementation", "decisions", "completeness"):
+                    "accessibility_performance", "technical_implementation", "decisions", "completeness", "design_system"):
             self.assertIn(key, blueprint)
+        design_system = blueprint["design_system"]
+        self.assertEqual(design_system["schema_version"], "design_system.v1")
+        self.assertEqual(design_system["strategy_signals"]["primary_conversion"]["value"], "start a trial")
+        self.assertEqual(design_system["decisions"]["color"]["origin"], "user_provided")
+        self.assertEqual(design_system["interaction_patterns"][-1]["pattern"], "motion")
+        self.assertIn("No motion recommendations", design_system["interaction_patterns"][-1]["behavior"])
+        self.assertTrue(all(token["value"].startswith("#") for token in design_system["color_tokens"]))
+        self.assertEqual(design_system["validation"]["evidence_ids_validated"], True)
         self.assertIn("Programs and learning paths", [page["name"] for page in blueprint["pages"]])
         self.assertEqual(blueprint["motion_interaction_3d"]["recommendations"], [])
         self.assertEqual(blueprint["color_system"][0]["provenance"], "user_provided")
@@ -269,6 +277,32 @@ class CreativeEngineTests(unittest.TestCase):
                 self.assertTrue(set(section["decision_ids"]) <= {d["decision_id"] for d in blueprint["decisions"]})
                 self.assertTrue(set(section["evidence_ids"]) <= evidence_ids)
         self.assertEqual(before, (self.db.query(KnowledgeItem).count(), self.db.query(Source).count()))
+
+    def test_design_system_patterns_follow_strategy_and_selected_direction(self):
+        briefs = [
+            {"name": "Focused Tool", "business_description": "A specialist workflow software product for engineers",
+             "business_model": "Self-service SaaS", "products_services": ["Issue workflow"],
+             "target_audience": ["Software engineers"], "market_positioning": "Focused specialist workflow",
+             "desired_action": "Start a trial"},
+            {"name": "Team Platform", "business_description": "A broad work platform for product, engineering, finance, and operations teams",
+             "business_model": "Enterprise SaaS", "products_services": ["Planning and reporting platform"],
+             "target_audience": ["Product teams", "Engineering teams", "Finance leaders", "Operations"],
+             "market_positioning": "Shared platform across functions", "desired_action": "Request a demo"},
+        ]
+        systems = []
+        for brand in briefs:
+            directions = self.client.post("/api/v1/creative/directions", json={"brand": brand}).json()
+            response = self.client.post("/api/v1/creative/blueprint", json={
+                "brand": brand, "selected_direction_id": directions["directions"][0]["direction_id"],
+            })
+            self.assertEqual(response.status_code, 200, response.text)
+            systems.append(response.json()["blueprint"]["design_system"])
+        self.assertNotEqual(systems[0]["strategy_signals"]["primary_conversion"]["value"], systems[1]["strategy_signals"]["primary_conversion"]["value"])
+        self.assertNotEqual(systems[0]["strategy_signals"]["content_need"]["value"], systems[1]["strategy_signals"]["content_need"]["value"])
+        self.assertNotEqual(systems[0]["component_patterns"][1]["selection"], systems[1]["component_patterns"][1]["selection"])
+        for system in systems:
+            self.assertEqual(system["schema_version"], "design_system.v1")
+            self.assertTrue(all(decision["rationale"] and decision["origin"] for decision in system["decisions"].values()))
 
     def test_complete_blueprint_requires_selection_for_ambiguous_input(self):
         response = self.client.post("/api/v1/creative/blueprint", json={
