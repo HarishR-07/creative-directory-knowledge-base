@@ -297,6 +297,8 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
             source = db.get(Source, item.source_id) if item.source_id else None
             if source is None or not source.url:
                 raise HTTPException(status_code=422, detail="A traceable source URL is required before approval")
+            if not (item.source_locator or "").strip():
+                raise HTTPException(status_code=422, detail="A source locator is required before approval")
     if decision.status in {"approved", "rejected", "research_required", "archived"} and len(decision.note.strip()) < 8:
         raise HTTPException(status_code=422, detail="A meaningful rationale is required")
     review = ReviewHistory(

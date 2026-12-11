@@ -308,7 +308,8 @@ def evaluate_retrieval_cases() -> dict:
     results = []
     for case in RETRIEVAL_EVALUATION_CASES:
         correct = {"knowledge_item_id": f"relevant-{case['id']}", "title": case["title"], "category": case["category"],
-                   "summary": case["summary"], "details": None, "evidence_classification": "research_finding", "review_status": "approved", "source": None,
+                   "summary": case["summary"], "details": None, "evidence_classification": "research_finding", "review_status": "approved",
+                   "source": {"url": "https://example.test/synthetic-evaluation"}, "source_locator": "Synthetic test fixture",
                    "retrieval_mode": "keyword", "rank_score": 0.01, "facets": {"industry": [case["industry"]]}}
         misleading = {**correct, "knowledge_item_id": f"wrong-industry-{case['id']}", "facets": {"industry": ["unrelated industry"]}, "rank_score": 0.99}
         category_decoy = {**correct, "knowledge_item_id": f"wrong-category-{case['id']}", "category": "unrelated", "rank_score": 0.98}

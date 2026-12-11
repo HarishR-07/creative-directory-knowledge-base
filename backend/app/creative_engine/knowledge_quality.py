@@ -451,7 +451,8 @@ def build_knowledge_audit(db: Session, *, as_of: date | None = None) -> dict:
             "approved_items_with_quality_concerns": sum(item.review_status == "approved" and bool(quality_by_item[item.id]) for item in knowledge),
             "approved_items_missing_classification": sum(item.review_status == "approved" and not item.evidence_classification for item in knowledge),
             "approved_hypotheses_excluded_from_evidence": sum(item.review_status == "approved" and item.evidence_classification == "hypothesis" for item in knowledge),
-            "policy": "Creative evidence retrieval admits only approved, classified, non-hypothesis knowledge linked to a source URL; pending/rejected/archived items are excluded before relevance ranking.",
+            "approved_items_missing_source_locator": sum(item.review_status == "approved" and not (item.source_locator or "").strip() for item in knowledge),
+            "policy": "Creative evidence retrieval admits only approved, classified, non-hypothesis knowledge linked to a valid HTTP(S) source URL and item-level source locator; pending/rejected/archived items are excluded before relevance ranking.",
         },
         "limitations": ["Approval is not a source-authority verdict.", "Source metadata completeness does not establish truth or relevance.", "Coverage uses category/title/summary/facet metadata and may miss undocumented relationships.", "Duplicate findings are candidates for human inspection, not asserted duplicates."],
     }

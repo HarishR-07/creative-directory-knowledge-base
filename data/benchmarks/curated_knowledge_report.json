@@ -1,0 +1,179 @@
+{
+  "report_version": "curated_knowledge_foundation.v1",
+  "input_sha256": {
+    "data/seeds/knowledge_starters.json": "03d127e7907a06985b1d9929025dbac6e3a87dc10b00ec951b44de11e1fa7af4",
+    "data/seeds/source_catalogue.json": "42d6ebb4025f159ded2bd79de04f07d794381c4bbbb6856f06764c00d4755714"
+  },
+  "fixture_inventory": {
+    "seed_records": 41,
+    "records_configured_for_creation": 41,
+    "new_source_catalogue_records": 8,
+    "catalogue_source_records": 48,
+    "source_linked_curated_records": 31,
+    "unlinked_research_placeholders": 10,
+    "distinct_sources_referenced": 14,
+    "review_status_counts_after_seed": {
+      "pending_review": 41
+    },
+    "approved": 0,
+    "rejected": 0,
+    "source_pages_inspected_referenced": 14,
+    "source_records_with_inspection_metadata": 14,
+    "category_counts": {
+      "accessibility": 13,
+      "layout": 6,
+      "motion": 2,
+      "typography": 2,
+      "ux": 8
+    }
+  },
+  "validation": {
+    "checks": {
+      "unique_normalized_titles": true,
+      "all_sourced_records_reference_catalogued_sources": true,
+      "all_sourced_records_have_item_locators": true,
+      "all_sourced_records_use_http_source_urls": true,
+      "referenced_sources_have_inspection_metadata": true,
+      "all_seed_records_remain_pending_review": true,
+      "synthetic_context_retrieval_cases_pass": true
+    },
+    "passed": 7,
+    "total": 7,
+    "duplicate_titles": [],
+    "missing_source_references": [],
+    "missing_source_locators": [],
+    "invalid_source_urls": [],
+    "sources_missing_inspection_metadata": []
+  },
+  "synthetic_retrieval_evaluation": {
+    "case_count": 10,
+    "passed_cases": 10,
+    "failed_cases": [],
+    "results": [
+      {
+        "case_id": "premium-product",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "affordable-product",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "healthcare-service",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "education-platform",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "hospitality",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "nonprofit",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "b2b-technology",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "local-service",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "creative-agency",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      },
+      {
+        "case_id": "subscription",
+        "checks": {
+          "relevant_approved_match_selected": true,
+          "wrong_industry_excluded": true,
+          "wrong_category_excluded": true,
+          "nonapproved_states_excluded": true,
+          "stable_order": true
+        },
+        "passed": true
+      }
+    ],
+    "limitations": [
+      "Synthetic checks validate deterministic filtering and ranking only; they do not prove factual correctness, source authority, or creative quality."
+    ]
+  },
+  "evidence_traceability_checks": {
+    "checks_passed": 4,
+    "checks_total": 4
+  },
+  "limitations": [
+    "Fixture counts describe what the idempotent seeder is configured to add to an empty database; existing installations may already contain some rows.",
+    "Ten unlinked research placeholders are retained for future curation and are not part of the source-backed corpus or usable evidence.",
+    "Source-page inspection metadata does not establish publisher authority, claim entailment, source licensing, or human approval.",
+    "All curated seed records remain pending_review; no source-backed record is approved or rejected by this report.",
+    "Synthetic retrieval checks test deterministic relevance filters only; they do not test factual correctness or creative quality."
+  ]
+}

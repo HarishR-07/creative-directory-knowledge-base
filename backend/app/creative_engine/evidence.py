@@ -1,4 +1,5 @@
 import re
+from urllib.parse import urlsplit
 
 from sqlalchemy.orm import Session
 
@@ -26,6 +27,14 @@ def _tokens(text: str | None) -> set[str]:
     return {token for token in re.findall(r"[a-z0-9]+", (text or "").casefold()) if len(token) > 3 and token not in _RELEVANCE_STOP_WORDS}
 
 
+def _is_traceable_http_url(value: str | None) -> bool:
+    try:
+        parsed = urlsplit(value or "")
+        return parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+    except ValueError:
+        return False
+
+
 def assess_evidence_relevance(
     item: dict,
     *,
@@ -49,6 +58,15 @@ def assess_evidence_relevance(
     if classification == "hypothesis":
         result["rejection_reason"] = "hypothesis_not_factual_evidence"
         result["reason"] = "A hypothesis may be considered as an idea, but cannot be presented as established evidence."
+        return result
+    source = item.get("source")
+    if not isinstance(source, dict) or not _is_traceable_http_url(source.get("url")):
+        result["rejection_reason"] = "traceable_source_missing"
+        result["reason"] = "Evidence needs a linked source with a traceable URL."
+        return result
+    if not str(item.get("source_locator") or "").strip():
+        result["rejection_reason"] = "source_locator_missing"
+        result["reason"] = "Evidence needs an item-level source locator."
         return result
     category = str(item.get("category") or "").casefold().replace("_", " ").replace("-", " ")
     category_terms = _CATEGORY_TERMS.get(decision_category, {decision_category})
@@ -90,7 +108,6 @@ def assess_evidence_relevance(
             return result
         matched_axes.append(facet_type)
 
-    source = item.get("source")
     source_metadata = 0 if not source else sum(bool(source.get(key)) for key in ("url", "license", "repository_revision", "last_verified_date"))
     score = 4 + min(len(overlap), 3) + len(matched_axes) * 2 + source_metadata
     if "industry" in matched_axes:
@@ -100,9 +117,7 @@ def assess_evidence_relevance(
     else:
         relationship = "general_design_knowledge"
     warnings = []
-    if not source:
-        warnings.append("No source metadata is linked.")
-    elif source_metadata < 4:
+    if source_metadata < 4:
         warnings.append("Source provenance metadata is incomplete.")
     warnings.append("Approval and metadata completeness do not establish source authority or claim-level truth.")
     reasons = [f"Decision and knowledge categories match ({decision_category}/{item.get('category')}).", f"Topical overlap: {', '.join(sorted(overlap))}."]
@@ -154,8 +169,12 @@ def retrieve_evidence(db: Session, queries: list[str], *, limit_per_query: int =
                 continue
             if not item.evidence_classification or item.evidence_classification == "hypothesis":
                 continue
+            if not (item.source_locator or "").strip():
+                continue
             if item.id not in collected:
                 source = db.get(Source, item.source_id) if item.source_id else None
+                if source is None or not _is_traceable_http_url(source.url):
+                    continue
                 collected[item.id] = {
                     "knowledge_item_id": item.id,
                     "title": item.title,

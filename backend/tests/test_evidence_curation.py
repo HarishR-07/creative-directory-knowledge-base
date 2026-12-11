@@ -65,7 +65,13 @@ class EvidenceCurationTests(unittest.TestCase):
         self.assertEqual(raised.exception.status_code, 422)
         item.source = Source(name="Reviewed source", url="https://example.test/source")
         self.db.commit()
-        reviewed = review_knowledge(item.id, ReviewDecision(status="approved", note="Verified classification and source", source_inspected=True, claim_supported=True, classification_appropriate=True, limitations_accurate=True), self.db, "reviewer")
+        complete = ReviewDecision(status="approved", note="Verified classification and source", source_inspected=True, claim_supported=True, classification_appropriate=True, limitations_accurate=True)
+        with self.assertRaises(HTTPException) as raised:
+            review_knowledge(item.id, complete, self.db, "reviewer")
+        self.assertEqual(raised.exception.status_code, 422)
+        item.source_locator = "Section 2: supported claim"
+        self.db.commit()
+        reviewed = review_knowledge(item.id, complete, self.db, "reviewer")
         self.assertEqual(reviewed.review_status, "approved")
 
     def test_evidence_adapter_excludes_unclassified_hypotheses_and_unapproved_items(self):
@@ -73,7 +79,7 @@ class EvidenceCurationTests(unittest.TestCase):
         items = [
             KnowledgeItem(title="Classified navigation", normalized_title="classified navigation", knowledge_type="curated",
                 category="accessibility", summary="Keyboard accessibility navigation and focus guidance for users.",
-                evidence_classification="research_finding", review_status="approved", source=source),
+                evidence_classification="research_finding", review_status="approved", source=source, source_locator="Criterion 2.1.1"),
             KnowledgeItem(title="Unclassified navigation", normalized_title="unclassified navigation", knowledge_type="curated",
                 category="accessibility", summary="Keyboard accessibility navigation and focus guidance for users.", review_status="approved"),
             KnowledgeItem(title="Hypothesis navigation", normalized_title="hypothesis navigation", knowledge_type="curated",
@@ -89,12 +95,27 @@ class EvidenceCurationTests(unittest.TestCase):
         self.assertEqual([row["knowledge_item_id"] for row in evidence], [items[0].id])
         self.assertEqual(evidence[0]["evidence_classification"], "research_finding")
 
+    def test_evidence_adapter_excludes_missing_url_and_locator(self):
+        records = [
+            KnowledgeItem(title="Missing locator item", normalized_title="missing locator item", knowledge_type="curated",
+                category="accessibility", summary="Keyboard accessibility navigation and focus guidance for users.",
+                evidence_classification="research_finding", review_status="approved", source=Source(name="Locator source", url="https://example.test/a")),
+            KnowledgeItem(title="Missing URL item", normalized_title="missing url item", knowledge_type="curated",
+                category="accessibility", summary="Keyboard accessibility navigation and focus guidance for users.",
+                evidence_classification="research_finding", review_status="approved", source_locator="Criterion 2.1.1",
+                source=Source(name="URL source")),
+        ]
+        self.db.add_all(records)
+        self.db.commit()
+        evidence = retrieve_evidence(self.db, ["keyboard accessibility navigation focus"], limit_per_query=10)["items"]
+        self.assertEqual(evidence, [])
+
     def test_data_driven_profile_pattern_changes_decision_only_when_profile_and_evidence_approved(self):
         source = Source(name="B2B research", url="https://example.test/b2b")
         item = KnowledgeItem(title="Buyer group research", normalized_title="buyer group research", knowledge_type="curated",
             category="layout", summary="B2B buying groups include product users and business decision makers with different content needs.",
             details="Scope and limitations are recorded for this synthetic test fixture.", evidence_classification="research_finding",
-            review_status="approved", source=source)
+            review_status="approved", source=source, source_locator="Section 1")
         item.facets.extend([
             KnowledgeFacet(facet_type="industry", value="b2b_technology", normalized_value="b2b_technology"),
             KnowledgeFacet(facet_type="business_model", value="enterprise_sales", normalized_value="enterprise_sales"),
@@ -143,7 +164,7 @@ class EvidenceCurationTests(unittest.TestCase):
             item = KnowledgeItem(title=title, normalized_title=title.casefold(), knowledge_type="curated",
                 category="layout", summary=f"{topic_terms} supports this industry pattern for its intended audience.",
                 details="Synthetic test fixture only; not research evidence.", evidence_classification="research_finding",
-                review_status="approved", source=source)
+                review_status="approved", source=source, source_locator="Synthetic fixture section")
             item.facets.append(KnowledgeFacet(facet_type="industry", value=category, normalized_value=category))
             if model_facet:
                 item.facets.append(KnowledgeFacet(facet_type="business_model", value=model_facet, normalized_value=model_facet))
@@ -188,6 +209,19 @@ class EvidenceCurationTests(unittest.TestCase):
         self.assertTrue(all(row.review_status == "pending_review" and row.source_id and row.evidence_classification for row in records))
         self.assertTrue(all(row.source_locator for row in records))
         self.assertTrue(all(self.db.get(Source, row.source_id).license is None for row in records))
+        all_seeded = self.db.scalars(select(KnowledgeItem).where(KnowledgeItem.source_id.is_not(None))).all()
+        self.assertEqual(len(all_seeded), 31)
+        self.assertTrue(all(row.review_status == "pending_review" for row in all_seeded))
+        contrast = self.db.scalar(select(KnowledgeItem).where(
+            KnowledgeItem.title == "Text contrast thresholds distinguish normal and large text"))
+        review_knowledge(contrast.id, ReviewDecision(status="approved", note="Verified criterion and scope",
+            source_inspected=True, claim_supported=True, classification_appropriate=True, limitations_accurate=True),
+            self.db, "synthetic-test-reviewer")
+        retrieved = retrieve_evidence(self.db, ["contrast normal large text"], limit_per_query=10)["items"]
+        matched = next(row for row in retrieved if row["knowledge_item_id"] == contrast.id)
+        self.assertEqual(matched["source_locator"], "Success Criterion 1.4.3 Contrast (Minimum); exceptions")
+        self.assertEqual(matched["source"]["url"], "https://www.w3.org/TR/WCAG22/")
+        self.assertEqual(matched["review_status"], "approved")
         profiles = self.db.scalars(select(IndustryProfile).where(IndustryProfile.slug.in_(["technology-saas", "consumer-ecommerce", "healthcare"]))).all()
         self.assertEqual(len(profiles), 3)
         self.assertTrue(all(row.review_status == "pending_review" for row in profiles))

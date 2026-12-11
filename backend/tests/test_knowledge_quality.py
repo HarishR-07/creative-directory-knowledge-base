@@ -34,7 +34,8 @@ class KnowledgeQualityTests(unittest.TestCase):
         approved = KnowledgeItem(title="Healthcare typography guidance", normalized_title="healthcare typography guidance",
                                  knowledge_type="curated", category="typography",
                                  summary="Typography guidance improves readable healthcare instructions and patient-facing labels for diverse users.",
-                                 evidence_classification="research_finding", review_status="approved", source=complete)
+                                 evidence_classification="research_finding", review_status="approved", source=complete,
+                                 source_locator="Study section")
         untraceable = KnowledgeItem(title="Accessibility patterns", normalized_title="accessibility patterns",
                                     knowledge_type="curated", category="accessibility",
                                     summary="Accessibility guidance for keyboard use, screen reader labels and clear focus states.",
@@ -133,7 +134,8 @@ class KnowledgeQualityTests(unittest.TestCase):
     def test_relevance_gate_uses_category_topic_and_facets_not_keyword_score_alone(self):
         intended = {"knowledge_item_id": "good", "title": "Hospitality booking navigation", "category": "ux",
                     "summary": "Navigation and user experience guidance for booking steps.", "evidence_classification": "research_finding", "review_status": "approved",
-                    "rank_score": 0.01, "facets": {"industry": ["hospitality"]}, "source": None}
+                    "rank_score": 0.01, "facets": {"industry": ["hospitality"]}, "source": {"url": "https://example.test/guide"},
+                    "source_locator": "Section 2"}
         lexical_decoy = {**intended, "knowledge_item_id": "wrong-industry", "rank_score": 0.99,
                          "facets": {"industry": ["healthcare"]}}
         wrong_category = {**intended, "knowledge_item_id": "wrong-category", "category": "color", "rank_score": 0.98}
@@ -144,6 +146,16 @@ class KnowledgeQualityTests(unittest.TestCase):
         self.assertEqual({row["reason"] for row in rejected}, {"industry_facet_mismatch", "decision_knowledge_category_mismatch", "review_status_not_approved"})
         self.assertEqual(selected[0]["relevance"]["relationship"], "directly_relevant_design_guidance")
 
+    def test_relevance_gate_requires_item_level_source_traceability(self):
+        item = {"title": "Responsive booking navigation", "category": "ux", "summary": "Navigation guidance for booking steps and responsive controls.",
+                "review_status": "approved", "evidence_classification": "research_finding", "facets": {},
+                "source": {"url": "https://example.test/guide"}, "source_locator": "Section 3"}
+        arguments = {"decision_category": "ux", "topic_terms": "booking navigation responsive"}
+        self.assertTrue(assess_evidence_relevance(item, **arguments)["eligible"])
+        self.assertEqual(assess_evidence_relevance({**item, "source": None}, **arguments)["rejection_reason"], "traceable_source_missing")
+        self.assertEqual(assess_evidence_relevance({**item, "source": {"url": "javascript:alert(1)"}}, **arguments)["rejection_reason"], "traceable_source_missing")
+        self.assertEqual(assess_evidence_relevance({**item, "source_locator": None}, **arguments)["rejection_reason"], "source_locator_missing")
+
     def test_database_retrieval_admits_only_approved_records(self):
         statuses = ("approved", "draft", "pending_review", "rejected", "archived")
         source = Source(name="Retrieval source", url="https://example.test/retrieval")
@@ -151,7 +163,8 @@ class KnowledgeQualityTests(unittest.TestCase):
             KnowledgeItem(title=f"Keyboard guidance {status}", normalized_title=f"keyboard guidance {status}",
                           knowledge_type="curated", category="accessibility",
                           summary="Keyboard accessibility guidance for focus and readable interface controls.",
-                          evidence_classification="research_finding", review_status=status, source=source)
+                          evidence_classification="research_finding", review_status=status, source=source,
+                          source_locator="Synthetic retrieval fixture")
             for status in statuses
         ])
         self.db.commit()
@@ -162,11 +175,12 @@ class KnowledgeQualityTests(unittest.TestCase):
     def test_general_relevant_knowledge_is_labeled_without_inventing_brand_support(self):
         item = {"knowledge_item_id": "general", "title": "Responsive service navigation", "category": "layout",
                 "summary": "Navigation and information architecture for clear service pages.", "review_status": "approved",
-                "evidence_classification": "design_pattern", "facets": {}, "source": None}
+                "evidence_classification": "design_pattern", "facets": {}, "source": {"url": "https://example.test/guide"},
+                "source_locator": "Section 1"}
         assessment = assess_evidence_relevance(item, decision_category="layout", topic_terms="layout navigation information architecture", industry="Healthcare")
         self.assertTrue(assessment["eligible"])
         self.assertEqual(assessment["relationship"], "general_design_knowledge")
-        self.assertTrue(any("No source metadata" in note for note in assessment["limitations"]))
+        self.assertTrue(any("Source provenance metadata is incomplete" in note for note in assessment["limitations"]))
         self.assertTrue(any("do not establish" in note for note in assessment["limitations"]))
 
     def test_synthetic_retrieval_evaluation_covers_ten_contexts_deterministically(self):
