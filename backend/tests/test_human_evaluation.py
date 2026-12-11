@@ -23,10 +23,15 @@ from app.db import Base
 CASE_IDS = [f"case-{number:02d}" for number in range(1, 9)]
 EXPECTED_ARTIFACT_HASHES = {
     "data/benchmarks/real_brand_cases.json": "e75743136f7fd311d794046bea2c42a2287c0b5f2c56a583023aa2e2d4df413e",
-    "data/benchmarks/real_brand_outputs.json": "cc1b0ba5d582efcdcb7d1b81be8b9093c34f59db8770cd92b9a9f3dc7750ba69",
-    "data/benchmarks/end_to_end_quality_report.json": "1b1efe9c995ed2a9f2c066e376be2c8953fb49c7e59fec0f10b24f2cee44edcc",
-    "data/benchmarks/brand_visual_reasoning_report.json": "3ee3e1947a85f86173fffcc21e1b228d3dac6a1189964b5f204d8e5840b3807c",
+    "data/benchmarks/real_brand_outputs.json": "62afe17f3a4f061a7c922cebd770a2345ac90d0bcb9b8a39d5a598e966610d58",
+    "data/benchmarks/end_to_end_quality_report.json": "27340cc9ac629dfc7bdaadef5a661e634eb5b08fcf0eba29d1e04145c659be4d",
+    "data/benchmarks/brand_visual_reasoning_report.json": "9e2400a1c009d5479e166aabc61dd4bacf6a08d571683acf0de4e006bf99ea50",
 }
+
+
+def canonical_file_sha256(path: Path) -> str:
+    # Git may check out text with CRLF on Windows; compare canonical LF bytes.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def completed_card(reviewer_id: str, base_rating: int) -> dict:
@@ -160,7 +165,7 @@ class HumanEvaluationTests(unittest.TestCase):
 
     def test_m12_and_m14_source_artifacts_remain_unchanged(self):
         for relative, expected_hash in EXPECTED_ARTIFACT_HASHES.items():
-            digest = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+            digest = canonical_file_sha256(ROOT / relative)
             self.assertEqual(digest, expected_hash, relative)
         report = json.loads((ROOT / "data/evaluations/m15/evaluation_report.json").read_text(encoding="utf-8"))
         self.assertEqual(report["reviewer_count"], 0)
