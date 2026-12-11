@@ -1,0 +1,909 @@
+{
+  "schema_version": "m15_human_scorecard.v1",
+  "submission_status": "pending",
+  "reviewer_id": null,
+  "cases": {
+    "case-01": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-02": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-03": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-04": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-05": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-06": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-07": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    },
+    "case-08": {
+      "candidates": {
+        "A": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        },
+        "B": {
+          "ratings": {
+            "brand_relevance": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_distinctiveness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "visual_coherence": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "information_architecture": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "conversion_journey": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "trust_credibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "accessibility": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "evidence_justification": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "implementation_usefulness": {
+              "rating": null,
+              "reasoning": ""
+            },
+            "overall_quality": {
+              "rating": null,
+              "reasoning": ""
+            }
+          },
+          "strengths": "",
+          "weaknesses": "",
+          "major_design_problems": ""
+        }
+      },
+      "pairwise_preference": null,
+      "pairwise_reasoning": ""
+    }
+  },
+  "contrastive_pairs": {
+    "group_1": {
+      "case_ids": [
+        "case-01",
+        "case-02"
+      ],
+      "dimensions": {
+        "positioning": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "audience": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "conversion_goals": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "creative_direction": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "homepage_architecture": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "section_selection": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "interaction_patterns": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "visual_identity": {
+          "judgment": null,
+          "reasoning": ""
+        }
+      },
+      "fit_by_candidate": {
+        "A": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "B": {
+          "judgment": null,
+          "reasoning": ""
+        }
+      }
+    },
+    "group_2": {
+      "case_ids": [
+        "case-05",
+        "case-06"
+      ],
+      "dimensions": {
+        "positioning": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "audience": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "conversion_goals": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "creative_direction": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "homepage_architecture": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "section_selection": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "interaction_patterns": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "visual_identity": {
+          "judgment": null,
+          "reasoning": ""
+        }
+      },
+      "fit_by_candidate": {
+        "A": {
+          "judgment": null,
+          "reasoning": ""
+        },
+        "B": {
+          "judgment": null,
+          "reasoning": ""
+        }
+      }
+    }
+  }
+}

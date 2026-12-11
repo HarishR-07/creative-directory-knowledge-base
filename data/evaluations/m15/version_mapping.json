@@ -1,0 +1,94 @@
+{
+  "mapping_version": "m15_ab_mapping.v1",
+  "seed": 1515,
+  "version_roles": {
+    "M12_baseline": "data/benchmarks/end_to_end_quality_report.json",
+    "M14_improved": "reproduced at the recorded engine commit and verified against data/benchmarks/brand_visual_reasoning_report.json"
+  },
+  "case_ids": {
+    "case-01": "linear",
+    "case-02": "atlassian-jira",
+    "case-03": "stripe",
+    "case-04": "shopify",
+    "case-05": "duolingo",
+    "case-06": "coursera",
+    "case-07": "airbnb",
+    "case-08": "marriott"
+  },
+  "case_order": [
+    "case-05",
+    "case-02",
+    "case-03",
+    "case-07",
+    "case-01",
+    "case-08",
+    "case-04",
+    "case-06"
+  ],
+  "assignments": {
+    "case-01": {
+      "A": "M12_baseline",
+      "B": "M14_improved",
+      "presentation_order": [
+        "B",
+        "A"
+      ]
+    },
+    "case-02": {
+      "A": "M12_baseline",
+      "B": "M14_improved",
+      "presentation_order": [
+        "A",
+        "B"
+      ]
+    },
+    "case-05": {
+      "A": "M14_improved",
+      "B": "M12_baseline",
+      "presentation_order": [
+        "A",
+        "B"
+      ]
+    },
+    "case-06": {
+      "A": "M14_improved",
+      "B": "M12_baseline",
+      "presentation_order": [
+        "B",
+        "A"
+      ]
+    },
+    "case-03": {
+      "A": "M14_improved",
+      "B": "M12_baseline",
+      "presentation_order": [
+        "B",
+        "A"
+      ]
+    },
+    "case-04": {
+      "A": "M12_baseline",
+      "B": "M14_improved",
+      "presentation_order": [
+        "A",
+        "B"
+      ]
+    },
+    "case-07": {
+      "A": "M12_baseline",
+      "B": "M14_improved",
+      "presentation_order": [
+        "A",
+        "B"
+      ]
+    },
+    "case-08": {
+      "A": "M14_improved",
+      "B": "M12_baseline",
+      "presentation_order": [
+        "B",
+        "A"
+      ]
+    }
+  }
+}

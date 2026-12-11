@@ -1,0 +1,4719 @@
+{
+  "report_version": "m15_human_evaluation_report.v1",
+  "status": "HUMAN EVALUATION PREPARED — REVIEWER PARTICIPATION PENDING",
+  "reviewer_count": 0,
+  "reviewer_ids": [],
+  "scores_by_criterion_and_system": {
+    "brand_relevance": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "visual_distinctiveness": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "visual_coherence": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "information_architecture": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "conversion_journey": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "trust_credibility": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "accessibility": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "evidence_justification": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "implementation_usefulness": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    },
+    "overall_quality": {
+      "M12_baseline": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      },
+      "M14_improved": {
+        "n_ratings": 0,
+        "mean": null,
+        "median": null,
+        "distribution_1_to_5": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "n_na": 0,
+        "n_missing": 0
+      }
+    }
+  },
+  "per_case": {
+    "case-01": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-02": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-03": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-04": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-05": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-06": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-07": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-08": {
+      "by_system": {
+        "M12_baseline": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        },
+        "M14_improved": {
+          "brand_relevance": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_distinctiveness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "visual_coherence": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "information_architecture": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "conversion_journey": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "trust_credibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "accessibility": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "evidence_justification": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "implementation_usefulness": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          },
+          "overall_quality": {
+            "n_ratings": 0,
+            "mean": null,
+            "median": null,
+            "distribution_1_to_5": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "n_na": 0,
+            "n_missing": 0,
+            "agreement": {
+              "status": "insufficient_responses",
+              "reviewer_pairs": 0,
+              "exact_agreement_pairs": 0,
+              "within_one_point_pairs": 0,
+              "range": null
+            }
+          }
+        }
+      },
+      "paired_m14_minus_m12": {
+        "brand_relevance": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_distinctiveness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "visual_coherence": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "information_architecture": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "conversion_journey": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "trust_credibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "accessibility": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "evidence_justification": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "implementation_usefulness": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        },
+        "overall_quality": {
+          "n_complete_pairs": 0,
+          "mean_difference": null,
+          "median_difference": null
+        }
+      },
+      "pairwise_preference_counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "pairwise_missing": 0,
+      "pairwise_agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    }
+  },
+  "pairwise_preference_counts_by_case": {
+    "case-01": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-02": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-03": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-04": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-05": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-06": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-07": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    },
+    "case-08": {
+      "counts": {
+        "A": 0,
+        "B": 0,
+        "Tie": 0,
+        "Cannot Judge": 0
+      },
+      "missing": 0,
+      "agreement": {
+        "status": "insufficient_responses",
+        "n_observed": 0,
+        "n_missing": 0,
+        "n_distinct_choices": 0
+      }
+    }
+  },
+  "pairwise_preference_counts_by_system": {
+    "M12_baseline": 0,
+    "M14_improved": 0
+  },
+  "contrastive_pairs": {
+    "group_1": {
+      "case_ids": [
+        "case-01",
+        "case-02"
+      ],
+      "dimensions": {
+        "positioning": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "audience": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "conversion_goals": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "creative_direction": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "homepage_architecture": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "section_selection": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "interaction_patterns": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "visual_identity": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        }
+      },
+      "fit_by_candidate": {
+        "A": {
+          "system": "M12_baseline",
+          "counts": {
+            "case-01": 0,
+            "case-02": 0,
+            "both": 0,
+            "neither": 0,
+            "cannot_judge": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "B": {
+          "system": "M14_improved",
+          "counts": {
+            "case-01": 0,
+            "case-02": 0,
+            "both": 0,
+            "neither": 0,
+            "cannot_judge": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        }
+      }
+    },
+    "group_2": {
+      "case_ids": [
+        "case-05",
+        "case-06"
+      ],
+      "dimensions": {
+        "positioning": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "audience": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "conversion_goals": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "creative_direction": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "homepage_architecture": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "section_selection": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "interaction_patterns": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "visual_identity": {
+          "counts": {
+            "different": 0,
+            "same": 0,
+            "unclear": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        }
+      },
+      "fit_by_candidate": {
+        "A": {
+          "system": "M14_improved",
+          "counts": {
+            "case-05": 0,
+            "case-06": 0,
+            "both": 0,
+            "neither": 0,
+            "cannot_judge": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        },
+        "B": {
+          "system": "M12_baseline",
+          "counts": {
+            "case-05": 0,
+            "case-06": 0,
+            "both": 0,
+            "neither": 0,
+            "cannot_judge": 0,
+            "missing": 0
+          },
+          "agreement": {
+            "status": "insufficient_responses",
+            "n_observed": 0,
+            "n_missing": 0,
+            "n_distinct_choices": 0
+          },
+          "written_feedback": []
+        }
+      }
+    }
+  },
+  "written_feedback": [],
+  "warnings": [
+    "No reviewer submissions received; human evaluation is pending.",
+    "Small reviewer samples are descriptive only; no statistical significance is calculated."
+  ]
+}
