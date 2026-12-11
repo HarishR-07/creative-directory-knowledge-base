@@ -218,6 +218,8 @@ class DesignSystemDecision(BaseModel):
     source_attributes: list[str] = Field(default_factory=list)
     evidence_ids: list[str] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
+    constraints_considered: list[str] = Field(default_factory=list)
+    alternatives_considered: list[str] = Field(default_factory=list)
 
 
 class DesignSystemColorToken(BaseModel):
@@ -266,6 +268,7 @@ class DesignSystem(BaseModel):
     schema_version: Literal["design_system.v1"] = "design_system.v1"
     strategy_signals: dict[str, StrategySignal]
     strategy_unknowns: list[str]
+    visual_unknowns: list[str]
     color_tokens: list[DesignSystemColorToken]
     typography_roles: list[DesignSystemTypographyRole]
     layout_tokens: dict

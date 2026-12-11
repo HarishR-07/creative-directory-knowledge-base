@@ -7,6 +7,73 @@ from app.creative_engine.strategy import StrategySignal, WebsiteStrategy
 
 
 class DesignSystemTests(unittest.TestCase):
+    def _build(self, brand_data, model_signal="SaaS subscription", audience_signal="one stated audience"):
+        def signal(value, source_attributes=None):
+            return StrategySignal(value=value, origin="system_inference", confidence="low", source_attributes=source_attributes or [], rationale="Deterministic test signal.")
+
+        strategy = WebsiteStrategy(
+            business_model=signal(model_signal, ["brand.business_model"]),
+            audience_emphasis=signal(audience_signal, ["brand.target_audience"]),
+            journey=signal("direct trial, enrollment, or purchase"),
+            primary_conversion=signal("Start a trial", ["brand.desired_user_action"]),
+            proof_need=signal("verified proof"), content_need=signal("long-form reading"),
+            product_complexity=signal("low complexity"), trust_requirement=signal("scope clarity"), unknowns=[],
+        )
+        direction = SimpleNamespace(
+            colour_strategy="Use supplied colors", typography_strategy="Readable hierarchy",
+            imagery_approach="Use verified assets", ux_interaction_philosophy="Keep controls clear",
+            motion_recommendations=[],
+        )
+        return build_design_system(BrandBrief.model_validate(brand_data), strategy, direction, [])
+
+    def test_explicit_style_cues_change_supported_visual_roles(self):
+        editorial = self._build({"name": "A", "business_description": "Research reports", "brand_personality": ["editorial", "crafted", "warm"]})
+        playful = self._build({"name": "B", "business_description": "Learning games", "brand_personality": ["playful"]})
+
+        self.assertEqual(editorial.color_tokens[-1].origin, "system_inference")
+        self.assertEqual(editorial.typography_roles[0].family, "Georgia")
+        self.assertEqual(editorial.typography_roles[1].line_height, 1.65)
+        self.assertEqual(playful.color_tokens[-1].value, "#60459A")
+        self.assertEqual(playful.typography_roles[0].family, "system-ui")
+        self.assertNotEqual(editorial.color_tokens[-1].value, playful.color_tokens[-1].value)
+
+    def test_supplied_color_is_preserved_and_low_contrast_is_flagged(self):
+        design = self._build({"name": "A", "business_description": "A service", "existing_visual_identity": {"colors": ["#FFFF00"]}})
+        self.assertEqual(design.color_tokens[-1].value, "#FFFF00")
+        self.assertEqual(design.color_tokens[-1].origin, "user_provided")
+        self.assertEqual(len(design.validation["text_contrast_failures"]), 1)
+
+    def test_pending_knowledge_cannot_appear_as_design_evidence(self):
+        def signal(value):
+            return StrategySignal(value=value, origin="system_inference", confidence="low", source_attributes=[], rationale="Test.")
+        strategy = WebsiteStrategy(**{name: signal(value) for name, value in {
+            "business_model": "model", "audience_emphasis": "audience", "journey": "journey",
+            "primary_conversion": "action", "proof_need": "proof", "content_need": "content",
+            "product_complexity": "simple", "trust_requirement": "trust",
+        }.items()}, unknowns=[])
+        direction = SimpleNamespace(colour_strategy="", typography_strategy="", imagery_approach="", ux_interaction_philosophy="", motion_recommendations=[])
+        pending = SimpleNamespace(category="color", evidence_id="pending-color", relationship="directly_relevant_design_guidance", review_status="pending")
+        design = build_design_system(BrandBrief(name="A", business_description="A service"), strategy, direction, [pending])
+        self.assertNotIn("pending-color", design.validation["evidence_ids"])
+        self.assertEqual(design.color_tokens[-1].evidence_ids, [])
+        self.assertTrue(design.decisions["interaction"].constraints_considered)
+
+    def test_sparse_identity_stays_provisional_and_exposes_unknowns(self):
+        design = self._build({"name": "A", "business_description": "A service"})
+        self.assertEqual(design.color_tokens[-1].origin, "provisional")
+        self.assertEqual(design.decisions["color"].confidence, "unknown")
+        self.assertIn("visual_personality_and_color_direction", design.visual_unknowns)
+        self.assertTrue(design.decisions["color"].alternatives_considered)
+
+    def test_audience_and_business_model_shape_components_not_visual_identity(self):
+        one = self._build({"name": "A", "business_description": "A service", "business_model": "Subscription", "target_audience": ["Individual users"]})
+        other = self._build({"name": "B", "business_description": "A service", "business_model": "Appointment", "target_audience": ["Customers", "Partners"]}, "appointment service", "multiple audiences")
+        self.assertIn("product evaluation", next(item.selection for item in one.component_patterns if item.pattern == "conversion_flow"))
+        self.assertIn("service fit", next(item.selection for item in other.component_patterns if item.pattern == "conversion_flow"))
+        self.assertEqual(next(item.selection for item in other.component_patterns if item.pattern == "content_path"), "role-based routes")
+        self.assertEqual(one.color_tokens[-1].value, "#315B68")
+        self.assertEqual(one.color_tokens[-1].value, other.color_tokens[-1].value)
+
     def test_strategy_signals_and_unknowns_are_preserved(self):
         def signal(value, origin="unknown", confidence="unknown", source_attributes=None):
             return StrategySignal(
