@@ -1,5 +1,7 @@
 # Real-world brand benchmark
 
+The full current-pipeline evaluation, automated results, limitations, and reproduction commands are documented in [END_TO_END_CREATIVE_QUALITY_BENCHMARK.md](END_TO_END_CREATIVE_QUALITY_BENCHMARK.md). Its reproducible report is `data/benchmarks/end_to_end_quality_report.json`. The original case inputs and Milestone 9B review materials remain preserved.
+
 ## Purpose and method
 
 This benchmark checks whether the existing deterministic engine translates verified business context into differentiated website plans. It is not a design-quality certification, usability study, or production test. The benchmark has eight real businesses across four adjacent domains, including two contrastive pairs: Linear/Jira (team software) and Duolingo/Coursera (education technology). Cases are represented using short factual summaries rather than copied page text.

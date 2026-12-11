@@ -116,7 +116,16 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
         "color": DesignSystemDecision(recommendation="Use semantic color tokens and test actual foreground/background states.", rationale=accent_reason, origin=accent_origin, confidence="high" if supplied else "low", source_attributes=["existing_visual_identity.colors"] if supplied else [], evidence_ids=evidence_by_category.get("color", []), assumptions=[] if supplied else ["Provisional accent hue derived from the selected direction's stated color language."]),
         "typography": DesignSystemDecision(recommendation="Start with a system sans-serif stack and responsive role scale.", rationale=f"The selected direction calls for: {direction.typography_strategy}", origin="system_inference", confidence="medium", source_attributes=["selected_direction.typography_strategy"], evidence_ids=evidence_for("typography")),
         "layout": DesignSystemDecision(recommendation=layout["density"], rationale=f"Content density follows the strategy's product complexity signal: {product_complexity}.", origin="system_inference", confidence="medium", source_attributes=attrs["product_complexity"], evidence_ids=evidence_for("layout")),
-        "components": DesignSystemDecision(recommendation="Choose component patterns from audience routes, conversion, proof need and complexity.", rationale=f"Conversion: {strategy.primary_conversion.value}; audience: {strategy.audience_emphasis.value}; content: {strategy.content_need.value}.", origin="system_inference", confidence="medium", source_attributes=sorted({key for values in attrs.values() for key in values}), evidence_ids=evidence_for("ux", "component")),
+        "components": DesignSystemDecision(
+            recommendation=(
+                f"Use {'role-based routes' if multi_audience else 'one audience path'}; "
+                f"make '{strategy.primary_conversion.value}' the primary action; "
+                f"show '{strategy.proof_need.value}' only when owner-verified."
+            ),
+            rationale=f"Audience: {strategy.audience_emphasis.value}; journey: {strategy.journey.value}; content: {strategy.content_need.value}.",
+            origin="system_inference", confidence="medium",
+            source_attributes=sorted({key for values in attrs.values() for key in values}),
+            evidence_ids=evidence_for("ux", "component")),
         "interaction": DesignSystemDecision(recommendation=interactions[-1]["behavior"], rationale=f"Interaction restraint follows the selected direction and stated restrictions. {direction.ux_interaction_philosophy}", origin="system_inference", confidence="medium", source_attributes=["selected_direction.ux_interaction_philosophy", "brand.restrictions"], evidence_ids=evidence_for("motion", "accessibility")),
         "visual_assets": DesignSystemDecision(recommendation="Use verified brand assets or clearly marked illustrative assets; do not imply customers, outcomes or product capabilities.", rationale=f"Asset treatment follows the selected direction: {direction.imagery_approach}", origin="system_inference", confidence="medium", source_attributes=["selected_direction.imagery_approach"], evidence_ids=evidence_for("imagery", "visual")),
     }

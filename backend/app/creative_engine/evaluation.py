@@ -5,6 +5,7 @@ from app.creative_engine.evidence import rank_relevant_evidence
 from app.creative_engine.blueprint import build_website_blueprint
 from app.creative_engine.schemas import WebsiteBlueprintRequest
 from app.creative_engine.strategy import derive_website_strategy
+from itertools import combinations
 
 
 FICTIONAL_CASES = [
@@ -170,7 +171,7 @@ def evaluate_industry_blueprints(db) -> dict:
 
 
 def evaluate_real_brand_strategies(db) -> dict:
-    """Run the committed eight-case benchmark and report structural contrasts, not quality scores."""
+    """Run the complete deterministic pipeline and report invariant/contrast checks, not quality scores."""
     cases_path = Path(__file__).resolve().parents[3] / "data" / "benchmarks" / "real_brand_cases.json"
     cases = json.loads(cases_path.read_text(encoding="utf-8"))["cases"]
     records = {}
@@ -180,13 +181,62 @@ def evaluate_real_brand_strategies(db) -> dict:
                  "products_services": case["products_services"], "target_audience": case["audience"],
                  "market_positioning": case["positioning"], "differentiators": case["differentiators"],
                  "objectives": case["objectives"], "desired_action": case["action"]}
-        profile = understand_brand(CreativeBriefRequest.model_validate({"brand": brand}), db)
+        brief = CreativeBriefRequest.model_validate({"brand": brand})
+        profile = understand_brand(brief, db)
+        strategy = derive_website_strategy(profile)
         directions = generate_creative_directions(profile, db)
-        direction = directions.directions[0]
-        blueprint = build_website_blueprint(WebsiteBlueprintRequest.model_validate(
-            {"brand": brand, "selected_direction_id": direction.direction_id}), db).blueprint
+        selected_id = directions.comparison.recommended_direction_id or directions.directions[0].direction_id
+        blueprint_response = build_website_blueprint(WebsiteBlueprintRequest(
+            brand=brief.brand, brand_profile=profile, available_directions=directions.directions,
+            selected_direction_id=selected_id), db)
+        direction = blueprint_response.selected_direction
+        blueprint = blueprint_response.blueprint
+        design_system = blueprint.design_system
+        evidence_ids = {item.evidence_id for item in blueprint_response.evidence}
+        direction_evidence_ids = {evidence_id for item in directions.directions for decision in item.decisions for evidence_id in decision.evidence_ids}
+        blueprint_evidence_ids = {evidence_id for decision in blueprint.decisions for evidence_id in decision.evidence_ids}
+        blueprint_evidence_ids.update(evidence_id for page in blueprint.pages for section in page.sections for evidence_id in section.evidence_ids)
+        blueprint_evidence_ids.update(evidence_id for decision in design_system.decisions.values() for evidence_id in decision.evidence_ids)
+        blueprint_evidence_ids.update(evidence_id for token in design_system.color_tokens for evidence_id in token.evidence_ids)
+        blueprint_evidence_ids.update(design_system.validation.get("evidence_ids", []))
+        token_roles = [token.role for token in design_system.color_tokens]
+        page_slugs = [page.slug for page in blueprint.pages]
+        sections_are_actionable = all(section.purpose and section.key_message and section.rationale for page in blueprint.pages for section in page.sections)
+        strategy_signals = strategy.model_dump(exclude={"unknowns"})
+        checks = {
+            "profile_has_user_supplied_audience": any(attribute.attribute == "target_audience" and attribute.value == case["audience"] and attribute.provenance == "user_provided" for attribute in profile.attributes),
+            "profile_retains_unknowns": bool(profile.missing_information) and any(attribute.provenance == "unknown" and attribute.value is None for attribute in profile.attributes),
+            "strategy_has_typed_signals": bool(strategy_signals) and all(signal["value"] and signal["origin"] in {"user_provided", "system_inference", "unknown"} for signal in strategy_signals.values()),
+            "multiple_directions_available": len(directions.directions) >= 2 and len({item.direction_id for item in directions.directions}) == len(directions.directions),
+            "selected_direction_propagated": direction.direction_id == selected_id and blueprint.visual_strategy.get("selected_direction_id") == selected_id,
+            "pages_have_unique_slugs": len(page_slugs) == len(set(page_slugs)) and bool(page_slugs),
+            "sections_have_purpose_and_rationale": sections_are_actionable,
+            "evidence_references_resolve": direction_evidence_ids | blueprint_evidence_ids <= evidence_ids,
+            "knowledge_supported_blueprint_decisions_have_evidence": all(decision.evidence_ids for decision in blueprint.decisions if decision.origin == "knowledge_supported"),
+            "design_system_has_color_and_type_tokens": bool(design_system.color_tokens) and bool(design_system.typography_roles),
+            "color_tokens_have_unique_roles_and_valid_values": len(token_roles) == len(set(token_roles)) and all(len(token.value) == 7 and token.value.startswith("#") for token in design_system.color_tokens),
+            "typography_tokens_have_usable_sizes": all(item.size_px.get("mobile", 0) > 0 and item.size_px.get("desktop", 0) > 0 and item.line_height > 0 for item in design_system.typography_roles),
+            "design_system_strategy_matches_profile_strategy": all(name in strategy_signals and signal.value == strategy_signals[name]["value"] for name, signal in design_system.strategy_signals.items()),
+            "design_system_decisions_have_rationales": bool(design_system.decisions) and all(item.rationale and item.recommendation and item.origin for item in design_system.decisions.values()),
+            "design_system_decisions_are_traceable_or_assumption_marked": all(item.source_attributes or item.evidence_ids or item.assumptions for item in design_system.decisions.values()),
+            "strategy_and_design_system_unknowns_match": strategy.unknowns == design_system.strategy_unknowns,
+            "source_metadata_is_attached_to_case": bool(case["sources"]) and bool(case["facts_status"]),
+        }
         records[case["id"]] = {
-            "strategy": derive_website_strategy(profile).model_dump(mode="json"),
+            "source_urls": case["sources"],
+            "facts_status": case["facts_status"],
+            "input": brief.model_dump(mode="json"),
+            "profile": profile.model_dump(mode="json"),
+            "strategy": strategy.model_dump(mode="json"),
+            "directions": directions.model_dump(mode="json"),
+            "selected_direction": direction.model_dump(mode="json"),
+            "evidence": [item.model_dump(mode="json") for item in blueprint_response.evidence],
+            "unknowns": profile.missing_information + design_system.strategy_unknowns,
+            "assumptions": profile.assumptions + [assumption for item in directions.directions for assumption in item.assumptions] + [assumption for item in blueprint.decisions for assumption in item.assumptions],
+            "blueprint": blueprint.model_dump(mode="json"),
+            "design_system": design_system.model_dump(mode="json"),
+            "checks": checks,
+            "passed": all(checks.values()),
             "direction": {"name": direction.name, "concept": direction.core_concept,
                           "layout": direction.layout_principles, "journey": direction.ux_interaction_philosophy},
             "pages": [{"name": page.name, "slug": page.slug,
@@ -219,13 +269,38 @@ def evaluate_real_brand_strategies(db) -> dict:
             "section_selection": [p["sections"] for p in left["pages"]] != [p["sections"] for p in right["pages"]],
             "conversion_strategy": conversion_class(left) != conversion_class(right),
             "interaction_requirements": [p["interactions"] for p in left["pages"]] != [p["interactions"] for p in right["pages"]],
+            "design_system_decisions": (
+                [(item["pattern"], item["selection"]) for item in left["design_system"]["component_patterns"]],
+                left["design_system"]["layout_tokens"]["density"],
+                left["design_system"]["decisions"]["components"]["recommendation"],
+            ) != (
+                [(item["pattern"], item["selection"]) for item in right["design_system"]["component_patterns"]],
+                right["design_system"]["layout_tokens"]["density"],
+                right["design_system"]["decisions"]["components"]["recommendation"],
+            ),
         }
         structural = sum(dimensions[key] for key in ("homepage_architecture", "page_selection", "section_selection", "conversion_strategy", "interaction_requirements"))
         contrasts.append({"case_ids": [left_id, right_id], "dimensions": dimensions,
                           "passed": structural >= 2 and sum(dimensions.values()) >= 4})
-    return {"case_count": len(records), "cases": records, "contrasts": contrasts,
-            "limitations": ["Compares deterministic structure and explicit strategy signals only; it is not a human creative-quality rating.",
-                            "Heuristic classifications are planning inferences from the committed briefs, not validated customer research."]}
+    pairwise_diagnostics = []
+    for left_id, right_id in combinations(records, 2):
+        left, right = records[left_id], records[right_id]
+        pairwise_diagnostics.append({
+            "case_ids": [left_id, right_id],
+            "same_business_model_signal": left["strategy"]["business_model"]["value"] == right["strategy"]["business_model"]["value"],
+            "same_audience_signal": left["strategy"]["audience_emphasis"]["value"] == right["strategy"]["audience_emphasis"]["value"],
+            "same_conversion_signal": left["strategy"]["primary_conversion"]["value"] == right["strategy"]["primary_conversion"]["value"],
+            "same_page_architecture": [(page["slug"], page["sections"]) for page in left["pages"]] == [(page["slug"], page["sections"]) for page in right["pages"]],
+            "same_homepage_hierarchy": left["pages"][0]["sections"] == right["pages"][0]["sections"],
+            "same_component_selections": [(item["pattern"], item["selection"]) for item in left["design_system"]["component_patterns"]] == [(item["pattern"], item["selection"]) for item in right["design_system"]["component_patterns"]],
+        })
+    return {"case_count": len(records), "passed_cases": sum(bool(item["passed"]) for item in records.values()),
+            "failed_cases": [case_id for case_id, item in records.items() if not item["passed"]],
+            "cases": records, "contrasts": contrasts, "pairwise_diagnostics": pairwise_diagnostics,
+            "human_evaluation": "pending_independent_review",
+            "limitations": ["Automated checks validate schema structure, provenance labels, reference integrity and deterministic rule effects; they do not establish aesthetic quality, claim entailment, accessibility conformance, usability, conversion or factual correctness.",
+                            "The eight real-company briefs are compact benchmark inputs. Company source URLs are not loaded as approved evidence; evidence-backed recommendations are not assessed by this run.",
+                            "Heuristic classifications and customer journeys are planning inferences, not validated customer research."]}
 
 
 def evaluate_retrieval_cases() -> dict:

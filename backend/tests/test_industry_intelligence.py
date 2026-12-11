@@ -105,6 +105,20 @@ class IndustryIntelligenceTests(unittest.TestCase):
     def test_real_brand_contrasts_detect_strategy_and_architecture_changes(self):
         report = evaluate_real_brand_strategies(self.db)
         self.assertEqual(report["case_count"], 8)
+        self.assertEqual(report["passed_cases"], 8)
+        self.assertEqual(report["failed_cases"], [])
+        self.assertEqual(report["human_evaluation"], "pending_independent_review")
+        for case_id, case in report["cases"].items():
+            with self.subTest(case=case_id):
+                self.assertTrue(all(case["checks"].values()), case["checks"])
+                self.assertTrue(case["input"])
+                self.assertTrue(case["profile"]["attributes"])
+                self.assertGreaterEqual(len(case["directions"]["directions"]), 2)
+                self.assertEqual(case["blueprint"]["visual_strategy"]["selected_direction_id"],
+                                 case["selected_direction"]["direction_id"])
+                self.assertEqual(case["design_system"]["visual_asset_guidance"]["direction"],
+                                 case["selected_direction"]["imagery_approach"])
+                self.assertTrue(case["unknowns"])
         self.assertEqual([item["case_ids"] for item in report["contrasts"]],
                          [["linear", "atlassian-jira"], ["duolingo", "coursera"]])
         for contrast in report["contrasts"]:
@@ -112,8 +126,24 @@ class IndustryIntelligenceTests(unittest.TestCase):
             self.assertTrue(contrast["dimensions"]["page_selection"])
             self.assertTrue(contrast["dimensions"]["section_selection"])
             self.assertTrue(contrast["dimensions"]["interaction_requirements"])
+            self.assertTrue(contrast["dimensions"]["design_system_decisions"])
         self.assertFalse(report["contrasts"][0]["dimensions"]["conversion_strategy"])
         self.assertTrue(report["contrasts"][1]["dimensions"]["conversion_strategy"])
+
+    def test_real_brand_report_is_repeatable(self):
+        first = evaluate_real_brand_strategies(self.db)
+        second = evaluate_real_brand_strategies(self.db)
+        def projection(report):
+            return {
+                "checks": {key: value["checks"] for key, value in report["cases"].items()},
+                "directions": {key: [item["direction_id"] for item in value["directions"]["directions"]]
+                               for key, value in report["cases"].items()},
+                "pages": {key: [(page["slug"], [section["name"] for section in page["sections"]])
+                                for page in value["blueprint"]["pages"]]
+                          for key, value in report["cases"].items()},
+                "contrasts": report["contrasts"],
+            }
+        self.assertEqual(projection(first), projection(second))
 
     def test_counterfactual_strategy_sensitivity(self):
         def strategy(**changes):
@@ -159,6 +189,26 @@ class IndustryIntelligenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hierarchy does not match"):
             _validate_blueprint(changed, set(), response.selected_direction.direction_id,
                                 response.selected_direction)
+
+    def test_selected_direction_changes_design_system_guidance(self):
+        brand = {"name": "Learning platform", "industry": "Education",
+                 "business_model": "Subscription", "business_description": "Online learning for working professionals",
+                 "target_audience": ["Working professionals"], "objectives": ["Enroll in a course"],
+                 "desired_action": "Enroll in a course"}
+        profile = understand_brand(CreativeBriefRequest.model_validate({"brand": brand}), self.db)
+        directions = generate_creative_directions(profile, self.db)
+        self.assertNotEqual(directions.directions[0].imagery_approach, directions.directions[1].imagery_approach)
+        responses = [build_website_blueprint(WebsiteBlueprintRequest.model_validate({
+            "brand": brand, "brand_profile": profile,
+            "available_directions": directions.directions,
+            "selected_direction_id": direction.direction_id,
+        }), self.db) for direction in directions.directions]
+        self.assertGreaterEqual(len(responses), 2)
+        for response in responses:
+            design_system = response.blueprint.design_system
+            self.assertEqual(design_system.visual_asset_guidance["direction"], response.selected_direction.imagery_approach)
+            self.assertIn(response.selected_direction.imagery_approach,
+                          design_system.decisions["visual_assets"].rationale)
 
 
 if __name__ == "__main__":

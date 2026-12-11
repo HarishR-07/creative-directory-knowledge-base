@@ -1,5 +1,9 @@
 # Creative Reasoning Evaluation
 
+## Milestone 12 end-to-end quality benchmark
+
+The current full-pipeline eight-company evaluation, named structural/provenance checks, pairwise diagnostics, deterministic report, and current limitations are documented in [END_TO_END_CREATIVE_QUALITY_BENCHMARK.md](END_TO_END_CREATIVE_QUALITY_BENCHMARK.md). The machine-readable run is `data/benchmarks/end_to_end_quality_report.json`. It passed 136/136 automated checks and both required contrasts; human aesthetic and usability assessment remains pending.
+
 ## Milestone 10 strategy regression report
 
 ### Method
