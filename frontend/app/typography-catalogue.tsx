@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 type Kind = "font_family" | "classification" | "pairing" | "role" | "system";
 type Entry = { id: string; title: string; kind: Kind; review_status: string; summary: string; code?: string };
@@ -108,7 +109,8 @@ export default function TypographyCatalogue({ onReview }: { onReview: (entry: Re
   const p = detail?.payload;
   return <div className="typography-catalogue">
     <section className="panel">
-      <div className="panel-heading"><div><h2>Typography catalogue</h2><p>Browse sourced families and editorial proposals.</p></div></div>
+      <div className="panel-heading"><div><h2>Typography catalogue</h2><p>Browse sourced families and editorial proposals.</p></div>
+        <Link href="/typography-preview">Open typography preview</Link></div>
       <div className="type-filters" onChange={() => setPage(1)}>
         <label>Search<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Family, role or keyword" /></label>
         <label>Record type<select value={kind} onChange={e => setKind(e.target.value)}><option value="">All types</option>{Object.entries(labels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>

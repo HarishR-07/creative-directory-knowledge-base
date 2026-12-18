@@ -1,0 +1,272 @@
+{
+  "schema_version": "typography_benchmark.v1",
+  "dataset_version": "fictional-briefs.v1",
+  "capabilities": {
+    "formats": [
+      "woff2"
+    ],
+    "weights": [
+      400
+    ],
+    "variable_fonts": true,
+    "scripts": [
+      "Latn",
+      "Deva",
+      "Taml"
+    ],
+    "fluid_sizes": true,
+    "breakpoints": true,
+    "token_output": true,
+    "css_properties": true,
+    "generic_fallbacks": true,
+    "script_fallbacks": true,
+    "relative_units": true,
+    "text_resize": true,
+    "spacing_overrides": true
+  },
+  "evaluation": {
+    "deployment": "self_hosted"
+  },
+  "cases": [
+    {
+      "id": "clinic",
+      "context": {
+        "website_purpose": "healthcare",
+        "audience": [
+          "patients"
+        ],
+        "brand_personality": [
+          "calm"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "professional",
+      "context": {
+        "website_purpose": "editorial",
+        "audience": [
+          "professionals"
+        ],
+        "brand_personality": [
+          "refined"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "saas",
+      "context": {
+        "website_purpose": "saas",
+        "audience": [
+          "developers"
+        ],
+        "brand_personality": [
+          "precise"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "education",
+      "context": {
+        "website_purpose": "education",
+        "audience": [
+          "students"
+        ],
+        "brand_personality": [
+          "welcoming"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "studio",
+      "context": {
+        "website_purpose": "creative-studio",
+        "audience": [
+          "readers"
+        ],
+        "brand_personality": [
+          "expressive"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "commerce",
+      "context": {
+        "website_purpose": "ecommerce",
+        "audience": [
+          "shoppers"
+        ],
+        "brand_personality": [
+          "clear"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "hospitality",
+      "context": {
+        "website_purpose": "hospitality",
+        "audience": [
+          "guests"
+        ],
+        "brand_personality": [
+          "welcoming"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "finance",
+      "context": {
+        "website_purpose": "finance",
+        "audience": [
+          "customers"
+        ],
+        "brand_personality": [
+          "trustworthy"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "required_languages": [
+          "en"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "recommended"
+    },
+    {
+      "id": "missing-script",
+      "context": {
+        "website_purpose": "education",
+        "required_scripts": [
+          "Deva"
+        ],
+        "usage": {
+          "commercial": true
+        }
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "insufficient_approved_knowledge"
+    },
+    {
+      "id": "unknown-commercial",
+      "context": {
+        "website_purpose": "editorial",
+        "required_scripts": [
+          "Latn"
+        ]
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "insufficient_approved_knowledge"
+    },
+    {
+      "id": "unsupported-engine",
+      "context": {
+        "website_purpose": "saas",
+        "usage": {
+          "commercial": true
+        }
+      },
+      "capability_overrides": {
+        "variable_fonts": false,
+        "formats": []
+      },
+      "expected_empty": "policy_restricted",
+      "expected_synthetic": "policy_restricted"
+    },
+    {
+      "id": "excluded-families",
+      "context": {
+        "website_purpose": "editorial",
+        "usage": {
+          "commercial": true
+        },
+        "excluded_families": [
+          "52e651df-7543-5703-a46a-e8ae44fc9dff",
+          "65e95938-75a7-5f01-bc6f-5ee18ba0ff6c",
+          "9f3a680d-b9a7-5668-a032-80b60a03702d"
+        ]
+      },
+      "expected_empty": "insufficient_approved_knowledge",
+      "expected_synthetic": "no_eligible_candidates"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ from app.core.config import settings
 from app.creative_engine.schemas import CreativeBriefRequest, WebsiteBlueprintRequest
 from app.creative_engine.typography_contracts import EngineTypographyRequest, EngineTypographyResponse
 from app.creative_engine.typography import request_typography
+from app.typography_intelligence.preview import PreviewRequest, PreviewResponse, preview as typography_preview
 from app.creative_engine.providers import ProviderUnavailable
 from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.service import build_blueprint_preview, understand_brand
@@ -109,6 +110,12 @@ def create_website_blueprint(payload: WebsiteBlueprintRequest, db: DbSession):
 def create_typography_decision(payload: EngineTypographyRequest, db: DbSession, actor: AdminUser):
     """Read-only, opt-in typography intelligence for a declared engine capability set."""
     return request_typography(db, payload)
+
+
+@app.post("/api/v1/creative/typography/preview", response_model=PreviewResponse)
+def create_typography_preview(payload: PreviewRequest, db: DbSession, actor: AdminUser):
+    """Evaluate once and return generic-only preview metadata."""
+    return typography_preview(db, payload)
 
 
 @app.post("/api/v1/colors/contrast", response_model=ContrastResponse)

@@ -1,0 +1,1625 @@
+{
+  "cases": [
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "clinic",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "patients"
+        ],
+        "brand_personality": [
+          "calm"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "healthcare"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "professional",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "professionals"
+        ],
+        "brand_personality": [
+          "refined"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "editorial"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "saas",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "developers"
+        ],
+        "brand_personality": [
+          "precise"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "saas"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "education",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "students"
+        ],
+        "brand_personality": [
+          "welcoming"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "education"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "studio",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "readers"
+        ],
+        "brand_personality": [
+          "expressive"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "creative-studio"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "commerce",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "shoppers"
+        ],
+        "brand_personality": [
+          "clear"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "ecommerce"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "hospitality",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "guests"
+        ],
+        "brand_personality": [
+          "welcoming"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "hospitality"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "finance",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [
+          "customers"
+        ],
+        "brand_personality": [
+          "trustworthy"
+        ],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [
+          "en"
+        ],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "finance"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "missing-script",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [],
+        "brand_personality": [],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [],
+        "required_scripts": [
+          "Deva"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "education"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "unknown-commercial",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [],
+        "brand_personality": [],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [],
+        "required_scripts": [
+          "Latn"
+        ],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": null,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "editorial"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "policy_restricted",
+      "capability_overrides": {
+        "formats": [],
+        "variable_fonts": false
+      },
+      "case": "unsupported-engine",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "No supported font format is declared",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No supported font format is declared",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "policy_restricted",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [],
+        "brand_personality": [],
+        "deployment_context": null,
+        "excluded_families": [],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [],
+        "required_scripts": [],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "saas"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations.",
+        "No supported font format is declared"
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    },
+    {
+      "actual": "insufficient_approved_knowledge",
+      "capability_overrides": {},
+      "case": "excluded-families",
+      "compatibility": {
+        "checks": [
+          {
+            "detail": "insufficient_approved_knowledge",
+            "kind": "objective",
+            "rule": "capabilities",
+            "state": "warning"
+          }
+        ],
+        "name": "engine"
+      },
+      "dimensions": [
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "technical"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "evidence"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "typography"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "diversity"
+        },
+        {
+          "checks": [
+            {
+              "detail": "No approved system is available for assessment.",
+              "kind": "human_review",
+              "rule": "system",
+              "state": "unknown"
+            }
+          ],
+          "name": "accessibility"
+        },
+        {
+          "checks": [
+            {
+              "detail": "insufficient_approved_knowledge",
+              "kind": "objective",
+              "rule": "capabilities",
+              "state": "warning"
+            }
+          ],
+          "name": "engine"
+        }
+      ],
+      "evidence": {
+        "checks": [
+          {
+            "detail": "No approved system is available for assessment.",
+            "kind": "human_review",
+            "rule": "system",
+            "state": "unknown"
+          }
+        ],
+        "name": "evidence"
+      },
+      "expected": "insufficient_approved_knowledge",
+      "input_context": {
+        "accessibility_constraints": [],
+        "audience": [],
+        "brand_personality": [],
+        "deployment_context": null,
+        "excluded_families": [
+          "52e651df-7543-5703-a46a-e8ae44fc9dff",
+          "65e95938-75a7-5f01-bc6f-5ee18ba0ff6c",
+          "9f3a680d-b9a7-5668-a032-80b60a03702d"
+        ],
+        "organization_type": null,
+        "preferred_families": [],
+        "required_languages": [],
+        "required_scripts": [],
+        "responsive": {
+          "supports_spacing_overrides": true,
+          "supports_text_resize": true,
+          "viewport_max_px": null,
+          "viewport_min_px": null
+        },
+        "schema_version": "typography_request.v1",
+        "usage": {
+          "commercial": true,
+          "modification": null,
+          "redistribution": null,
+          "self_hosting": null
+        },
+        "visual_direction": null,
+        "website_purpose": "editorial"
+      },
+      "limitations": [
+        "Illustrative samples are not recommendations."
+      ],
+      "overall": "pass",
+      "responsive": [],
+      "validation": "pass"
+    }
+  ],
+  "dataset_version": "fictional-briefs.v1",
+  "diversity": {
+    "distinct_directions": 0,
+    "state": "unknown"
+  },
+  "environment": "empty",
+  "overall": "pass",
+  "schema_version": "typography_benchmark_report.v1",
+  "synthetic_knowledge": false
+}

@@ -1,0 +1,20 @@
+.panel{display:grid;gap:16px;min-width:0;color:var(--text,#202124)}
+.panel h2,.panel h3,.panel p{margin:0}
+.panel header p,.small{color:#59636e;font-size:14px}
+.controls,.toolbar,.tabs{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.controls label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.controls input:not([type=checkbox]),.controls select{border:1px solid #a8b0ba;border-radius:6px;padding:8px;background:white;color:#202124;max-width:100%}
+.panel button{border:1px solid #8896a5;background:white;color:#253747;border-radius:7px;padding:9px 12px;cursor:pointer}
+.panel button[aria-pressed=true],.controls button{background:#24485e;color:white;border-color:#24485e}
+.panel button:disabled{opacity:.65;cursor:wait}
+.panel .inline{display:flex;align-items:center;gap:7px;padding:8px 0}
+.notice,.alert{border:1px solid #b6c8d6;background:#f1f6fa;border-radius:8px;padding:12px;display:grid;gap:5px}
+.alert{background:#fff0ed;border-color:#bb5b48}
+.scroller{overflow:auto;border:1px solid #b8c4cf;border-radius:8px;background:#e7edf2;padding:10px}
+.canvas{box-sizing:border-box;background:white;color:#202124;font-family:system-ui,sans-serif;padding:24px;overflow-wrap:anywhere;min-height:240px}
+.sample{padding:12px 0;border-bottom:1px solid #e5e9ed}
+.meta{font-size:12px;line-height:1.4;color:#59636e;letter-spacing:normal;margin-bottom:5px}
+.assessment{display:grid;gap:8px}
+.assessment details{border:1px solid #c6d0d8;border-radius:6px;padding:8px}
+.assessment summary{cursor:pointer;text-transform:capitalize;font-weight:600}
+.assessment p{font-size:14px;padding:5px}
