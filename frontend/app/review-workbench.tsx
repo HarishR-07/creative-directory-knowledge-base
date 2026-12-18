@@ -50,13 +50,13 @@ function EvidenceValue({ value }: { value: unknown }) {
   return <>{value == null || value === "" ? "Not recorded" : String(value)}</>;
 }
 
-export default function ReviewWorkbench() {
-  const [kind, setKind] = useState("");
+export default function ReviewWorkbench({ initialDesign }: { initialDesign?: Pick<Entry, "id" | "title" | "review_status"> | null }) {
+  const [kind, setKind] = useState(initialDesign ? "design" : "");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const [queue, setQueue] = useState<Entry[]>([]);
   const [total, setTotal] = useState(0);
-  const [selected, setSelected] = useState<Entry | null>(null);
+  const [selected, setSelected] = useState<Entry | null>(initialDesign ? { ...initialDesign, kind: "design" } : null);
   const [detail, setDetail] = useState<Detail | null>(null);
   const [history, setHistory] = useState<History[]>([]);
   const [loading, setLoading] = useState(true);

@@ -94,6 +94,12 @@ def validate_evidence(db: Session, kind: str, record) -> None:
                 raise ReviewError("A source locator is required before approval")
         return
     if kind == "design":
+        from app.typography_catalogue import DOMAIN_KINDS, TypographyError, validate_record
+        if record.domain in DOMAIN_KINDS:
+            try:
+                validate_record(db, record, for_approval=True)
+            except TypographyError as error:
+                raise ReviewError(str(error)) from error
         data = _data(record.record_data)
         if not _text(data.get("summary")) or not _text(data.get("evidence_type")) or not _text(data.get("limitations")):
             raise ReviewError("Design records require a summary, evidence type and limitations")
@@ -162,6 +168,13 @@ def apply_review(db: Session, kind: str, record, decision: ReviewDecision, actor
         if not all(getattr(decision, key) for key in CONFIRMATIONS):
             raise ReviewError("Approval requires source inspection, claim support, classification and limitations confirmations")
         validate_evidence(db, kind, record)
+    if kind == "design" and previous == "approved" and decision.status == "archived":
+        from app.typography_catalogue import DOMAIN_KINDS, TypographyError, ensure_no_approved_dependents
+        if record.domain in DOMAIN_KINDS:
+            try:
+                ensure_no_approved_dependents(db, record)
+            except TypographyError as error:
+                raise ReviewError(str(error), 409) from error
     try:
         record.review_status = decision.status
         if kind == "knowledge":

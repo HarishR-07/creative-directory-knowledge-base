@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import AdminUser
 from app.db import get_db
-from app.models import AuditLog, KnowledgeItem, ReviewHistory, Source
+from app.models import AuditLog, DesignIntelligenceRecord, KnowledgeItem, ReviewHistory, Source
 from app.review_service import ENTITY_NAMES, REVIEW_MODELS, ReviewError, apply_review
 from app.schemas import EvidenceClassification, ReviewDecision
 
@@ -130,6 +130,15 @@ def update_evidence(kind: str, record_id: str, payload: EvidenceUpdate, db: DbSe
         raise HTTPException(422, "Linked source not found")
     if "evidence" in fields and payload.evidence is None:
         raise HTTPException(422, "Evidence must be an object")
+    if isinstance(record, DesignIntelligenceRecord):
+        from app.typography_catalogue import DOMAIN_KINDS, TypographyError, validate_typography_record
+        if record.domain in DOMAIN_KINDS:
+            try:
+                validate_typography_record(db, domain=record.domain, title=record.title, record_id=record.id,
+                    data=payload.evidence if "evidence" in fields else record.record_data,
+                    source_id=payload.source_id if "source_id" in fields else record.source_id)
+            except TypographyError as error:
+                raise HTTPException(422, str(error)) from error
     try:
         if "source_id" in fields:
             record.source_id = payload.source_id

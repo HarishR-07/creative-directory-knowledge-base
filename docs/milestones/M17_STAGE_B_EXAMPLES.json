@@ -1,0 +1,104 @@
+[
+  {
+    "schema_version": "typography.v1",
+    "kind": "classification",
+    "summary": "Illustrative form classification.",
+    "provenance": {
+      "basis": "editorial_judgment",
+      "confidence": "unknown",
+      "sources": [{"key": "example", "url": "https://example.org/typography", "locator": "Example section", "source_kind": "other"}],
+      "claims": [{"field_path": "label", "basis": "editorial_judgment", "source_keys": ["example"]}],
+      "limitations": ["Synthetic schema example only."]
+    },
+    "code": "example-serif",
+    "label": "Example serif",
+    "classification_axis": "form"
+  },
+  {
+    "schema_version": "typography.v1",
+    "kind": "font_family",
+    "summary": "Synthetic family for schema testing.",
+    "provenance": {
+      "basis": "hypothesis",
+      "confidence": "unknown",
+      "sources": [{"key": "example", "url": "https://example.org/typography", "locator": "Example section", "source_kind": "official_documentation"}],
+      "claims": [{"field_path": "canonical_name", "basis": "hypothesis", "source_keys": ["example"]}],
+      "limitations": ["Synthetic asset metadata. No real font or license is represented."]
+    },
+    "canonical_name": "Example Family",
+    "classifications": ["example-serif"],
+    "intended_usage": ["body-text"],
+    "assets": [{
+      "key": "example-variable",
+      "asset_reference": "synthetic/example-variable.woff2",
+      "official_source": "https://example.org/typography",
+      "format": "woff2",
+      "kind": "variable",
+      "weights": [400, 700],
+      "styles": ["normal"],
+      "axes": [{"tag": "wght", "minimum": 400.0, "default": 400.0, "maximum": 700.0}],
+      "optical_sizing": false,
+      "coverage": [{"script": "Latn", "coverage": "unknown"}],
+      "licensing": {},
+      "source_keys": ["example"]
+    }],
+    "licensing": {},
+    "preview": {
+      "heading": "Sample heading", "body": "Sample body text",
+      "navigation": "Home", "button": "Continue", "numbers": "0123456789",
+      "mode": "generic_fallback"
+    }
+  },
+  {
+    "schema_version": "typography.v1",
+    "kind": "pairing",
+    "summary": "Illustrative pairing structure.",
+    "provenance": {
+      "basis": "editorial_judgment", "confidence": "unknown",
+      "sources": [{"key": "example", "url": "https://example.org/typography", "locator": "Example section", "source_kind": "other"}],
+      "claims": [{"field_path": "compatibility_rationale", "basis": "editorial_judgment", "source_keys": ["example"]}],
+      "limitations": ["Family IDs are placeholders. No pairing has been evaluated."]
+    },
+    "primary": {"family_id": "00000000-0000-4000-8000-000000000001", "roles": ["hero"]},
+    "secondary": {"family_id": "00000000-0000-4000-8000-000000000002", "roles": ["body"]},
+    "compatibility_rationale": "Evaluate the contrast between the two roles in a real layout.",
+    "contrast_characteristics": ["Illustrative contrast to assess"],
+    "suitable_contexts": ["editorial"],
+    "judgment_basis": "editorial_judgment"
+  },
+  {
+    "schema_version": "typography.v1",
+    "kind": "role",
+    "summary": "Illustrative body role.",
+    "provenance": {
+      "basis": "editorial_judgment", "confidence": "unknown",
+      "sources": [{"key": "example", "url": "https://example.org/typography", "locator": "Example section", "source_kind": "other"}],
+      "claims": [{"field_path": "style.size", "basis": "editorial_judgment", "source_keys": ["example"]}],
+      "limitations": ["Example values require testing in context."]
+    },
+    "style": {
+      "role": "body", "weight": 400, "style": "normal",
+      "size": {"min_px": 16.0, "max_px": 16.0}, "line_height": 1.5, "measure_ch": 65.0
+    },
+    "usage_notes": ["Example long-form role."]
+  },
+  {
+    "schema_version": "typography.v1",
+    "kind": "system",
+    "summary": "Illustrative fluid scale.",
+    "provenance": {
+      "basis": "editorial_judgment", "confidence": "unknown",
+      "sources": [{"key": "example", "url": "https://example.org/typography", "locator": "Example section", "source_kind": "other"}],
+      "claims": [{"field_path": "roles.0.size", "basis": "editorial_judgment", "source_keys": ["example"]}],
+      "limitations": ["Test with real content and user text scaling."]
+    },
+    "scale": "fluid", "base_px": 16.0,
+    "roles": [{
+      "role": "hero", "weight": 600,
+      "size": {"min_px": 32.0, "max_px": 56.0, "min_viewport_px": 360.0, "max_viewport_px": 1440.0},
+      "line_height": 1.15
+    }],
+    "intended_contexts": ["landing-page"],
+    "accessibility_notes": ["Check zoom, reflow and text spacing."]
+  }
+]
