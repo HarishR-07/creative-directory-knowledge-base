@@ -85,10 +85,13 @@ class DashboardQueryTests(unittest.TestCase):
         rows = dashboard_catalogue(self.db, "admin", "motion", category="scroll_linked", technology="GSAP")
         self.assertEqual([row["name"] for row in rows], ["Scroll-linked motion"])
         record = self.db.query(DesignIntelligenceRecord).filter_by(domain="motion_pattern").one()
-        result = review_motion_record(record.id, ReviewDecision(status="approved"), self.db, "admin")
-        self.assertEqual(result["review_status"], "approved")
+        from fastapi import HTTPException
+        with self.assertRaises(HTTPException):
+            review_motion_record(record.id, ReviewDecision(status="approved"), self.db, "admin")
+        result = review_motion_record(record.id, ReviewDecision(status="research_required", note="Verify source material"), self.db, "admin")
+        self.assertEqual(result["review_status"], "research_required")
         audit = self.db.query(AuditLog).filter_by(entity_id=record.id).one()
-        self.assertEqual(audit.action, "motion_pattern.reviewed")
+        self.assertEqual(audit.action, "design_intelligence_record.reviewed")
 
 
 if __name__ == "__main__":

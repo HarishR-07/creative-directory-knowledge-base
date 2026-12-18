@@ -18,6 +18,8 @@ from app.creative_engine.blueprint import (
     build_website_blueprint,
 )
 from app.dashboard import router as dashboard_router
+from app.review_api import router as review_router
+from app.review_service import ReviewError, apply_review
 from app.db import get_db
 from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
 from app.intelligence.colors import contrast_ratio
@@ -45,6 +47,7 @@ app = FastAPI(
 )
 app.add_middleware(RequestBodyLimitMiddleware, max_bytes=2_000_000)
 app.include_router(dashboard_router)
+app.include_router(review_router)
 DbSession = Annotated[Session, Depends(get_db)]
 
 
@@ -283,46 +286,10 @@ def review_knowledge(item_id: str, decision: ReviewDecision, db: DbSession, acto
     item = db.get(KnowledgeItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Knowledge item not found")
-    allowed_transitions = {"draft": {"pending_review", "research_required", "rejected", "archived"}, "pending_review": {"approved", "rejected", "research_required", "archived"}, "research_required": {"pending_review", "rejected", "archived"}, "approved": {"archived"}, "rejected": {"pending_review", "archived"}, "archived": {"pending_review"}}
-    if decision.status not in allowed_transitions.get(item.review_status, set()):
-        raise HTTPException(status_code=409, detail=f"Cannot transition knowledge from {item.review_status} to {decision.status}")
-    if decision.status == "approved":
-        confirmations = (decision.source_inspected, decision.claim_supported,
-                         decision.classification_appropriate, decision.limitations_accurate)
-        if not all(confirmations):
-            raise HTTPException(status_code=422, detail="Approval requires source inspection, claim support, classification, and limitations confirmations")
-        if item.evidence_classification not in VALID_EVIDENCE_CLASSIFICATIONS:
-            raise HTTPException(status_code=422, detail="Assign a valid evidence classification before approval")
-        if item.evidence_classification != "hypothesis":
-            source = db.get(Source, item.source_id) if item.source_id else None
-            if source is None or not source.url:
-                raise HTTPException(status_code=422, detail="A traceable source URL is required before approval")
-            if not (item.source_locator or "").strip():
-                raise HTTPException(status_code=422, detail="A source locator is required before approval")
-    if decision.status in {"approved", "rejected", "research_required", "archived"} and len(decision.note.strip()) < 8:
-        raise HTTPException(status_code=422, detail="A meaningful rationale is required")
-    review = ReviewHistory(
-        knowledge_item_id=item.id,
-        previous_status=item.review_status,
-        new_status=decision.status,
-        actor=actor,
-        note=decision.note,
-    )
-    item.review_status = decision.status
-    if decision.status != "approved":
-        item.chunks.clear()
-    db.add(review)
-    db.add(
-        AuditLog(
-            actor=actor,
-            action="knowledge.reviewed",
-            entity_type="knowledge_item",
-            entity_id=item.id,
-            details={"previous_status": review.previous_status, "new_status": decision.status,
-                     "note": decision.note, "confirmations": decision.model_dump(exclude={"status", "note"})},
-        )
-    )
-    db.commit()
+    try:
+        apply_review(db, "knowledge", item, decision, actor)
+    except ReviewError as error:
+        raise HTTPException(status_code=error.status_code, detail=str(error)) from error
     db.refresh(item)
     return item
 

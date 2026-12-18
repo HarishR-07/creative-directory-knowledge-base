@@ -61,7 +61,7 @@ class KnowledgeUpdate(BaseModel):
 
 
 class ReviewDecision(BaseModel):
-    status: Literal["approved", "rejected", "research_required", "archived"]
+    status: Literal["pending_review", "approved", "rejected", "research_required", "archived"]
     note: str = Field(default="", max_length=4000)
     source_inspected: bool = False
     claim_supported: bool = False

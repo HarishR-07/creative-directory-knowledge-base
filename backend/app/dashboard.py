@@ -21,6 +21,7 @@ from app.models import (
     Technology,
 )
 from app.schemas import ReviewDecision
+from app.review_service import ReviewError, apply_review
 
 router = APIRouter(prefix="/api/v1/dashboard", tags=["dashboard"])
 DbSession = Annotated[Session, Depends(get_db)]
@@ -188,18 +189,10 @@ def review_motion_record(record_id: str, decision: ReviewDecision, db: DbSession
     record = db.get(DesignIntelligenceRecord, record_id)
     if record is None or record.domain != "motion_pattern":
         raise HTTPException(status_code=404, detail="Motion pattern not found")
-    if decision.status not in {"approved", "rejected", "research_required", "archived"} or (decision.status != "approved" and len(decision.note.strip()) < 8):
-        raise HTTPException(status_code=422, detail="A supported review status and meaningful reviewer note are required")
-    previous_status = record.review_status
-    record.review_status = decision.status
-    db.add(AuditLog(
-        actor=actor,
-        action="motion_pattern.reviewed",
-        entity_type="design_intelligence_record",
-        entity_id=record.id,
-        details={"previous_status": previous_status, "new_status": decision.status, "note": decision.note},
-    ))
-    db.commit()
+    try:
+        apply_review(db, "design", record, decision, actor)
+    except ReviewError as error:
+        raise HTTPException(status_code=error.status_code, detail=str(error)) from error
     return {"id": record.id, "review_status": record.review_status}
 
 
