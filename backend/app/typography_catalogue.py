@@ -58,7 +58,7 @@ def _classification_refs(payload):
 
 def validate_typography_record(db: Session, *, domain: str, title: str, data: dict,
                                source_id: str | None, record_id: str | None = None,
-                               for_approval: bool = False):
+                               for_approval: bool = False, catalogue=None):
     """Validate identity, source linkage and references without changing the database."""
     if domain not in DOMAIN_KINDS:
         raise TypographyError("Unknown typography domain")
@@ -66,7 +66,10 @@ def validate_typography_record(db: Session, *, domain: str, title: str, data: di
     if TYPOGRAPHY_DOMAINS[payload.kind] != domain:
         raise TypographyError("Typography domain and payload kind disagree")
     from app.review_service import _url
-    source = db.get(Source, source_id) if source_id else None
+    # The read-only M18 adapter can supply a preloaded, validated snapshot.
+    lookup = catalogue.get if catalogue is not None else db.get
+    records = catalogue.records if catalogue is not None else lambda kind: _records(db, kind)
+    source = lookup(Source, source_id) if source_id else None
     if not source or not _url(source.url) or _url(source.url) != _url(str(payload.provenance.sources[0].url)):
         raise TypographyError("The linked source must match the first provenance citation")
     if not title.strip() or len(title.strip()) > 240 or len(canonical_family_name(title)) > 240:
@@ -103,7 +106,7 @@ def validate_typography_record(db: Session, *, domain: str, title: str, data: di
         if isinstance(payload, PairingPayload) and payload.judgment_basis == "hypothesis":
             raise TypographyError("Evaluate a hypothetical pairing before approval")
 
-    others = [row for row in _records(db, payload.kind) if row.id != record_id]
+    others = [row for row in records(payload.kind) if row.id != record_id]
     normalized = canonical_family_name(title)
     if any(canonical_family_name(row.title) == normalized for row in others):
         raise TypographyError("Duplicate typography title")
@@ -117,7 +120,7 @@ def validate_typography_record(db: Session, *, domain: str, title: str, data: di
                 raise TypographyError("Duplicate family name or alias")
     if isinstance(payload, ClassificationPayload):
         if record_id:
-            existing = db.get(DesignIntelligenceRecord, record_id)
+            existing = lookup(DesignIntelligenceRecord, record_id)
             if existing and _payload(existing).code != payload.code:
                 raise TypographyError("Classification codes cannot be changed")
         if any(_payload(row).code == payload.code for row in others):
@@ -130,7 +133,7 @@ def validate_typography_record(db: Session, *, domain: str, title: str, data: di
             raise TypographyError("Duplicate pairing relationship")
 
     classifications = {}
-    for row in _records(db, "classification"):
+    for row in records("classification"):
         if row.id == record_id:
             continue
         item = _payload(row)
@@ -157,7 +160,7 @@ def validate_typography_record(db: Session, *, domain: str, title: str, data: di
             cursor = classifications[cursor][0].parent_code
 
     for family_id, style in _family_references(payload):
-        row = db.get(DesignIntelligenceRecord, family_id)
+        row = lookup(DesignIntelligenceRecord, family_id)
         if not row or row.domain != TYPOGRAPHY_DOMAINS["font_family"]:
             raise TypographyError("Reference must identify a font family: " + family_id)
         family = _payload(row)
