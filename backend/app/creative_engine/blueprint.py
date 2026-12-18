@@ -466,5 +466,15 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
         decisions=decisions,
         completeness={"completed_areas": ["Direction selection", "Page architecture", "Page and section purposes", "Responsive and accessibility guidance", "Traceable design decisions"], "missing_information": missing, "assumptions": assumptions, "evidence_gaps": gaps, "industry_planning": ({"category": industry_plan["category"], "classification_provenance": industry_plan["provenance"], "basis": "provisional heuristic, not verified industry evidence"} if industry_plan else {"category": None, "classification_provenance": "unknown", "basis": "industry not classified; request confirmation"}), "business_model_planning": {"category": model_plan, "basis": "heuristic from supplied brief; does not establish a verified business fact" if model_plan else "business model not classified; request confirmation"}, "direction_consistency": {"status": "checked", "selected_direction_id": selected.direction_id, "basis": "Selected direction drives visual, layout, typography and section composition fields."}, "human_review_required": ["Confirm brand identity and proposed colors", "Verify font availability/licensing", "Supply factual proof and final content", "Review page hierarchy and conversion path", "Check implemented contrast and accessibility", "Confirm provisional industry and business-model assumptions"]},
     )
+    typography = None
+    if request.typography_intelligence is not None:
+        from app.creative_engine.typography import project_blueprint_typography, request_from_brief, request_typography
+        try:
+            typography_request = request_from_brief(request.brand, request.typography_intelligence)
+        except ValueError:
+            raise BlueprintInputMismatch("Brief context exceeds the typography request constraints") from None
+        typography = request_typography(db, typography_request)
+        project_blueprint_typography(blueprint, typography)
     _validate_blueprint(blueprint, evidence_ids, selected.direction_id, selected)
-    return WebsiteBlueprintResponse(brand_profile=profile, selected_direction=selected, evidence=evidence, blueprint=blueprint)
+    return WebsiteBlueprintResponse(brand_profile=profile, selected_direction=selected, evidence=evidence,
+                                    blueprint=blueprint, typography_intelligence=typography)

@@ -2,6 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app.creative_engine.strategy import StrategySignal
+from app.creative_engine.typography_contracts import EngineTypographyRequest, EngineTypographyResponse
 
 
 class ExistingVisualIdentity(BaseModel):
@@ -168,6 +169,7 @@ class WebsiteBlueprintRequest(BaseModel):
     preferences: list[str] = Field(default_factory=list, max_length=30)
     constraints: list[str] = Field(default_factory=list, max_length=30)
     additional_instructions: str | None = Field(default=None, max_length=4000)
+    typography_intelligence: EngineTypographyRequest | None = None
 
 
 class BlueprintDecision(BaseModel):
@@ -345,6 +347,7 @@ class WebsiteBlueprintResponse(BaseModel):
     selected_direction: CreativeDirection
     evidence: list[DesignKnowledgeReference]
     blueprint: WebsiteBlueprint
+    typography_intelligence: EngineTypographyResponse | None = None
 
 
 class BrandProfile(BaseModel):

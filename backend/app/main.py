@@ -9,6 +9,8 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.creative_engine.schemas import CreativeBriefRequest, WebsiteBlueprintRequest
+from app.creative_engine.typography_contracts import EngineTypographyRequest, EngineTypographyResponse
+from app.creative_engine.typography import request_typography
 from app.creative_engine.providers import ProviderUnavailable
 from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.service import build_blueprint_preview, understand_brand
@@ -92,13 +94,21 @@ def create_blueprint_preview(payload: CreativeBriefRequest, db: DbSession):
 def create_website_blueprint(payload: WebsiteBlueprintRequest, db: DbSession):
     """Return a complete deterministic website blueprint without persistence."""
     try:
-        return build_website_blueprint(payload, db).model_dump(mode="json")
+        result = build_website_blueprint(payload, db)
+        return result.model_dump(mode="json", exclude={"typography_intelligence"} if
+                                 result.typography_intelligence is None else set())
     except DirectionSelectionRequired as exc:
         raise HTTPException(status_code=409, detail={"code": "direction_selection_required", "message": str(exc)}) from None
     except BlueprintInputMismatch as exc:
         raise HTTPException(status_code=422, detail={"code": "blueprint_input_mismatch", "message": str(exc)}) from None
     except ProviderUnavailable:
         raise HTTPException(status_code=503, detail={"code": "creative_provider_unavailable"}) from None
+
+
+@app.post("/api/v1/creative/typography", response_model=EngineTypographyResponse)
+def create_typography_decision(payload: EngineTypographyRequest, db: DbSession, actor: AdminUser):
+    """Read-only, opt-in typography intelligence for a declared engine capability set."""
+    return request_typography(db, payload)
 
 
 @app.post("/api/v1/colors/contrast", response_model=ContrastResponse)
