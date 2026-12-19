@@ -13,6 +13,7 @@ from app.visual_intelligence.contracts import (
     Contract, DOMAIN_MEANINGS, Domain, DomainDecision, RecordId, VisualRequest,
 )
 from app.visual_intelligence.service import recommend
+from app.visual_intelligence.colour import ColourResult, colour_system
 
 router = APIRouter(prefix="/api/v1/visual", tags=["visual intelligence"])
 Db = Annotated[Session, Depends(get_db)]
@@ -42,3 +43,8 @@ def propose(request: Proposal, db: Db, actor: AdminUser):
 @router.post("/domains/{domain}/recommend", response_model=DomainDecision)
 def recommend_domain(domain: Domain, request: VisualRequest, db: Db, _: AdminUser):
     return recommend(db, domain, request)
+
+
+@router.post("/colour/system", response_model=ColourResult)
+def recommend_colour(request: VisualRequest, db: Db, _: AdminUser):
+    return colour_system(db, request)

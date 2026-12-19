@@ -37,3 +37,23 @@ def approve(db, source, data):
         source_inspected=True, claim_supported=True, classification_appropriate=True,
         limitations_accurate=True), "fixture-reviewer")
     return row
+
+
+def typed(domain, kind, attributes, name=None):
+    data = principle(domain, name or "Synthetic " + domain)
+    data.update(kind=kind, attributes=attributes)
+    data["provenance"]["claims"][0]["path"] = "attributes"
+    return data
+
+
+def palette(name="Synthetic palette"):
+    roles = {r: "ink" for r in ("primary", "secondary", "accent", "neutral", "text", "border",
+                                 "success", "warning", "error", "informational")}
+    roles.update(background="paper", surface="paper")
+    pairs = [{"foreground": "text", "background": bg, "use": "normal_text"}
+             for bg in ("background", "surface")]
+    return typed("colour_palette", "palette", {
+        "swatches": [{"id": "ink", "value": "#111111"}, {"id": "paper", "value": "#FFFFFF"}],
+        "relationship": "achromatic", "themes": [{"mode": "light", "roles": roles, "pairs": pairs},
+        {"mode": "dark", "roles": {**roles, "text": "paper", "background": "ink", "surface": "ink"},
+         "pairs": pairs}], "usage": ["Synthetic theme"]}, name)

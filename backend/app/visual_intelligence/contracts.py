@@ -173,6 +173,9 @@ class VisualPayload(Contract):
     def references(self) -> list[tuple[str, Domain]]:
         return []
 
+    def eligibility_issues(self) -> list[str]:
+        return []
+
     @model_validator(mode="after")
     def evidence_paths(self):
         data = self.model_dump(mode="json")

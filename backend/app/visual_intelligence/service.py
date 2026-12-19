@@ -18,6 +18,7 @@ def recommend(db, domain, request, *, kind=None):
         return DomainDecision(domain=domain, status="insufficient_approved_knowledge",
             reasons=["No validated, human-approved knowledge is available."], missing=[domain.value])
     candidates, restricted, limited = [], False, False
+    issues = set()
     context = request.context
     dimensions = {
         "categories": {normalize(context.business_category)} - {""},
@@ -29,8 +30,17 @@ def recommend(db, domain, request, *, kind=None):
     for record_id, payload, evidence in rows:
         if kind and payload.kind != kind:
             continue
+        problems = payload.eligibility_issues()
+        if problems:
+            restricted = True
+            issues.update(problems)
+            continue
         if set(payload.suitability.exclusions) & set.union(set(), *dimensions.values()):
             restricted = True
+            continue
+        if any(wanted and getattr(payload.suitability, key) and
+               not wanted & {normalize(v) for v in getattr(payload.suitability, key)}
+               for key, wanted in dimensions.items() if key in {"categories", "purposes"}):
             continue
         if payload.rights.state == "verified_restricted":
             restricted = True
@@ -57,7 +67,7 @@ def recommend(db, domain, request, *, kind=None):
                          *("Unknown context: " + p.dimension for p in parts if p.unknown)]))
     if not candidates:
         status = "capability_limited" if limited else "policy_restricted" if restricted else "no_eligible_candidates"
-        return DomainDecision(domain=domain, status=status, reasons=["No candidate passed the requested gates."],
+        return DomainDecision(domain=domain, status=status, reasons=["No candidate passed the requested gates.", *sorted(issues)],
                               missing=[domain.value])
     candidates.sort(key=lambda c: (-sum(len(p.matched) for p in c.score), c.record_id))
     return DomainDecision(domain=domain, status="recommended", selected=candidates[0],
