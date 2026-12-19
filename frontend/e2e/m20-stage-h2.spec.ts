@@ -95,7 +95,7 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
   const spatial = page.locator("section").filter({ has: page.getByText("3D storytelling", { exact: true }) }).first();
   await expect(spatial.getByText("Synthetic spatial option")).toBeVisible();
   await expect(spatial.getByText("2D alternative:")).toBeVisible();
-  await expect(spatial.getByText(/Use a labelled sequence of product photographs\./)).toBeVisible();
+  await expect(spatial.getByText("Use a labelled sequence of product photographs.", { exact: true })).toBeVisible();
 
   await page.getByLabel("Interactive 3D rendering is supported").check();
   await page.getByRole("button", { name: "Evaluate creative direction" }).click();
@@ -137,7 +137,7 @@ for (const viewport of [
     const spatialPanel = page.locator("section").filter({ has: page.getByText("3D storytelling", { exact: true }) }).first();
     if (viewport.width <= 390) {
       await expect(spatialPanel.getByText("2D alternative:")).toBeVisible();
-      await expect(spatialPanel.getByText(/Use a labelled sequence of product photographs\./)).toBeVisible();
+      await expect(spatialPanel.getByText("Use a labelled sequence of product photographs.", { exact: true })).toBeVisible();
     }
     const target = await page.getByRole("button", { name: "Evaluate creative direction" }).boundingBox();
     expect(target?.width).toBeGreaterThanOrEqual(24);

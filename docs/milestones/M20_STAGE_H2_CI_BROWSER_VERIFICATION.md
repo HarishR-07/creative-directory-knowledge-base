@@ -2,7 +2,7 @@
 
 ## Status
 
-**CI BUILD PASSED; FIRST BROWSER RUN FAILED — NOT YET BROWSER VERIFIED.** GitHub Actions successfully built the production frontend, started both real services, and passed the 257-test backend suite. The first browser run executed all six cases but failed assertions; see the run and diagnosis below. A correction is prepared locally, but its rerun is pending.
+**CI BUILD PASSED; SECOND BROWSER RUN PARTIALLY PASSED — NOT YET BROWSER VERIFIED.** GitHub Actions built the production frontend, started both real services, and passed the 257-test backend suite. The latest run passed three viewport cases and failed the functional case plus two mobile viewport cases. A selector correction is prepared locally; its rerun is pending.
 
 Workflow: [M20 Stage H2 Linux browser verification](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/workflows/m20-stage-h2-browser.yml)
 
@@ -37,7 +37,7 @@ The workflow uploads Playwright screenshots, HTML report, failure traces/video, 
 | Authenticated API preflight | Passed | FastAPI `TestClient`: synthetic login and knowledge review queue returned 200; integrated recommendation endpoint returned 200 with recommended M19 direction, M20 motion and interaction, and a 2D spatial fallback. |
 | Synthetic review API preflight | Passed | On the disposable SQLite DB, approval and rejection each returned 200; history recorded the respective transition. This was API-level preflight, not browser interaction. |
 | Local production build/browser | Not run | Prior Stage H confirmed Windows Application Control blocks native SWC, and local WASM packages are absent. H2 browser execution is delegated to Linux CI. |
-| Workflow execution on GitHub | Failed browser assertions | [Run #1](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50483251600): npm install/audit, typecheck, production build, backend dependencies, all 257 backend tests, Chromium install, migrations, synthetic seeding and both service health checks passed. All six Playwright tests failed. Artifact [m20-stage-h2-browser-50483251600](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50483251600/artifacts/17307847831) contains report, screenshots, traces, videos and logs. |
+| Workflow execution on GitHub | Browser run #2: 3 passed, 3 failed | Run [#1](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50483251600) passed installation/audit/typecheck/build, all 257 backend tests, app startup and health checks but all six browser cases failed. Run [#2](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50484522549) passed the same CI prerequisites and 3 browser cases; the functional case and mobile 390 × 844 and 360 × 800 failed. Artifact [m20-stage-h2-browser-50484522549](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50484522549/artifacts/17308182448) contains diagnostics. |
 
 The registry was reachable for the pinned Playwright installation and clean install. A separate unprivileged audit attempt failed due registry DNS; the successful clean-install audit and the later official-registry `npm audit` both reported zero vulnerabilities.
 
@@ -57,11 +57,11 @@ The registry was reachable for the pinned Playwright installation and clean inst
 
 | Viewport | CI test | Result | Screenshot |
 |---|---|---|---|
-| 1440 × 900 | Responsive layout test | Failed assertion in run #1; no pass claim | Run #1 artifact |
-| 1280 × 800 | Responsive layout test | Failed assertion in run #1; no pass claim | Run #1 artifact |
-| 768 × 1024 | Responsive layout test | Failed assertion in run #1; no pass claim | Run #1 artifact |
-| 390 × 844 | Responsive layout test | Failed assertion in run #1; no pass claim | Run #1 artifact |
-| 360 × 800 | Responsive layout test | Failed assertion in run #1; no pass claim | Run #1 artifact |
+| 1440 × 900 | Responsive layout test | Run #2 passed | Run #2 artifact |
+| 1280 × 800 | Responsive layout test | Run #2 passed | Run #2 artifact |
+| 768 × 1024 | Responsive layout test | Run #2 passed | Run #2 artifact |
+| 390 × 844 | Responsive layout test | Run #2 failed strict locator assertion; rerun pending | Run #2 artifact |
+| 360 × 800 | Responsive layout test | Run #2 failed strict locator assertion; rerun pending | Run #2 artifact |
 
 The functional test also captures the post-evaluation M20 page at 1440 × 900; the responsive tests capture dashboard and evaluated creative-intelligence pages at each viewport. No screenshot is claimed until CI produces and uploads it.
 
@@ -69,10 +69,10 @@ The functional test also captures the post-evaluation M20 page at 1440 × 900; t
 
 The configured browser test fails on any page JavaScript error or HTTP response status 400 or higher. Playwright retains traces and video on failure and produces an HTML report. The current suite uses semantic role/label assertions and verifies the exposed reduced-motion/accessibility text, but it does not yet include a full axe-core WCAG scan. It does not test PostgreSQL, licensed external assets, or an actual 3D renderer; the application explicitly renders a static spatial concept and labels that no 3D renderer is loaded.
 
-The first Linux run proves the real production app built, the backend and frontend started, and the browser could submit the integrated M18/M19/M20 request successfully. Its functional test and all five responsive cases then failed on an assertion expecting `Synthetic button confirmation` in a locator/result where the assertion was not valid. Root cause review found the disposable test’s M20 context/fallback expectations were inconsistent with the integrated API request (including default device/performance values), and the test looked for fallback content at widths where it is not selected. The fixtures and assertions have been corrected locally; the correction rerun has not yet executed. Run #1 therefore does not establish browser functional success or any passed viewport.
+Run #1 proves the real production app built and both services started; all its browser tests failed on a motion-record assertion. Run #2 then passed three responsive viewports (1440 × 900, 1280 × 800, 768 × 1024). The responsive mobile cases failed because the 2D text appears in both its labelled fallback paragraph and contract definition, which made a broad Playwright locator ambiguous. The functional test also failed in run #2; its assertion failure remains under diagnosis. The fallback locator is now exact-text scoped. Run #3 is pending, so the responsive and functional suite is not yet fully passed.
 
 Locally, a clean frontend `npm ci` stalled without output or a live Node/npm process and was stopped; local frontend typecheck/build/browser were not rerun. The backend virtual environment successfully migrated and seeded the corrected throwaway SQLite database, and the full backend suite passed 257/257. A FastAPI TestClient call against that same disposable database returned HTTP 200 and confirmed M19 visual, M20 motion and interaction recommendations, plus the 2D spatial fallback. Those checks are API preflight only, not browser verification.
 
 ## Final status
 
-**Stage H2: CORRECTION READY; CI RERUN PENDING. M20 remains PARTIALLY COMPLETE — NOT VERIFIED.** The correction must be committed and pushed to the M20 branch so the workflow reruns. Inspect the new run and artifact, and do not upgrade M20's status based on a green build, test discovery, API preflight, or workflow configuration without successful browser assertions at all five viewports.
+**Stage H2: SELECTOR CORRECTION READY; CI RERUN PENDING. M20 remains PARTIALLY COMPLETE — NOT VERIFIED.** The exact-text locator correction must be pushed to trigger run #3. Inspect its logs and artifacts; do not upgrade M20's status without a passing functional scenario and all five viewport cases.
