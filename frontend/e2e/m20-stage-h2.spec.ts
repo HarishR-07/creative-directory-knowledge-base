@@ -69,7 +69,7 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
   await page.getByLabel("Primary conversion").fill("Start a trial");
   await page.getByRole("button", { name: "Evaluate brief" }).click();
   await expect(page.getByRole("heading", { name: "Typography hierarchy" })).toBeVisible();
-  await expect(page.getByText("Fixture Interface", { exact: false })).toBeVisible();
+  await expect(page.locator("small").filter({ hasText: "Fixture Interface" }).first()).toBeVisible();
 
   await page.goto("/creative-intelligence");
   await expect(page.getByRole("heading", { name: "Motion, interaction & storytelling" })).toBeVisible();
@@ -100,7 +100,7 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
   await page.getByLabel("Interactive 3D rendering is supported").check();
   await page.getByRole("button", { name: "Evaluate creative direction" }).click();
   const spatialAfter3d = page.locator("section").filter({ has: page.getByText("3D storytelling", { exact: true }) }).first();
-  await expect(spatialAfter3d.getByText("use 3d", { exact: true })).toBeVisible();
+  await expect(spatialAfter3d.getByRole("heading", { name: "use 3d", exact: true })).toBeVisible();
   await expect(spatialAfter3d.getByText(/Spatial concept · no 3D renderer loaded/)).toBeVisible();
 
   await mkdir(screenshots, { recursive: true });
