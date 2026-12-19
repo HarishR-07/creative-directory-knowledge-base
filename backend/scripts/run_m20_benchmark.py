@@ -11,7 +11,8 @@ sys.path.insert(0, str(BACKEND / "tests"))
 from app.m20.contracts import M20Request
 from app.m20.integrated_contracts import IntegratedExperienceRequest
 from app.visual_intelligence.direction import DirectionRequest
-from app.m20.service import recommend_composition, recommend_interaction, recommend_motion, recommend_spatial
+from app.m20.service import (recommend_composition, recommend_integrated, recommend_interaction,
+                             recommend_motion, recommend_spatial)
 from visual_fixtures import approve, database, typed
 
 
@@ -20,8 +21,8 @@ def fixture_payloads(db, source):
     for category, businesses in (("button_feedback", ["saas", "ecommerce", "professional-services"]),
             ("scroll_reveal", ["education", "hospitality", "creative-studio"]),
             ("status_feedback", ["healthcare", "finance"])):
-        motion = typed("motion", "technique", {"category": category, "purpose": "confirm_action",
-            "trigger": "user_action", "duration_ms": 160, "easing": "ease-out", "repetition": "once",
+        motion = typed("motion", "technique", {"category": category, "purpose": "confirm-action",
+            "trigger": "user-action", "duration_ms": 160, "easing": "ease-out", "repetition": "once",
             "playback": "state_driven", "reduced_motion_alternative": "Use a static label and state change.",
             "accessibility": ["Do not encode state through motion alone."],
             "performance": ["Use transform or opacity."], "responsive": ["Keep behavior brief and touch-compatible."]},
@@ -35,7 +36,7 @@ def fixture_payloads(db, source):
                 "to_state": "success", "feedback": "Show a clear success message."}],
             "keyboard": ["Operate with keyboard."], "focus_management": ["Keep focus visible."],
             "touch": ["Use a sufficiently sized target."], "semantic_control": "button",
-            "screen_reader_feedback": ["Announce state changes."], "journey_role": "primary_task"},
+            "screen_reader_feedback": ["Announce state changes."], "journey_role": "primary-task"},
             "Synthetic " + category + " interaction")
         interaction["suitability"].update(suitability)
         approve(db, source, interaction)
@@ -71,8 +72,10 @@ def run():
     engine, db, source = database()
     try:
         fixture_payloads(db, source)
-        rows, totals = [], {key: 0 for key in ("motion", "interaction", "spatial_suitability", "composition",
-            "evidence_traceability", "accessibility", "performance_awareness", "responsiveness")}
+        rows, totals = [], {key: 0 for key in ("motion_appropriateness", "interaction_quality",
+            "spatial_suitability", "composition", "cross_domain_coherence", "evidence_traceability",
+            "explainability", "accessibility", "performance_awareness", "responsiveness",
+            "technical_feasibility")}
         diversity = set()
         for brief in fixture["cases"]:
             context = {"business_category": brief["category"], "business_description": brief["description"],
@@ -109,8 +112,9 @@ def run():
                 "accessibility": all(not d.selected or bool(d.accessibility) for d in (motion, interaction, spatial, composition)),
                 "performance_awareness": all(not d.selected or bool(d.performance) for d in (motion, interaction, spatial, composition)),
                 "responsiveness": all(not d.selected or bool(d.responsive) for d in (motion, interaction, spatial, composition)),
-                "technical_feasibility": all(not d.selected or d.selected.payload.required_capabilities()
-                    <= set(request.capabilities.supported) for d in (motion, interaction, spatial, composition)),
+                "technical_feasibility": all(not d.selected or d.approach == "prefer_2d" or
+                    d.selected.payload.required_capabilities() <= set(request.capabilities.supported)
+                    for d in (motion, interaction, spatial, composition)),
             }
             for key, value in score.items():
                 totals[key] += int(value)

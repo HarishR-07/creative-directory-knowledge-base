@@ -1,0 +1,253 @@
+{
+  "schema_version": "m20_benchmark_report.v1",
+  "fixture": "m20_benchmark.v1",
+  "method": "Deterministic synthetic decision benchmark. Each case is evaluated against declared constraints; no subjective aesthetic quality or production performance is inferred.",
+  "cases": [
+    {
+      "case": "saas-01",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "prefer_2d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "education-02",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "prefer_2d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "healthcare-03",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "prefer_2d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "finance-04",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "prefer_2d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "ecommerce-05",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "prefer_2d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "hospitality-06",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "use_3d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "professional-07",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "prefer_2d",
+        "composition": "recommended"
+      }
+    },
+    {
+      "case": "creative-08",
+      "score": {
+        "motion_appropriateness": true,
+        "interaction_quality": true,
+        "spatial_suitability": true,
+        "composition": true,
+        "cross_domain_coherence": true,
+        "evidence_traceability": true,
+        "explainability": true,
+        "accessibility": true,
+        "performance_awareness": true,
+        "responsiveness": true,
+        "technical_feasibility": true
+      },
+      "approaches": {
+        "motion": "recommended",
+        "interaction": "recommended",
+        "spatial": "use_3d",
+        "composition": "recommended"
+      }
+    }
+  ],
+  "scores": {
+    "motion_appropriateness": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "interaction_quality": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "spatial_suitability": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "composition": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "cross_domain_coherence": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "evidence_traceability": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "explainability": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "accessibility": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "performance_awareness": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "responsiveness": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    },
+    "technical_feasibility": {
+      "points": 8,
+      "possible": 8,
+      "rate": 1.0
+    }
+  },
+  "motion_direction_diversity": {
+    "distinct_categories": 3,
+    "observed": [
+      "button_feedback",
+      "scroll_reveal",
+      "status_feedback"
+    ]
+  },
+  "limitations": [
+    "Synthetic, internally approved benchmark fixtures are not production knowledge.",
+    "Scores validate rule behavior and provenance plumbing, not subjective design quality or measured performance.",
+    "Cross-domain visual direction quality requires approved M18/M19 knowledge and human review."
+  ]
+}
