@@ -3,6 +3,7 @@ from app.visual_intelligence.catalogue import retrieve
 from app.visual_intelligence.contracts import Candidate
 from app.m20.recommendation_contracts import M20Recommendation
 from app.visual_intelligence.service import recommend
+from app.visual_intelligence.context import normalize
 
 
 def matches_context(payload, context):
@@ -12,7 +13,7 @@ def matches_context(payload, context):
         ("complexity", [context.product_complexity] if context.product_complexity else []))
     for field, requested in dimensions:
         available = getattr(payload.suitability, field)
-        if requested and available and not {v.casefold() for v in requested} & {v.casefold() for v in available}:
+        if requested and available and not {normalize(v) for v in requested} & {normalize(v) for v in available}:
             return False
     return True
 
@@ -40,17 +41,15 @@ def recommend_knowledge(db, domain, request, kind, approach, predicate=None):
     if base.status != "recommended":
         return M20Recommendation(domain=domain, status=base.status, approach=approach,
             reasons=base.reasons, limitations=base.missing)
-    lookup = {row[0]: row for row in rows}
     candidates = [item for item in ([base.selected] if base.selected else []) + base.alternatives
-                  if item.record_id in lookup]
+                  if item]
     if not candidates:
         return M20Recommendation(domain=domain, status="no_eligible_candidates", approach=approach,
             reasons=["No approved record passed the requested contextual suitability checks."],
             limitations=["No suitable candidate was available."])
     return M20Recommendation(domain=domain, status="recommended", approach=approach,
-        selected=candidate(lookup[candidates[0].record_id]),
-        alternatives=[candidate(lookup[item.record_id]) for item in candidates[1:request.limit]],
-        reasons=["Selected from validated, approved knowledge using brief suitability and stable catalogue ordering."],
+        selected=candidates[0], alternatives=candidates[1:request.limit],
+        reasons=base.reasons,
         accessibility=["Honor the record's accessibility requirements and preserve equivalent information."],
         performance=["Verify runtime behavior on target devices; this service does not measure page performance."],
         limitations=list(candidates[0].limitations))

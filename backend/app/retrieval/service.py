@@ -5,7 +5,7 @@ from hashlib import sha256
 import math
 import re
 
-from sqlalchemy import exists, func, or_, select
+from sqlalchemy import case, exists, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import AuditLog, KnowledgeChunk, KnowledgeEmbedding, KnowledgeFacet, KnowledgeItem, Source
@@ -158,20 +158,18 @@ def search_knowledge(
 
     statement = _filtered_items(category, industry, technology, evidence_only)
     keyword_conditions = []
+    term_scores = []
     for term in terms:
         escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         pattern = f"%{escaped}%"
-        keyword_conditions.extend(
-            [KnowledgeItem.title.ilike(pattern, escape="\\"), KnowledgeItem.summary.ilike(pattern, escape="\\"), KnowledgeItem.details.ilike(pattern, escape="\\")]
-        )
-    keyword_statement = statement.where(or_(*keyword_conditions)).limit(max(limit * 4, 40))
+        matches = [KnowledgeItem.title.ilike(pattern, escape="\\"), KnowledgeItem.summary.ilike(pattern, escape="\\"), KnowledgeItem.details.ilike(pattern, escape="\\")]
+        keyword_conditions.extend(matches)
+        term_scores.append(case((or_(*matches), 1), else_=0))
+    keyword_statement = (statement.where(or_(*keyword_conditions))
+                         .order_by(sum(term_scores).desc(), KnowledgeItem.id)
+                         .limit(max(limit * 4, 40)))
     keyword_items = list(db.scalars(keyword_statement))
     keyword_rank: dict[str, int] = {}
-    term_set = set(terms)
-    keyword_items.sort(
-        key=lambda item: sum(term in f"{item.title} {item.summary} {item.details or ''}".casefold() for term in term_set),
-        reverse=True,
-    )
     for rank, item in enumerate(keyword_items, start=1):
         keyword_rank[item.id] = rank
 
@@ -228,7 +226,7 @@ def search_knowledge(
         + (1 / (60 + vector_rank[item_id]) if item_id in vector_rank else 0)
         for item_id in all_ids
     }
-    ordered_ids = sorted(all_ids, key=merged_rank.get, reverse=True)[:limit]
+    ordered_ids = sorted(all_ids, key=lambda item_id: (-merged_rank[item_id], item_id))[:limit]
     items = {item.id: item for item in db.scalars(select(KnowledgeItem).where(KnowledgeItem.id.in_(ordered_ids)))}
     results = [
         {

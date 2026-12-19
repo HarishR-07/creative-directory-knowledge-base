@@ -1,12 +1,7 @@
 """Deterministic shared eligibility and contextual ordering."""
-import re
-
 from app.visual_intelligence.catalogue import retrieve
 from app.visual_intelligence.contracts import Candidate, DomainDecision, ScorePart
-
-
-def normalize(value):
-    return "-".join(re.findall(r"[a-z0-9]+", (value or "").casefold()))
+from app.visual_intelligence.context import contextual_score, normalize
 
 
 def recommend(db, domain, request, *, kind=None, predicate=None, catalogue_rows=None):
@@ -44,7 +39,7 @@ def recommend(db, domain, request, *, kind=None, predicate=None, catalogue_rows=
             restricted = True
             issues.update(problems)
             continue
-        if set(payload.suitability.exclusions) & set.union(set(), *dimensions.values()):
+        if {normalize(v) for v in payload.suitability.exclusions} & set.union(set(), *dimensions.values()):
             restricted = True
             continue
         if any(wanted and getattr(payload.suitability, key) and
@@ -78,7 +73,7 @@ def recommend(db, domain, request, *, kind=None, predicate=None, catalogue_rows=
         status = "capability_limited" if limited else "policy_restricted" if restricted else "no_eligible_candidates"
         return DomainDecision(domain=domain, status=status, reasons=["No candidate passed the requested gates.", *sorted(issues)],
                               missing=[domain.value])
-    candidates.sort(key=lambda c: (-sum(len(p.matched) for p in c.score), c.record_id))
+    candidates.sort(key=lambda c: (-contextual_score(c.score, dimensions), c.record_id))
     return DomainDecision(domain=domain, status="recommended", selected=candidates[0],
         alternatives=candidates[1:request.limit], reasons=[
-            "Ordered by structured context matches, then stable record ID. Scores are design ordering aids."])
+            "Ordered by weighted structured context matches, then stable record ID. Scores are design ordering aids."])

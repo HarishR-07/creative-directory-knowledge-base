@@ -1,8 +1,9 @@
 """Spatial storytelling decisions with explicit 2D alternatives."""
 from app.m20.contracts import M20Request
 from app.m20.recommendation_contracts import M20Recommendation
-from app.m20.core import candidate, candidate_rows, recommend_knowledge
+from app.m20.core import candidate_rows, recommend_knowledge
 from app.visual_intelligence.catalogue import retrieve
+from app.visual_intelligence.context import normalize
 from app.visual_intelligence.contracts import Domain
 
 
@@ -17,7 +18,7 @@ def recommend_spatial(db, request: M20Request):
                 performance=["Avoid adding unsubstantiated model transfer or real-time rendering cost."],
                 responsive=["Use a responsive 2D explanation for " + request.target_device + "."])
         return recommend_knowledge(db, Domain.SPATIAL_STORYTELLING, request, "pattern", "use_3d")
-    category = (request.context.business_category or "").casefold().replace(" ", "_").replace("-", "_")
+    category = normalize(request.context.business_category).replace("-", "_")
     relevant_use_cases = {
         "saas": {"data_explanation", "education"},
         "education": {"education", "science", "editorial"},
@@ -25,6 +26,7 @@ def recommend_spatial(db, request: M20Request):
         "finance": {"data_explanation", "education"},
         "ecommerce": {"product_visualisation", "product_exploration", "demonstration"},
         "hospitality": {"architecture", "interior", "environment"},
+        "architecture": {"architecture", "interior", "spatial_storytelling"},
         "professional_services": {"spatial_storytelling", "education"},
         "creative_studio": {"brand_experience", "editorial", "spatial_storytelling"},
     }
@@ -45,23 +47,30 @@ def recommend_spatial(db, request: M20Request):
     prefer_2d = (request.performance_budget == "constrained" or
                  (request.target_device == "mobile" and request.performance_budget != "generous") or
                  request.context.product_complexity == "low")
+    from app.visual_intelligence.service import recommend
+    # A 2D alternative may omit the renderer, while all other gates still apply.
+    supported = set(request.capabilities.supported)
+    alternative_request = request.model_copy(update={"capabilities": request.capabilities.model_copy(
+        update={"supported": sorted(supported | {"interactive-3d"})})})
+    alternative = recommend(db, Domain.SPATIAL_STORYTELLING, alternative_request,
+                            kind="pattern", catalogue_rows=rows)
+    if alternative.status != "recommended":
+        return M20Recommendation(domain=Domain.SPATIAL_STORYTELLING, status=alternative.status,
+            approach="prefer_2d", alternative_text="Use a labelled static diagram or image sequence.",
+            reasons=alternative.reasons, limitations=alternative.missing)
+    chosen = alternative.selected
     if not prefer_2d:
-        supported = set(request.capabilities.supported)
-        capable = [row for row in rows if row[1].required_capabilities() <= supported]
-        if not capable:
-            row = rows[0]
+        if not chosen.payload.required_capabilities() <= supported:
             return M20Recommendation(domain=Domain.SPATIAL_STORYTELLING, status="recommended",
-                selected=candidate(row), approach="prefer_2d", alternative_text=row[1].attributes.two_d_alternative,
+                selected=chosen, approach="prefer_2d", alternative_text=chosen.payload.attributes.two_d_alternative,
                 reasons=["The requested 3D rendering capability is not declared; use the 2D alternative until the implementation engine supports it."],
                 performance=["The 2D alternative avoids adding an unsupported rendering dependency."],
-                accessibility=[row[1].attributes.text_equivalent, row[1].attributes.reduced_motion_alternative],
+                accessibility=[chosen.payload.attributes.text_equivalent, chosen.payload.attributes.reduced_motion_alternative],
                 responsive=["Adapt the 2D alternative for " + request.target_device + "."],
                 limitations=["The creative 3D intent remains conditional on an explicitly declared engine capability."])
-        rows = capable
     if prefer_2d:
-        chosen = candidate(rows[0])
         return M20Recommendation(domain=Domain.SPATIAL_STORYTELLING, status="recommended",
-            selected=chosen, approach="prefer_2d", alternative_text=rows[0][1].attributes.two_d_alternative,
+            selected=chosen, approach="prefer_2d", alternative_text=chosen.payload.attributes.two_d_alternative,
             reasons=["Device, performance or content-complexity constraints favor a simpler 2D presentation."],
             performance=["Avoid model transfer and real-time rendering cost for this brief."],
             accessibility=["A labelled 2D alternative preserves access to the same information."],
