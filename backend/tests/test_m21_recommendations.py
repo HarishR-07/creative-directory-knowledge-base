@@ -46,6 +46,11 @@ class RecommendationTests(unittest.TestCase):
                 self.assertNotEqual(response.quality_assessment.status, "evidence_backed")
                 self.assertEqual(response.quality_assessment.directly_supported_count, 0)
                 self.assertIn("context_composition", system.layout_tokens)
+                self.assertEqual(system.decisions["layout"].recommendation, system.layout_tokens["context_composition"])
+                self.assertEqual(system.decisions["visual_assets"].recommendation, system.visual_asset_guidance["recommendation"])
+                self.assertIn("brand.industry", system.decisions["color"].source_attributes)
+                self.assertIn("industry", system.decisions["color"].recommendation)
+                self.assertTrue(all(not decision.evidence_ids for decision in system.decisions.values()))
                 self.assertIn("Verify", system.typography_roles[0].licensing)
                 results.append((system.layout_tokens["context_composition"],
                                 system.typography_roles[0].family,
