@@ -30,7 +30,7 @@ def recommend(db, domain, request, *, kind=None):
     for record_id, payload, evidence in rows:
         if kind and payload.kind != kind:
             continue
-        problems = payload.eligibility_issues()
+        problems = payload.eligibility_issues() + payload.request_issues(request)
         if problems:
             restricted = True
             issues.update(problems)

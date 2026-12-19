@@ -15,6 +15,7 @@ from app.visual_intelligence.contracts import (
 from app.visual_intelligence.service import recommend
 from app.visual_intelligence.colour import ColourResult, colour_system
 from app.visual_intelligence.layout import LayoutResult, layout_system
+from app.visual_intelligence.imagery import ImageryResult, art_direction
 
 router = APIRouter(prefix="/api/v1/visual", tags=["visual intelligence"])
 Db = Annotated[Session, Depends(get_db)]
@@ -54,3 +55,8 @@ def recommend_colour(request: VisualRequest, db: Db, _: AdminUser):
 @router.post("/layout/system", response_model=LayoutResult)
 def recommend_layout(request: VisualRequest, db: Db, _: AdminUser):
     return layout_system(db, request)
+
+
+@router.post("/imagery/art-direction", response_model=ImageryResult)
+def recommend_art_direction(request: VisualRequest, db: Db, _: AdminUser):
+    return art_direction(db, request)
