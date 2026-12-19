@@ -6,7 +6,7 @@
 
 The backend environment was prepared, all 257 backend tests passed, focused M20 tests passed, the deterministic eight-brief benchmark passed on repeated runs, and disposable SQLite migration/integrity checks passed. M20 introduced no database migration or model tables.
 
-Frontend verification is blocked: npm could not resolve `registry.npmjs.org` for a clean install, so TypeScript, production build, actual browser interaction, and desktop/tablet/mobile layout checks could not run. The branch has not been fetched or pushed. Do not treat M20 as complete until those checks and remote safety checks are completed.
+Frontend verification is blocked: this Codex environment cannot resolve `registry.npmjs.org`, so TypeScript, production build, actual browser interaction, and desktop/tablet/mobile layout checks could not run. The branch has not been fetched or pushed. Do not treat M20 as complete until those checks and remote safety checks are completed.
 
 ## Scope and implementation
 
@@ -66,7 +66,7 @@ Command:
 
 **Blocked.** `npm ci` could not resolve `registry.npmjs.org` (`ENOTFOUND`). Attempts were stopped; the resulting partial `node_modules` is ignored. `npm run typecheck` reports `tsc` is unavailable, and `npm run build` reports `next` is unavailable. These are not successful checks.
 
-The lockfile was incomplete for the existing exact package pins: the initial clean install reported missing Next.js optional Sharp platform entries and `@emnapi/runtime`. The lockfile-only metadata was refreshed; `frontend/package.json` was not changed. The refreshed lockfile still needs a successful clean install in an environment that can reach the npm registry.
+The lockfile was incomplete for the existing exact package pins: the initial clean install reported missing Next.js optional Sharp platform entries and `@emnapi/runtime`. The lockfile-only metadata was refreshed; `frontend/package.json` was not changed. The refreshed lockfile still needs a successful clean install in an environment that can reach the npm registry. Current network diagnosis: npm registry is the default `https://registry.npmjs.org/`; npm `proxy` and `https-proxy` are unset. `Resolve-DnsName registry.npmjs.org` returned Access is denied, and HTTPS returned “No such host is known.” No additional npm install retry was made. Git Bash is installed at `C:\Program Files\Git\bin\bash.exe`, but launching it from this Codex sandbox failed with `NtCreateDirectoryObject ... 0xC0000022`, so its host network path could not be tested here.
 
 There is no lint script in `frontend/package.json`. No separate frontend unit test command is configured.
 
@@ -86,7 +86,7 @@ The repository has an existing browser smoke-test script, but it requires the pr
 - `test_migration_0007.py`: 1 test passed.
 - `test_evidence_curation.py`: 8 tests passed, including pending/review and upgrade/downgrade behavior.
 
-M20 uses the existing approved snapshot and review-attestation filtering. M20 tests verify that pending proposals do not enter approved recommendations and that 2D fallback respects capabilities. Application import succeeded and Uvicorn reported startup complete against a disposable SQLite URL. A separate HTTP health probe from another isolated shell timed out, so no successful health response is claimed. No production database was opened or modified. PostgreSQL behavior remains untested because the Windows security policy blocks the installed psycopg native wrapper.
+M20 uses the existing approved snapshot and review-attestation filtering. M20 tests verify that pending proposals do not enter approved recommendations and that 2D fallback respects capabilities. Application import succeeded. A disposable SQLite Uvicorn server returned HTTP `200` and `{"status":"ok"}` from `/health` when the server and probe ran in the same process namespace. The earlier timeout came from probing across separate isolated shells; it did not establish backend failure or health. No production database was opened or modified. PostgreSQL behavior remains untested because the Windows security policy blocks the installed psycopg native wrapper.
 
 ## Repairs and commits
 
@@ -116,7 +116,26 @@ $env:DATABASE_URL='sqlite:///./m20_disposable_verify.db'
 # SQLite integrity was checked with PRAGMA integrity_check, then the disposable file was removed.
 ```
 
-The npm commands are recorded as failed/blocked by unavailable registry access and missing installed executables.
+The npm commands are recorded as failed/blocked by unavailable registry access and missing installed executables. In Windows Git Bash on the host (outside the Codex sandbox), run this single registry check first:
+
+```bash
+getent hosts registry.npmjs.org
+curl -sS -o /dev/null -w '%{http_code}\n' --connect-timeout 5 --max-time 10 https://registry.npmjs.org/-/ping
+npm config get registry
+npm config get proxy
+npm config get https-proxy
+```
+
+If DNS and HTTPS work and the registry is the standard URL, continue from Git Bash:
+
+```bash
+cd /c/Users/HARISH/Projects/CreativeDirectory-M20/frontend
+npm ci
+npm run typecheck
+npm run build
+```
+
+Do not set an alternate registry or disable TLS. If the host check also fails, provide its DNS, curl and npm output to the network administrator; do not repeat the install until access is restored.
 
 ## Git and remote
 
@@ -130,4 +149,4 @@ The original OneDrive checkout was not used. The virtual environment, Python cac
 
 ## Next action
 
-In an environment with npm registry access, run `npm ci`, `npm run typecheck`, and `npm run build`; then launch the isolated app and complete actual browser and viewport checks, including the M20 page. Update this report with those results. After all required checks pass, fetch the remote branch, verify it is a fast-forward, and push normally. If any check remains blocked or fails, keep the status **PARTIALLY COMPLETE — NOT VERIFIED**.
+After the host Git Bash network check succeeds, run the listed frontend commands. Then start the backend with a disposable SQLite URL and safe local test credentials, confirm `/health` returns HTTP 200, and start Next.js. Open `/creative-intelligence` in a real browser, exercise recommendations, 2D fallback and reduced-motion behavior, and inspect network/console output at 1440×900, 1280×800, 768×1024, 390×844 and 360×800. Record each actual result here. After all required checks pass, fetch the remote branch, verify it is a fast-forward, and push normally. If any check remains blocked or fails, keep the status **PARTIALLY COMPLETE — NOT VERIFIED**.
