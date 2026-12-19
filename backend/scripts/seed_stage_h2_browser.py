@@ -69,16 +69,15 @@ def add_visual_and_m20_fixtures(db, source):
     approve(db, source, component)
 
     motion = motion_data()
-    make_suitable(motion)
+    motion["suitability"].update(categories=["saas"], purposes=["product"])
     approve(db, source, motion)
 
     interaction = interaction_data()
-    make_suitable(interaction)
+    interaction["suitability"].update(categories=["saas"], purposes=["product"])
     approve(db, source, interaction)
 
     spatial = spatial_data(use_case="data_explanation", category="saas")
-    make_suitable(spatial)
-    spatial["suitability"]["purposes"] = ["product"]
+    spatial["suitability"].update(categories=["saas"], purposes=["product"])
     approve(db, source, spatial)
 
 

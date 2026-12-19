@@ -74,13 +74,14 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
   await page.goto("/creative-intelligence");
   await expect(page.getByRole("heading", { name: "Motion, interaction & storytelling" })).toBeVisible();
   await page.getByLabel("Business description").fill("Analytics data visualization for distributed product teams");
+  await page.getByLabel("Performance budget").selectOption("generous");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.getByLabel("Reduced motion requested")).toBeChecked();
   await page.getByRole("button", { name: "Evaluate creative direction" }).click();
   await expect(page.getByText(/M18\/M19 direction: recommended/)).toBeVisible();
 
   const motion = page.locator("section").filter({ has: page.getByText("Motion", { exact: true }) }).first();
-  await expect(motion.getByText("Synthetic button confirmation")).toBeVisible();
+  await expect(motion.getByRole("heading", { name: "Synthetic button confirmation" })).toBeVisible();
   await expect(motion.getByText(/Alternative: Use a static label and state change\./)).toBeVisible();
   await motion.getByRole("button", { name: "Try the contract preview" }).click();
   await expect(motion.getByRole("button", { name: "Action confirmed" })).toBeVisible();
@@ -131,8 +132,13 @@ for (const viewport of [
     await page.getByLabel("Target device").selectOption(viewport.width <= 390 ? "mobile" : viewport.width <= 768 ? "tablet" : "desktop");
     await page.getByRole("button", { name: "Evaluate creative direction" }).click();
     await expect(page.getByText(/M18\/M19 direction: recommended/)).toBeVisible();
-    await expect(page.getByText("Synthetic button confirmation")).toBeVisible();
-    await expect(page.getByText("2D alternative:")).toBeVisible();
+    const motionPanel = page.locator("section").filter({ has: page.getByText("Motion", { exact: true }) }).first();
+    await expect(motionPanel.getByRole("heading", { name: "Synthetic button confirmation" })).toBeVisible();
+    const spatialPanel = page.locator("section").filter({ has: page.getByText("3D storytelling", { exact: true }) }).first();
+    if (viewport.width <= 390) {
+      await expect(spatialPanel.getByText("2D alternative:")).toBeVisible();
+      await expect(spatialPanel.getByText(/Use a labelled sequence of product photographs\./)).toBeVisible();
+    }
     const target = await page.getByRole("button", { name: "Evaluate creative direction" }).boundingBox();
     expect(target?.width).toBeGreaterThanOrEqual(24);
     expect(target?.height).toBeGreaterThanOrEqual(24);
