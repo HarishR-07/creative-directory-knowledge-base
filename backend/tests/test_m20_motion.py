@@ -6,7 +6,7 @@ from visual_fixtures import approve, database, typed
 
 
 def motion_data():
-    data = typed("motion", "technique", {"category": "button_feedback", "purpose": "confirm_action",
+    data = typed("motion", "technique", {"category": "button_feedback", "purpose": "confirm-action",
         "trigger": "activation", "duration_ms": 160, "easing": "ease-out", "repetition": "once",
         "playback": "state_driven", "reduced_motion_alternative": "Use a static label and state change.",
         "accessibility": ["Never encode success through movement alone."],

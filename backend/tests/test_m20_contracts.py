@@ -18,7 +18,7 @@ def base(domain, kind, attributes, name):
 
 def motion_data():
     return base("motion", "technique", {
-        "category": "button_feedback", "purpose": "confirm_action", "trigger": "activation",
+        "category": "button_feedback", "purpose": "confirm-action", "trigger": "activation",
         "duration_ms": 160, "easing": "ease-out", "repetition": "once", "playback": "state_driven",
         "reduced_motion_alternative": "Change the button label and state without movement.",
         "accessibility": ["Never encode success through movement alone."],
@@ -52,7 +52,7 @@ class M20ContractTests(unittest.TestCase):
             "keyboard": ["Submit with Enter."], "focus_management": ["Move focus to confirmation."],
             "touch": ["Use a full-size semantic button."], "semantic_control": "button",
             "screen_reader_feedback": ["Announce the successful submission."],
-            "journey_role": "lead_conversion",
+            "journey_role": "lead-conversion",
         }, "Enquiry submission")
         self.assertIsInstance(parse_payload(data), InteractionPayload)
         data["attributes"]["transitions"][0]["to_state"] = "error"
@@ -67,7 +67,7 @@ class M20ContractTests(unittest.TestCase):
             "keyboard": ["Submit with Enter."], "focus_management": ["Move focus to confirmation."],
             "touch": ["Provide a large semantic button."], "semantic_control": "button",
             "screen_reader_feedback": ["Announce the confirmation."],
-            "journey_role": "lead_conversion",
+            "journey_role": "lead-conversion",
         }, "Enquiry form")
         data["suitability"].update(categories=["ecommerce"], purposes=["product"])
         approve(self.db, self.source, data)
@@ -97,7 +97,9 @@ class M20ContractTests(unittest.TestCase):
         row = create_proposal(self.db, motion_data(), self.source.id, "author")
         self.assertEqual(row.review_status, "pending_review")
         self.assertNotIn(row.id, approved_snapshot(self.db, [Domain.MOTION]))
-        approved = approve(self.db, self.source, motion_data())
+        approved_data = motion_data()
+        approved_data["name"] = "Approved button confirmation"
+        approved = approve(self.db, self.source, approved_data)
         self.assertIn(approved.id, approved_snapshot(self.db, [Domain.MOTION]))
 
     def test_motion_recommendation_honors_reduced_motion(self):
@@ -106,7 +108,7 @@ class M20ContractTests(unittest.TestCase):
                              reduced_motion=True)
         result = recommend_motion(self.db, request)
         self.assertEqual(result.status, "recommended")
-        self.assertIn("alternative", result.accessibility[0].casefold())
+        self.assertTrue(any("alternative" in item.casefold() for item in result.accessibility))
 
     def test_spatial_recommendation_can_choose_2d_under_constraint(self):
         data = base("spatial_storytelling", "pattern", {

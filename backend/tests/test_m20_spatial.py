@@ -15,7 +15,8 @@ def spatial_data(use_case="product_visualisation", category="ecommerce"):
         "fallback": "Show a labelled still image.", "keyboard_controls": ["Provide labelled rotate controls."],
         "text_equivalent": "Describe dimensions and product features.",
         "reduced_motion_alternative": "Keep the selected view still."}, "Synthetic spatial option")
-    data["suitability"].update(categories=[category], purposes=["product discovery"])
+    data["suitability"].update(categories=[category], purposes=["product-discovery"])
+    data["constraints"] = {"capabilities": ["interactive-3d"]}
     return data
 
 
@@ -30,12 +31,21 @@ class SpatialSuitabilityTests(unittest.TestCase):
     def test_product_use_case_can_recommend_3d_with_fallbacks(self):
         approve(self.db, self.source, spatial_data())
         request = M20Request(context={"business_category": "ecommerce", "purpose": "product discovery"},
-            target_device="desktop", performance_budget="generous", capabilities={"supported": ["webgl"]})
+            target_device="desktop", performance_budget="generous", capabilities={"supported": ["interactive-3d"]})
         result = recommend_spatial(self.db, request)
         self.assertEqual(result.status, "recommended")
         self.assertEqual(result.approach, "use_3d")
         self.assertTrue(result.accessibility)
         self.assertTrue(result.performance)
+
+    def test_missing_3d_capability_selects_the_2d_fallback(self):
+        approve(self.db, self.source, spatial_data())
+        request = M20Request(context={"business_category": "ecommerce", "purpose": "product discovery"},
+            target_device="desktop", performance_budget="standard")
+        result = recommend_spatial(self.db, request)
+        self.assertEqual(result.status, "recommended")
+        self.assertEqual(result.approach, "prefer_2d")
+        self.assertIn("capability", result.reasons[0])
 
     def test_mobile_performance_constraints_prefer_2d(self):
         approve(self.db, self.source, spatial_data())

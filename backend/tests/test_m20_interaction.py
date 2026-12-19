@@ -17,7 +17,7 @@ def interaction_data(category="form"):
         "touch": ["Keep the submit target large enough for touch."], "semantic_control": "button",
         "screen_reader_feedback": ["Announce the confirmation and error message."],
         "empty_error_loading": ["Describe empty results, errors and pending submission."],
-        "journey_role": "lead_conversion"}, "Enquiry form " + category)
+        "journey_role": "lead-conversion"}, "Enquiry form " + category)
     data["suitability"].update(categories=["saas"], purposes=["product"])
     return data
 

@@ -96,6 +96,18 @@ class DesignKnowledgeReference(BaseModel):
     relevance_reason: str | None = None
 
 
+class BrandProfile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["brand_profile.v2"] = "brand_profile.v2"
+    attributes: list[ProfileAttribute]
+    design_knowledge: list[DesignKnowledgeReference] = Field(default_factory=list)
+    missing_information: list[str]
+    assumptions: list[str] = Field(default_factory=list)
+    questions: list[str]
+    limitations: list[str] = Field(default_factory=list)
+
+
 class CreativeDecisionObject(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -351,18 +363,6 @@ class WebsiteBlueprintResponse(BaseModel):
     blueprint: WebsiteBlueprint
     typography_intelligence: EngineTypographyResponse | None = None
     visual_intelligence: DirectionResult | None = None
-
-
-class BrandProfile(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    schema_version: Literal["brand_profile.v2"] = "brand_profile.v2"
-    attributes: list[ProfileAttribute]
-    design_knowledge: list[DesignKnowledgeReference] = Field(default_factory=list)
-    missing_information: list[str]
-    assumptions: list[str] = Field(default_factory=list)
-    questions: list[str]
-    limitations: list[str] = Field(default_factory=list)
 
 
 class CreativeDecision(BaseModel):
