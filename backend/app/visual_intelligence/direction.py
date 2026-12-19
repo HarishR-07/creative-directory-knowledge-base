@@ -91,6 +91,9 @@ class VisualDirection(Contract):
     palette: Candidate
     typography: EngineTypographyResponse
     layout: Candidate
+    composition: Candidate | None = None
+    spacing: Candidate | None = None
+    hierarchy: Candidate | None = None
     art_direction: Candidate
     image: Candidate | None = None
     components: list[Candidate]
@@ -211,9 +214,11 @@ def recommend_direction(db, request: DirectionRequest) -> DirectionResult:
             setattr(tc, field, value)
     typography = request_typography(db, typography_request)
     domains = [Domain.COLOUR_PALETTE, Domain.LAYOUT, Domain.ART_DIRECTION, Domain.COMPONENT, Domain.DIRECTION,
-               Domain.IMAGERY, Domain.INTERFACE, Domain.SPACING]
+               Domain.IMAGERY, Domain.INTERFACE, Domain.SPACING, Domain.COMPOSITION, Domain.HIERARCHY]
     rows = retrieve(db, domains)
     linked = {rid: payload for rid, payload, _ in rows}
+    linked_candidates = {rid: Candidate(record_id=rid, payload=payload, evidence=evidence, score=[],
+        limitations=list(payload.provenance.limitations)) for rid, payload, evidence in rows}
     selection_context = ctx.model_copy(update={field: getattr(request, field) or getattr(ctx, field)
         for field in ("primary_conversion", "content_density", "product_complexity")})
     base = VisualRequest(context=selection_context, capabilities=request.capabilities, limit=3)
@@ -298,6 +303,9 @@ def recommend_direction(db, request: DirectionRequest) -> DirectionResult:
         identity = sha256(json.dumps([ids, typography.decision.system.system_id, request.theme]).encode()).hexdigest()
         directions.append(VisualDirection(id=identity, name=palette.payload.name + " / " + layout.payload.name,
             personality=ctx.personality, context=selection_context, palette=palette, typography=typography, layout=layout,
+            composition=linked_candidates.get(layout.payload.attributes.composition_id),
+            spacing=linked_candidates.get(layout.payload.attributes.spacing_id),
+            hierarchy=linked_candidates.get(layout.payload.attributes.hierarchy_id),
             art_direction=art, image=image, components=list(components), template=template, checks=checks, ranking=ranking,
             tradeoffs=["Visual coherence and rendered behavior require human review."],
             limitations=["Performance is unmeasured. Asset delivery is outside this direction."]))

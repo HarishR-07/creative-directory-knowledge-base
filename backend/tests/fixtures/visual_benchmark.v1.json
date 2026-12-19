@@ -1,0 +1,14 @@
+{
+  "schema_version": "visual_benchmark.v1",
+  "briefs": [
+    {"id":"healthcare","category":"healthcare","description":"Community clinic with routine appointments","audience":"patients","personality":"reassuring","conversion":"Request an appointment","group":"calm"},
+    {"id":"professional","category":"professional-services","description":"Independent accounting practice","audience":"small businesses","personality":"established","conversion":"Book a consultation","group":"calm"},
+    {"id":"saas","category":"saas","description":"Team scheduling software","audience":"operations teams","personality":"precise","conversion":"Start a trial","group":"product"},
+    {"id":"education","category":"education","description":"Adult learning library","audience":"learners","personality":"welcoming","conversion":"Explore courses","group":"calm"},
+    {"id":"studio","category":"creative-studio","description":"Independent visual design practice","audience":"creative directors","personality":"expressive","conversion":"View projects","group":"expressive"},
+    {"id":"ecommerce","category":"ecommerce","description":"Online stationery shop","audience":"shoppers","personality":"direct","conversion":"Browse products","group":"product"},
+    {"id":"hospitality","category":"hospitality","description":"Small coastal hotel","audience":"travellers","personality":"warm","conversion":"Check availability","group":"expressive"},
+    {"id":"finance","category":"finance","description":"Personal finance education service","audience":"customers","personality":"trustworthy","conversion":"Read the guide","group":"product"}
+  ],
+  "integrity_cases": ["empty", "pending_only", "forbidden_colour", "missing_capability", "unverified_asset"]
+}

@@ -110,7 +110,8 @@ export default function TypographyCatalogue({ onReview }: { onReview: (entry: Re
   return <div className="typography-catalogue">
     <section className="panel">
       <div className="panel-heading"><div><h2>Typography catalogue</h2><p>Browse sourced families and editorial proposals.</p></div>
-        <Link href="/typography-preview">Open typography preview</Link></div>
+        <div><Link href="/typography-preview">Open typography preview</Link>{" · "}
+          <Link href="/visual-preview">Open visual intelligence preview</Link></div></div>
       <div className="type-filters" onChange={() => setPage(1)}>
         <label>Search<input value={query} onChange={e => setQuery(e.target.value)} placeholder="Family, role or keyword" /></label>
         <label>Record type<select value={kind} onChange={e => setKind(e.target.value)}><option value="">All types</option>{Object.entries(labels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>

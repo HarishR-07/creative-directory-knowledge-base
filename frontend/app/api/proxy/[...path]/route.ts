@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOrigin } from "../../../../lib/same-origin";
 
 const COOKIE_NAME = "creative_directory_admin";
 const API_ORIGIN = process.env.BACKEND_API_URL ?? "http://127.0.0.1:8000";
@@ -17,7 +18,7 @@ async function proxy(request: NextRequest, context: RouteContext) {
   if (!["GET", "POST", "PUT", "PATCH"].includes(method)) {
     return NextResponse.json({ detail: "Method not allowed" }, { status: 405 });
   }
-  if (method !== "GET" && request.headers.get("origin") !== request.nextUrl.origin) {
+  if (method !== "GET" && !isSameOrigin(request)) {
     return NextResponse.json({ detail: "Cross-origin request rejected" }, { status: 403 });
   }
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isSameOrigin } from "../../../lib/same-origin";
 
 const COOKIE_NAME = "creative_directory_admin";
 const API_ORIGIN = process.env.BACKEND_API_URL ?? "http://127.0.0.1:8000";
@@ -11,7 +12,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin) {
+  if (!isSameOrigin(request)) {
     return NextResponse.json({ detail: "Cross-origin request rejected" }, { status: 403 });
   }
   if (Number(request.headers.get("content-length") ?? 0) > 4096) {
@@ -52,7 +53,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin) {
+  if (!isSameOrigin(request)) {
     return NextResponse.json({ detail: "Cross-origin request rejected" }, { status: 403 });
   }
   const response = NextResponse.json({ authenticated: false }, { headers: { "Cache-Control": "no-store" } });
