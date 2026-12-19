@@ -182,6 +182,10 @@ class VisualPayload(Contract):
     def request_issues(self, request) -> list[str]:
         return []
 
+    def validate_link(self, target: "VisualPayload"):
+        if target.kind == "principle":
+            raise ValueError("References require a concrete typed record")
+
     @model_validator(mode="after")
     def evidence_paths(self):
         data = self.model_dump(mode="json")

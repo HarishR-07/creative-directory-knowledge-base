@@ -41,7 +41,8 @@ def validate_record(db, row, *, approval=False, lookup=None):
         target = get(DesignIntelligenceRecord, ref)
         if ref == row.id or not target or target.domain != domain:
             raise ValueError("Invalid visual reference")
-        parse_record(target)
+        target_payload = parse_record(target)
+        payload.validate_link(target_payload)
         if approval and target.review_status != "approved":
             raise ValueError("Referenced visual records must be approved")
     return payload
@@ -79,6 +80,7 @@ def create_proposal(db, data, source_id, actor):
 
 def approved_snapshot(db, domains):
     """Read a single snapshot without autoflush. Require latest valid human attestation."""
+    requested = {d.value for d in domains}
     r, a, s = DesignIntelligenceRecord, AuditLog, Source
     from sqlalchemy import and_
     with db.no_autoflush:
@@ -87,7 +89,7 @@ def approved_snapshot(db, domains):
             .select_from(r).outerjoin(s, s.id == r.source_id).outerjoin(a, and_(
                 a.entity_id == r.id, a.entity_type == "design_intelligence_record",
                 a.action == "design_intelligence_record.reviewed"))
-            .where(r.domain.in_([d.value for d in domains]), r.review_status == "approved")).mappings())
+            .where(r.domain.in_([d.value for d in Domain]), r.review_status == "approved")).mappings())
     from types import SimpleNamespace
     rows, sources, events = {}, {}, defaultdict(list)
     for item in joined:
@@ -127,7 +129,7 @@ def approved_snapshot(db, domains):
             break
         for key in invalid:
             valid.pop(key)
-    return valid
+    return {key: row for key, row in valid.items() if row.domain in requested}
 
 
 def evidence_for(record_id, payload):

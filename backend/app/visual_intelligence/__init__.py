@@ -2,3 +2,4 @@
 from app.visual_intelligence import colour
 from app.visual_intelligence import layout
 from app.visual_intelligence import imagery
+from app.visual_intelligence import components

@@ -9,7 +9,7 @@ def normalize(value):
     return "-".join(re.findall(r"[a-z0-9]+", (value or "").casefold()))
 
 
-def recommend(db, domain, request, *, kind=None):
+def recommend(db, domain, request, *, kind=None, predicate=None):
     if not request.context.purpose and not request.context.business_category:
         return DomainDecision(domain=domain, status="insufficient_request_context",
             reasons=["A business category or website purpose is required."], missing=["purpose or category"])
@@ -29,6 +29,8 @@ def recommend(db, domain, request, *, kind=None):
     }
     for record_id, payload, evidence in rows:
         if kind and payload.kind != kind:
+            continue
+        if predicate and not predicate(payload):
             continue
         problems = payload.eligibility_issues() + payload.request_issues(request)
         if problems:
