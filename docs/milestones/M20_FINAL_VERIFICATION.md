@@ -6,7 +6,7 @@
 
 The backend environment was prepared, all 257 backend tests passed, focused M20 tests passed, the deterministic eight-brief benchmark passed on repeated runs, and disposable SQLite migration/integrity checks passed. M20 introduced no database migration or model tables.
 
-Frontend verification is blocked: this Codex environment cannot resolve `registry.npmjs.org`, so TypeScript, production build, actual browser interaction, and desktop/tablet/mobile layout checks could not run. The branch has not been fetched or pushed. Do not treat M20 as complete until those checks and remote safety checks are completed.
+Frontend verification is partial: host install, security audit and typecheck pass on Next.js 16.5.3. A recovery build retry using the configured official npm registry resolved the `spawn npm ENOENT` issue, but the native SWC binary remains blocked by Windows Application Control and the WASM SWC packages are absent. The build exits 1. WSL commands also return `Wsl/E_ACCESSDENIED`. The dev server reports ready, then exits 1 while loading SWC. M20 browser interaction and the five viewport checks therefore remain unperformed. The report has been committed locally; remote status is recorded below after fetch. Do not mark M20 complete until the build and browser checks pass.
 
 ## Scope and implementation
 
@@ -28,7 +28,7 @@ The original implementation commit for Stage G is `fb78718c667fd356a47123b2a56bf
 | Pydantic | 2.14.4; application import succeeded. |
 | SQLAlchemy | 2.1.10; source-built with the documented `DISABLE_SQLALCHEMY_CEXT=1` fallback after Windows Application Control blocked the native extension. |
 | Database driver | SQLite exercised successfully. psycopg 3.3.10 is installed, but its binary wrapper is blocked by Windows Application Control (`no pq wrapper available`), so PostgreSQL connectivity was not tested. |
-| Frontend dependencies | Host `npm ci` passed on Next.js 16.4.0 (27 packages added, 28 audited). A critical audit finding prompted a targeted exact pin and lock update to 16.5.3 in commit `21487e4`; a clean install on 16.5.3 remains unverified. |
+| Frontend dependencies | Next.js 16.5.3 installed. Host `npm install` added 5 packages and changed 1; `npm ci` added 28 packages. Both audited 29 packages and reported zero vulnerabilities. |
 | Python dependency consistency | `pip check` passed. |
 
 The backend virtual environment is `backend/.venv` and is ignored by Git. No credentials were written to tracked files. SQLAlchemy’s fallback behavior is documented in [SQLAlchemy App Control troubleshooting](../SQLALCHEMY_APP_CONTROL_BLOCK.md).
@@ -64,13 +64,21 @@ Command:
 
 ## Frontend results
 
-**Passed on the previous, vulnerable pin (Next.js 16.4.0):** host `npm ci` completed (27 packages added, 28 audited); `npm run typecheck` passed; `npm run build` passed. The first build warned that Next.js selected `C:\Users\HARISH\package-lock.json` outside the repository. Setting `turbopack.root` to `process.cwd()` in `frontend/next.config.ts` fixed the workspace selection; typecheck and production build were rerun successfully with no such warning.
+**Passed:** Host `npm install`; `npm ls next` reports `next@16.5.3`; `npm audit` reports 0 vulnerabilities; `npm ci` completed with 28 packages added and 29 audited; and `npm run typecheck` passed. Package pins other than the intentional Next.js change remain unchanged.
 
-**Security issue found; fix pending clean install.** The host audit for Next.js 16.4.0 reported one critical vulnerability spanning ten Next.js advisories. The official Next.js December security release identifies 16.5.2 as its patched 16.x release; npm's audit recommended 16.5.3. The exact `next` pin is now 16.5.3, and the lockfile now resolves `node_modules/next` to 16.5.3. This is a targeted security update, with React/React DOM and other package pins unchanged. See the [Next.js security release](https://nextjs.org/blog/december-2026-security-release), [critical image optimization advisory](https://github.com/advisories/GHSA-2464-fhr4-w9xw), and [Next.js 16.5.3 release](https://github.com/vercel/next.js/releases/tag/v16.5.3).
+**Build blocked by the Windows environment; no source defect identified.** The first post-upgrade host build reported that Windows Application Control blocked `@next/swc-win32-x64-msvc`; its WASM fallback could not spawn `npm` (`ENOENT`). Retried from the repository's Windows workspace with `npm.cmd`, setting `npm_config_registry=https://registry.npmjs.org/`, and confirmed the configured registry. The retry exited 1: the native binary was still blocked and both `@next/swc-wasm-nodejs` and `@next/swc-wasm-web` were not installed. No SWC-dependent build reached application compilation. A direct `npm view @next/swc-wasm-nodejs@16.5.3 version` query stalled without output and was interrupted; no package was installed and no lockfile changed. Windows Application Control was not disabled or bypassed. See [Next.js SWC troubleshooting](https://nextjs.org/docs/messages/failed-loading-swc).
 
-**Pending.** The sandbox could not reach the npm registry; one elevated `npm install` attempt stalled and was interrupted. During this continuation Computer Use found no open Git Bash window, and the Windows helper blocked launching `C:\Program Files\Git\git-bash.exe` with “product policy blocks this app.” No host install or post-upgrade audit/check output was available. In the sandbox, `npm ls next --depth=0` reports an invalid/missing install because `node_modules/next` is absent. Do not count install, clean install, audit on 16.5.3, typecheck, or build on 16.5.3 as passed until actual results are provided. The earlier offline audit cache showed zero findings and is not authoritative; only host `npm audit` output can verify the upgrade.
+WSL is present at `C:\Windows\System32\wsl.exe`, but both `wsl --status` and `wsl --list --quiet` return `Wsl/E_ACCESSDENIED`; no WSL distribution is accessible in this environment, so a Linux build was not possible. The project dev command (`npm.cmd run dev -- --hostname 127.0.0.1 --port 3100`) printed “Ready” then exited 1 with the same blocked native SWC / absent WASM packages while loading `next.config.ts`. This is an environment-level blocker before application compilation; it does not establish that the application build succeeds.
+
+The earlier Next.js 16.4.0 build warning about the parent `C:\Users\HARISH\package-lock.json` was fixed by setting `turbopack.root` to `process.cwd()` in `frontend/next.config.ts`. Typecheck and build passed on 16.4.0 after that fix; the build on 16.5.3 remains unverified until the retry completes.
+
+The original host audit on 16.4.0 reported one critical vulnerability across ten Next.js advisories. The exact Next.js pin and lockfile were updated to 16.5.3. The host audit after the update reports zero vulnerabilities. The official Next.js December security release identifies 16.5.2 as its patched 16.x release and npm recommended 16.5.3. See the [Next.js security release](https://nextjs.org/blog/december-2026-security-release), [critical image optimization advisory](https://github.com/advisories/GHSA-2464-fhr4-w9xw), and [Next.js 16.5.3 release](https://github.com/vercel/next.js/releases/tag/v16.5.3).
 
 There is no lint script in `frontend/package.json`. No separate frontend unit test command is configured.
+
+## Browser and responsive results
+
+**Blocked / not performed for the M20 frontend.** The backend `/health` endpoint was opened in Chrome and returned `{"status":"ok"}`. The frontend dev server exited 1 after reporting ready, when it failed to load SWC. Therefore `/creative-intelligence` was not loaded in the browser. Motion and interaction recommendations, 3D and 2D recommendations, reduced-motion behavior, navigation, console/network errors, horizontal overflow and layout were not tested at any viewport. Results by requested viewport: 1440×900 — not run; 1280×800 — not run; 768×1024 — not run; 390×844 — not run; 360×800 — not run.
 
 ## Database and migration results
 
@@ -104,7 +112,7 @@ npm ls next
 npm audit
 npm ci
 npm run typecheck
-npm run build
+npm_config_registry="$(npm config get registry)" npm run build
 ```
 
 Disposable database, run from `backend/`:
@@ -116,7 +124,7 @@ $env:DATABASE_URL='sqlite:///./m20_disposable_verify.db'
 # SQLite integrity was checked with PRAGMA integrity_check, then the disposable file was removed.
 ```
 
-The Codex sandbox cannot resolve the npm registry (`Resolve-DnsName` returned Access is denied; HTTPS returned “No such host is known”). From host Git Bash, the user confirmed `curl` to `https://registry.npmjs.org/-/ping` returned HTTP 200, npm registry is the official URL, and both proxy settings are `null`. The initial host `npm ci` succeeded, confirming host registry access. The host checks in the latest recovery request could not be run through Computer Use: no Git Bash window was open, and launching Git Bash was blocked by product policy. The prior environment’s attempted direct Git Bash launch failed with `NtCreateDirectoryObject ... 0xC0000022`. Do not retry npm in the sandbox; run the commands below in a normal host Git Bash window.
+The Codex sandbox cannot resolve the npm registry (`Resolve-DnsName` returned Access is denied; HTTPS returned “No such host is known”). From host Git Bash, the user confirmed `curl` to `https://registry.npmjs.org/-/ping` returned HTTP 200, npm registry is the official URL, and both proxy settings are `null`. The initial host `npm ci` succeeded, confirming host registry access. During an earlier continuation Computer Use could not launch Git Bash because product policy blocked the app. The user therefore ran the install, audit and typecheck commands from host Git Bash. No sandbox npm installation is being retried. The build retry must set `npm_config_registry` as shown below so Next can avoid spawning `npm` for its fallback registry lookup.
 
 ```bash
 getent hosts registry.npmjs.org
@@ -137,7 +145,7 @@ npm ls next
 npm audit
 npm ci
 npm run typecheck
-npm run build
+npm_config_registry="$(npm config get registry)" npm run build
 ```
 
 Do not use `npm audit fix --force`, an alternate registry, or TLS workarounds. The dependency install and post-upgrade checks must finish before claiming frontend verification.
@@ -150,8 +158,8 @@ Starting M20 implementation HEAD: `86ee6a59572dfbcc5a8527a5cb97e2093406b60a`.
 
 The original OneDrive checkout was not used. The virtual environment, Python caches and frontend `node_modules` are ignored. The benchmark report is an intentional tracked evaluation artifact. The remote branch has not been fetched or pushed because local completion criteria are not met; no force-push or merge was attempted.
 
-**The verification documentation is committed separately after the three repair commits. The final HEAD and Git status are reported in the completion response.**
+**The verification report was updated after the three repair commits.** The initial attempt to stage it failed with `Unable to create .git/index.lock: Permission denied`. Investigation found no Git process, no existing `index.lock`, and an ACL granting the current Windows user Full Control on `.git`; the checkout is not a OneDrive path. This indicates a transient or external security/handle denial; the exact cause was not exposed. After confirming the lock was absent and no Git process was running, staging and commit were retried. Final commit, branch and worktree state are recorded after successful Git recovery.
 
 ## Next action
 
-Run the listed commands in a normal host Git Bash window. After they pass, start the frontend from `frontend/` with `npm run dev -- --hostname 127.0.0.1 --port 3100`. In Chrome, open `http://127.0.0.1:3100/`, sign in with the synthetic local account (`synthetic-browser` / `synthetic-browser-test`), then open `/creative-intelligence`. Exercise recommendations, the motion preview, interaction state transition, 3D option and 2D fallback, plus reduced-motion behavior. Inspect console/network errors and horizontal overflow at 1440×900, 1280×800, 768×1024, 390×844 and 360×800. These M20 frontend browser checks have not yet been performed. After all required checks pass, fetch the remote branch, verify it is a fast-forward, and push normally. If any check remains blocked or fails, keep the status **PARTIALLY COMPLETE — NOT VERIFIED**.
+Remaining blockers: Windows Application Control blocks SWC; WSL is inaccessible; the dev server cannot stay running; and all frontend browser checks remain unperformed. Do not install from an untrusted source or relax security controls. If an approved runtime becomes available, complete the production build and the five-viewport browser checklist above. Remote fetch and fast-forward comparison results are recorded after the local report commit. Keep status **PARTIALLY COMPLETE — NOT VERIFIED** while any required check remains blocked.
