@@ -176,6 +176,9 @@ class VisualPayload(Contract):
     def eligibility_issues(self) -> list[str]:
         return []
 
+    def required_capabilities(self) -> set[str]:
+        return set(self.constraints.capabilities)
+
     @model_validator(mode="after")
     def evidence_paths(self):
         data = self.model_dump(mode="json")

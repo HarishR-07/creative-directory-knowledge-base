@@ -49,7 +49,7 @@ def recommend(db, domain, request, *, kind=None):
             or not set(request.required_permissions) <= set(payload.rights.permissions)):
             restricted = True
             continue
-        if not set(payload.constraints.capabilities) <= set(request.capabilities.supported):
+        if not payload.required_capabilities() <= set(request.capabilities.supported):
             limited = True
             continue
         if not any(e.basis in {"verified_fact", "approved_knowledge", "design_heuristic",

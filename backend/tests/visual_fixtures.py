@@ -57,3 +57,14 @@ def palette(name="Synthetic palette"):
         "relationship": "achromatic", "themes": [{"mode": "light", "roles": roles, "pairs": pairs},
         {"mode": "dark", "roles": {**roles, "text": "paper", "background": "ink", "surface": "ink"},
          "pairs": pairs}], "usage": ["Synthetic theme"]}, name)
+
+
+def layout(name="Synthetic layout"):
+    slots = ["intro", "details"]
+    return typed("layout", "layout", {"family": "content-first", "slots": slots,
+        "steps": [{"min_width": width, "columns": columns, "gap_px": gap,
+            "navigation": "collapsed" if columns == 1 else "expanded",
+            "image_placement": "none", "reading_order": list(slots),
+            "placements": [{"slot": slot, "span": 1} for slot in slots]}
+            for width, columns, gap in ((0, 1, 16), (768, 2, 24), (1200, 2, 32))],
+        "guidance": ["Synthetic content-first arrangement"]}, name)
