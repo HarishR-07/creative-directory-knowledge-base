@@ -9,6 +9,13 @@ from visual_fixtures import database
 
 
 class ProposalTests(unittest.TestCase):
+    def test_secondary_sector_research_is_scoped_and_unapproved(self):
+        path = Path(__file__).resolve().parents[1] / "knowledge/m21/sector_research.json"
+        records = [parse_payload(r) for r in json.loads(path.read_text(encoding="utf-8"))]
+        self.assertEqual(len(records), 6)
+        self.assertTrue(all(len(r.suitability.categories) == 1 and
+                            r.provenance.claims[0].basis == "contextual_judgment" for r in records))
+
     def test_proposals_are_valid_and_scoped(self):
         path = Path(__file__).resolve().parents[1] / "knowledge/m21/creative_proposals.json"
         records = json.loads(path.read_text(encoding="utf-8"))

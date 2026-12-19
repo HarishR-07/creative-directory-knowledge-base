@@ -1,0 +1,284 @@
+[
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "layout",
+    "kind": "principle",
+    "name": "Learning programme comparison",
+    "summary": "Compare confirmed course level, format and schedule in a simple labelled table.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "education"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Compare confirmed course level, format and schedule in a simple labelled table.",
+        "Provide a readable stacked sequence on narrow screens and preserve header relationships."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "reference",
+          "url": "https://www.w3.org/WAI/tutorials/tables/tips/",
+          "locator": "Responsive table guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "reference"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "principle",
+    "name": "Appointment request states",
+    "summary": "Label appointment request fields and explain validation errors without exposing sensitive details.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "healthcare"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Label appointment request fields and explain validation errors without exposing sensitive details.",
+        "Confirm only the request actually received; show verified next steps and access options."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "reference",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "locator": "Labeling controls",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "reference"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "layout",
+    "kind": "principle",
+    "name": "Consulting engagement sequence",
+    "summary": "Present service scope, engagement steps and verified credentials before consultation entry.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "professional-services"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Present service scope, engagement steps and verified credentials before consultation entry.",
+        "Confirm the submitted enquiry and show the actual next step once known."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "reference",
+          "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+          "locator": "Confirmation page guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "reference"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "imagery",
+    "kind": "principle",
+    "name": "Product comparison imagery",
+    "summary": "Show authorized product views alongside confirmed price, availability and distinguishing attributes.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "ecommerce"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Show authorized product views alongside confirmed price, availability and distinguishing attributes.",
+        "Label variants accurately and keep delivery and return information accessible."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "reference",
+          "url": "https://developers.google.com/search/docs/appearance/structured-data/product",
+          "locator": "Product information fields",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "reference"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "art_direction",
+    "kind": "principle",
+    "name": "Creative studio case studies",
+    "summary": "Sequence approved project context, process and outcome artifacts with accurate attribution.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "creative-studio"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Sequence approved project context, process and outcome artifacts with accurate attribution.",
+        "Describe informative visuals in text and avoid asserting unverified client outcomes."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "reference",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative image alternatives",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "reference"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "layout",
+    "kind": "principle",
+    "name": "Financial service comparison",
+    "summary": "Compare only verified service scope, costs and eligibility with clear headings.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "finance"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Compare only verified service scope, costs and eligibility with clear headings.",
+        "Keep important disclosures adjacent to the comparison and request specialist review."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "reference",
+          "url": "https://www.w3.org/WAI/tutorials/tables/tips/",
+          "locator": "Responsive table guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "reference"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  }
+]
