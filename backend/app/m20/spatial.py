@@ -17,7 +17,8 @@ def recommend_spatial(db, request: M20Request):
                 accessibility=["Keep equivalent meaning available in text and accessible 2D content."],
                 performance=["Avoid adding unsubstantiated model transfer or real-time rendering cost."],
                 responsive=["Use a responsive 2D explanation for " + request.target_device + "."])
-        return recommend_knowledge(db, Domain.SPATIAL_STORYTELLING, request, "pattern", "use_3d")
+        result = recommend_knowledge(db, Domain.SPATIAL_STORYTELLING, request, "pattern", "prefer_2d")
+        return result.model_copy(update={"alternative_text": "Use a labelled static image or diagram with a text equivalent."})
     category = normalize(request.context.business_category).replace("-", "_")
     relevant_use_cases = {
         "saas": {"data_explanation", "education"},

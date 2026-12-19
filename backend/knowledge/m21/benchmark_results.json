@@ -1,0 +1,989 @@
+{
+  "method": "Starter catalogue in isolated SQLite, no synthetic approvals. Structural proxies and baseline designer judgments use different methods and cannot establish score improvement.",
+  "inventory": {
+    "sources": 48,
+    "knowledge_by_state": {
+      "pending_review": 41
+    },
+    "design_by_state": {
+      "pending_review": 61
+    }
+  },
+  "cases": [
+    {
+      "id": "A",
+      "baseline_designer_scores": {
+        "business_understanding": 6,
+        "audience_relevance": 5,
+        "originality": 4,
+        "typography": 3,
+        "visual_coherence": 5,
+        "motion_suitability": 4,
+        "interaction_quality": 5,
+        "spatial_suitability": 4,
+        "accessibility": 5,
+        "technical_feasibility": 5,
+        "explainability": 3,
+        "practical_usefulness": 5
+      },
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 10,
+        "originality": 10,
+        "typography": 10,
+        "visual_coherence": 10,
+        "motion_suitability": 10,
+        "interaction_quality": 10,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 10
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          true
+        ],
+        "originality": [
+          true,
+          true,
+          true
+        ],
+        "typography": [
+          true,
+          true,
+          true
+        ],
+        "visual_coherence": [
+          true,
+          true,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          true,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          true
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          true,
+          true
+        ]
+      },
+      "quality": {
+        "status": "provisional",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "work-led-portfolio-visual",
+          "work-led-portfolio-color",
+          "work-led-portfolio-typography",
+          "work-led-portfolio-layout",
+          "work-led-portfolio-imagery",
+          "work-led-portfolio-ux",
+          "work-led-portfolio-motion",
+          "work-led-portfolio-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "Source Serif 4",
+      "context_composition": "Pair a large project image with a labelled project index and a plan/detail sequence."
+    },
+    {
+      "id": "B",
+      "baseline_designer_scores": {
+        "business_understanding": 6,
+        "audience_relevance": 5,
+        "originality": 4,
+        "typography": 3,
+        "visual_coherence": 4,
+        "motion_suitability": 4,
+        "interaction_quality": 5,
+        "spatial_suitability": 4,
+        "accessibility": 5,
+        "technical_feasibility": 5,
+        "explainability": 3,
+        "practical_usefulness": 5
+      },
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 10,
+        "originality": 10,
+        "typography": 7,
+        "visual_coherence": 10,
+        "motion_suitability": 10,
+        "interaction_quality": 10,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 10
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          true
+        ],
+        "originality": [
+          true,
+          true,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          true
+        ],
+        "visual_coherence": [
+          true,
+          true,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          true,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          true
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          true,
+          true
+        ]
+      },
+      "quality": {
+        "status": "provisional",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "product-system-visual",
+          "product-system-color",
+          "product-system-typography",
+          "product-system-layout",
+          "product-system-imagery",
+          "product-system-ux",
+          "product-system-motion",
+          "product-system-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "Source Sans 3",
+      "context_composition": "Lead with the stated workflow, then labelled product views, capabilities and the demo action."
+    },
+    {
+      "id": "C",
+      "baseline_designer_scores": {
+        "business_understanding": 6,
+        "audience_relevance": 5,
+        "originality": 4,
+        "typography": 3,
+        "visual_coherence": 4,
+        "motion_suitability": 4,
+        "interaction_quality": 4,
+        "spatial_suitability": 4,
+        "accessibility": 5,
+        "technical_feasibility": 5,
+        "explainability": 3,
+        "practical_usefulness": 4
+      },
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 10,
+        "originality": 10,
+        "typography": 10,
+        "visual_coherence": 10,
+        "motion_suitability": 10,
+        "interaction_quality": 10,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 10
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          true
+        ],
+        "originality": [
+          true,
+          true,
+          true
+        ],
+        "typography": [
+          true,
+          true,
+          true
+        ],
+        "visual_coherence": [
+          true,
+          true,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          true,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          true
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          true,
+          true
+        ]
+      },
+      "quality": {
+        "status": "provisional",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "place-led-experience-visual",
+          "place-led-experience-color",
+          "place-led-experience-typography",
+          "place-led-experience-layout",
+          "place-led-experience-imagery",
+          "place-led-experience-ux",
+          "place-led-experience-motion",
+          "place-led-experience-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "Source Serif 4",
+      "context_composition": "Introduce the property, compare confirmed room types, then expose dates and booking entry."
+    },
+    {
+      "id": "D",
+      "baseline_designer_scores": null,
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 7,
+        "originality": 7,
+        "typography": 4,
+        "visual_coherence": 7,
+        "motion_suitability": 7,
+        "interaction_quality": 7,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 7
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          false
+        ],
+        "originality": [
+          true,
+          false,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          false
+        ],
+        "visual_coherence": [
+          true,
+          false,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          false,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          false
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          false,
+          true
+        ]
+      },
+      "quality": {
+        "status": "generic_fallback",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "structured-learning-visual",
+          "structured-learning-color",
+          "structured-learning-typography",
+          "structured-learning-layout",
+          "structured-learning-imagery",
+          "structured-learning-ux",
+          "structured-learning-motion",
+          "structured-learning-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "system-ui",
+      "context_composition": null
+    },
+    {
+      "id": "E",
+      "baseline_designer_scores": null,
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 7,
+        "originality": 7,
+        "typography": 4,
+        "visual_coherence": 7,
+        "motion_suitability": 7,
+        "interaction_quality": 7,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 7
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          false
+        ],
+        "originality": [
+          true,
+          false,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          false
+        ],
+        "visual_coherence": [
+          true,
+          false,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          false,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          false
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          false,
+          true
+        ]
+      },
+      "quality": {
+        "status": "generic_fallback",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "care-pathway-visual",
+          "care-pathway-color",
+          "care-pathway-typography",
+          "care-pathway-layout",
+          "care-pathway-imagery",
+          "care-pathway-ux",
+          "care-pathway-motion",
+          "care-pathway-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "system-ui",
+      "context_composition": null
+    },
+    {
+      "id": "F",
+      "baseline_designer_scores": null,
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 7,
+        "originality": 7,
+        "typography": 4,
+        "visual_coherence": 7,
+        "motion_suitability": 7,
+        "interaction_quality": 7,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 7
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          false
+        ],
+        "originality": [
+          true,
+          false,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          false
+        ],
+        "visual_coherence": [
+          true,
+          false,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          false,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          false
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          false,
+          true
+        ]
+      },
+      "quality": {
+        "status": "generic_fallback",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "method-led-expertise-visual",
+          "method-led-expertise-color",
+          "method-led-expertise-typography",
+          "method-led-expertise-layout",
+          "method-led-expertise-imagery",
+          "method-led-expertise-ux",
+          "method-led-expertise-motion",
+          "method-led-expertise-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "system-ui",
+      "context_composition": null
+    },
+    {
+      "id": "G",
+      "baseline_designer_scores": null,
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 7,
+        "originality": 7,
+        "typography": 4,
+        "visual_coherence": 7,
+        "motion_suitability": 7,
+        "interaction_quality": 7,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 7
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          false
+        ],
+        "originality": [
+          true,
+          false,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          false
+        ],
+        "visual_coherence": [
+          true,
+          false,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          false,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          false
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          false,
+          true
+        ]
+      },
+      "quality": {
+        "status": "generic_fallback",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "comparison-commerce-visual",
+          "comparison-commerce-color",
+          "comparison-commerce-typography",
+          "comparison-commerce-layout",
+          "comparison-commerce-imagery",
+          "comparison-commerce-ux",
+          "comparison-commerce-motion",
+          "comparison-commerce-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "system-ui",
+      "context_composition": null
+    },
+    {
+      "id": "H",
+      "baseline_designer_scores": null,
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 7,
+        "originality": 7,
+        "typography": 4,
+        "visual_coherence": 7,
+        "motion_suitability": 7,
+        "interaction_quality": 7,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 7
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          false
+        ],
+        "originality": [
+          true,
+          false,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          false
+        ],
+        "visual_coherence": [
+          true,
+          false,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          false,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          false
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          false,
+          true
+        ]
+      },
+      "quality": {
+        "status": "generic_fallback",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "work-led-portfolio-visual",
+          "work-led-portfolio-color",
+          "work-led-portfolio-typography",
+          "work-led-portfolio-layout",
+          "work-led-portfolio-imagery",
+          "work-led-portfolio-ux",
+          "work-led-portfolio-motion",
+          "work-led-portfolio-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "system-ui",
+      "context_composition": null
+    },
+    {
+      "id": "I",
+      "baseline_designer_scores": null,
+      "structural_proxy_scores": {
+        "business_understanding": 10,
+        "audience_relevance": 7,
+        "originality": 7,
+        "typography": 4,
+        "visual_coherence": 7,
+        "motion_suitability": 7,
+        "interaction_quality": 7,
+        "spatial_suitability": 7,
+        "accessibility": 10,
+        "technical_feasibility": 10,
+        "explainability": 4,
+        "practical_usefulness": 7
+      },
+      "checks": {
+        "business_understanding": [
+          true,
+          true,
+          true
+        ],
+        "audience_relevance": [
+          true,
+          true,
+          false
+        ],
+        "originality": [
+          true,
+          false,
+          true
+        ],
+        "typography": [
+          true,
+          false,
+          false
+        ],
+        "visual_coherence": [
+          true,
+          false,
+          true
+        ],
+        "motion_suitability": [
+          true,
+          false,
+          true
+        ],
+        "interaction_quality": [
+          true,
+          true,
+          false
+        ],
+        "spatial_suitability": [
+          true,
+          true,
+          false
+        ],
+        "accessibility": [
+          true,
+          true,
+          true
+        ],
+        "technical_feasibility": [
+          true,
+          true,
+          true
+        ],
+        "explainability": [
+          true,
+          false,
+          false
+        ],
+        "practical_usefulness": [
+          true,
+          false,
+          true
+        ]
+      },
+      "quality": {
+        "status": "generic_fallback",
+        "decision_count": 8,
+        "directly_supported_count": 0,
+        "unsupported_decisions": [
+          "method-led-expertise-visual",
+          "method-led-expertise-color",
+          "method-led-expertise-typography",
+          "method-led-expertise-layout",
+          "method-led-expertise-imagery",
+          "method-led-expertise-ux",
+          "method-led-expertise-motion",
+          "method-led-expertise-technical"
+        ],
+        "limitations": [
+          "Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+          "Interpretations and proposals require design and asset review."
+        ]
+      },
+      "integrated_status": "capability_limited",
+      "spatial_status": "insufficient_approved_knowledge",
+      "spatial_approach": "prefer_2d",
+      "display_family": "system-ui",
+      "context_composition": null
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+[
+  {
+    "id": "A",
+    "brand": {
+      "name": "Acceptance brief A",
+      "business_description": "Contemporary architecture and interior design studio in Chennai.",
+      "industry": "architecture",
+      "target_audience": [
+        "Premium homeowners",
+        "Developers",
+        "Commercial clients"
+      ],
+      "brand_personality": [
+        "Sophisticated",
+        "Contemporary",
+        "Artistic",
+        "Trustworthy"
+      ],
+      "objectives": [
+        "Showcase projects and generate qualified enquiries."
+      ],
+      "desired_action": "Submit a qualified enquiry"
+    }
+  },
+  {
+    "id": "B",
+    "brand": {
+      "name": "Acceptance brief B",
+      "business_description": "B2B productivity software company.",
+      "industry": "saas",
+      "target_audience": [
+        "Startup founders",
+        "Operations managers",
+        "Small teams"
+      ],
+      "brand_personality": [
+        "Intelligent",
+        "Modern",
+        "Approachable",
+        "Reliable"
+      ],
+      "objectives": [
+        "Explain the product, establish trust and generate product-demo enquiries."
+      ],
+      "desired_action": "Request a product demo"
+    }
+  },
+  {
+    "id": "C",
+    "brand": {
+      "name": "Acceptance brief C",
+      "business_description": "Boutique luxury resort.",
+      "industry": "hospitality",
+      "target_audience": [
+        "Travellers looking for distinctive premium experiences"
+      ],
+      "brand_personality": [
+        "Calm",
+        "Immersive",
+        "Sophisticated",
+        "Welcoming"
+      ],
+      "objectives": [
+        "Showcase the property, communicate the experience and encourage bookings."
+      ],
+      "desired_action": "Book a stay"
+    }
+  },
+  {
+    "id": "D",
+    "brand": {
+      "desired_action": "Compare courses",
+      "target_audience": [
+        "Working learners"
+      ],
+      "industry": "education",
+      "name": "Education platform",
+      "brand_personality": [
+        "Clear",
+        "Supportive"
+      ],
+      "business_description": "Online education platform offering professional courses."
+    }
+  },
+  {
+    "id": "E",
+    "brand": {
+      "desired_action": "Request an appointment",
+      "target_audience": [
+        "Patients and carers"
+      ],
+      "industry": "healthcare",
+      "name": "Healthcare provider",
+      "brand_personality": [
+        "Calm",
+        "Trustworthy"
+      ],
+      "business_description": "Community clinic offering scheduled primary care."
+    }
+  },
+  {
+    "id": "F",
+    "brand": {
+      "desired_action": "Request a consultation",
+      "target_audience": [
+        "Business owners"
+      ],
+      "industry": "professional services",
+      "name": "Professional services firm",
+      "brand_personality": [
+        "Precise",
+        "Approachable"
+      ],
+      "business_description": "Consulting firm providing operational advisory services."
+    }
+  },
+  {
+    "id": "G",
+    "brand": {
+      "desired_action": "Compare products",
+      "target_audience": [
+        "Home shoppers"
+      ],
+      "industry": "ecommerce",
+      "name": "Ecommerce business",
+      "brand_personality": [
+        "Practical",
+        "Welcoming"
+      ],
+      "business_description": "Online retailer selling home furnishings."
+    }
+  },
+  {
+    "id": "H",
+    "brand": {
+      "desired_action": "Enquire about a project",
+      "target_audience": [
+        "Founders"
+      ],
+      "industry": "creative studio",
+      "name": "Creative studio",
+      "brand_personality": [
+        "Expressive",
+        "Thoughtful"
+      ],
+      "business_description": "Brand identity and digital design studio."
+    }
+  },
+  {
+    "id": "I",
+    "brand": {
+      "desired_action": "Request an introduction",
+      "target_audience": [
+        "Prospective clients"
+      ],
+      "industry": "finance",
+      "name": "Financial services",
+      "brand_personality": [
+        "Clear",
+        "Reliable"
+      ],
+      "business_description": "Financial services company explaining investment advisory services."
+    }
+  }
+]
