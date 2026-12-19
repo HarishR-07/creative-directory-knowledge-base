@@ -1,0 +1,23 @@
+"""Authenticated M20 recommendation endpoints."""
+from typing import Annotated
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.auth import AdminUser
+from app.db import get_db
+from app.m20.contracts import M20Request
+from app.m20.recommendation_contracts import M20Recommendation
+from app.m20.motion import recommend_motion
+
+router = APIRouter(prefix="/api/v1", tags=["M20 creative intelligence"])
+Db = Annotated[Session, Depends(get_db)]
+
+
+@router.post("/motion/recommend", response_model=M20Recommendation)
+def motion(request: M20Request, db: Db, _: AdminUser):
+    return recommend_motion(db, request)
+
+
+
+

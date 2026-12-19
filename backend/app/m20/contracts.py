@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from app.visual_intelligence.contracts import (
-    Candidate, Code, Context, Contract, Domain, RecordId, VisualPayload, VisualRequest, register,
+    Code, Context, Contract, Domain, RecordId, VisualPayload, VisualRequest, register,
 )
 
 
@@ -48,6 +48,13 @@ class InteractionTransition(Contract):
     feedback: str = Field(min_length=1, max_length=500)
 
 
+class InteractionJourneyStep(Contract):
+    order: Annotated[int, Field(ge=0, le=100)]
+    user_goal: str = Field(min_length=1, max_length=500)
+    interaction_id: RecordId
+    completion_signal: str = Field(min_length=1, max_length=500)
+
+
 class InteractionAttributes(Contract):
     category: Literal[
         "navigation", "form", "content_disclosure", "search", "filter", "sorting",
@@ -63,6 +70,7 @@ class InteractionAttributes(Contract):
     screen_reader_feedback: list[str] = Field(min_length=1, max_length=20)
     empty_error_loading: list[str] = Field(default_factory=list, max_length=20)
     journey_role: Code
+    journey_steps: list[InteractionJourneyStep] = Field(default_factory=list, max_length=20)
 
     model_config = {"extra": "forbid", "str_strip_whitespace": True, "allow_inf_nan": False}
 
@@ -71,6 +79,9 @@ class InteractionAttributes(Contract):
         states = set(self.states)
         if any(t.from_state not in states or t.to_state not in states for t in self.transitions):
             raise ValueError("Interaction transitions must reference declared states")
+        orders = [step.order for step in self.journey_steps]
+        if orders != sorted(set(orders)):
+            raise ValueError("Interaction journey steps must have unique ascending order")
         return self
 
 
@@ -112,6 +123,9 @@ class InteractionPayload(VisualPayload):
     kind: Literal["pattern"] = "pattern"
     attributes: InteractionAttributes
 
+    def references(self):
+        return [(step.interaction_id, Domain.INTERACTION) for step in self.attributes.journey_steps]
+
 
 class SpatialPayload(VisualPayload):
     domain: Literal[Domain.SPATIAL_STORYTELLING] = Domain.SPATIAL_STORYTELLING
@@ -143,6 +157,9 @@ class CompositionAttributes(Contract):
         orders = [beat.order for beat in self.beats]
         if orders != sorted(set(orders)):
             raise ValueError("Experience beats must have unique ascending order")
+        phases = {beat.phase for beat in self.beats}
+        if "opening" not in phases or not phases & {"conversion", "completion"}:
+            raise ValueError("A composition must have an opening and a completion or conversion beat")
         if sum(beat.motion_intensity == "high" for beat in self.beats) > max(1, len(self.beats) // 3):
             raise ValueError("High intensity motion is excessive for this composition")
         return self
@@ -182,24 +199,4 @@ class M20Request(VisualRequest):
     performance_budget: Literal["unknown", "constrained", "standard", "generous"] = "unknown"
 
 
-class M20Recommendation(Contract):
-    schema_version: Literal["m20_recommendation.v1"] = "m20_recommendation.v1"
-    domain: Domain
-    status: Literal["recommended", "insufficient_approved_knowledge", "no_eligible_candidates",
-                    "insufficient_request_context", "policy_restricted", "capability_limited"]
-    selected: Candidate | None = None
-    alternatives: list[Candidate] = Field(default_factory=list)
-    approach: Literal["use_3d", "prefer_2d", "recommend_interaction", "recommend_motion", "compose"]
-    reasons: list[str] = Field(min_length=1)
-    accessibility: list[str] = Field(default_factory=list)
-    performance: list[str] = Field(default_factory=list)
-    limitations: list[str] = Field(default_factory=list)
-
-    @model_validator(mode="after")
-    def status_matches_candidate(self):
-        if (self.status == "recommended") != (self.selected is not None):
-            raise ValueError("Only recommended results can select knowledge")
-        if self.status != "recommended" and self.alternatives:
-            raise ValueError("Incomplete results cannot include alternatives")
-        return self
 
