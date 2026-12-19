@@ -78,7 +78,7 @@ def run():
                     [bool(system.decisions), quality.status == "evidence_backed", quality.directly_supported_count > 0],
                     [bool(response.blueprint.pages), bool(system.layout_tokens.get("context_composition")), bool(quality.limitations)],
                 ]
-                results.append({"id": case["id"], "baseline_designer_scores": dict(zip(DIMENSIONS, BASELINE[case["id"]], strict=True)) if case["id"] in BASELINE else None,
+                results.append({"id": case["id"], "baseline_report_scores": dict(zip(DIMENSIONS, BASELINE[case["id"]], strict=True)) if case["id"] in BASELINE else None,
                                 "structural_checks": dict(zip(DIMENSIONS, checks, strict=True)),
                                 "quality": quality.model_dump(), "integrated_status": integrated.status,
                                 "missing_visual_domains": integrated.visual.missing,

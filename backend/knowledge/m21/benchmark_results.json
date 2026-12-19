@@ -12,7 +12,7 @@
   "cases": [
     {
       "id": "A",
-      "baseline_designer_scores": {
+      "baseline_report_scores": {
         "business_understanding": 6,
         "audience_relevance": 5,
         "originality": 4,
@@ -133,7 +133,7 @@
     },
     {
       "id": "B",
-      "baseline_designer_scores": {
+      "baseline_report_scores": {
         "business_understanding": 6,
         "audience_relevance": 5,
         "originality": 4,
@@ -254,7 +254,7 @@
     },
     {
       "id": "C",
-      "baseline_designer_scores": {
+      "baseline_report_scores": {
         "business_understanding": 6,
         "audience_relevance": 5,
         "originality": 4,
@@ -375,7 +375,7 @@
     },
     {
       "id": "D",
-      "baseline_designer_scores": null,
+      "baseline_report_scores": null,
       "structural_checks": {
         "business_understanding": [
           true,
@@ -481,7 +481,7 @@
     },
     {
       "id": "E",
-      "baseline_designer_scores": null,
+      "baseline_report_scores": null,
       "structural_checks": {
         "business_understanding": [
           true,
@@ -587,7 +587,7 @@
     },
     {
       "id": "F",
-      "baseline_designer_scores": null,
+      "baseline_report_scores": null,
       "structural_checks": {
         "business_understanding": [
           true,
@@ -693,7 +693,7 @@
     },
     {
       "id": "G",
-      "baseline_designer_scores": null,
+      "baseline_report_scores": null,
       "structural_checks": {
         "business_understanding": [
           true,
@@ -799,7 +799,7 @@
     },
     {
       "id": "H",
-      "baseline_designer_scores": null,
+      "baseline_report_scores": null,
       "structural_checks": {
         "business_understanding": [
           true,
@@ -905,7 +905,7 @@
     },
     {
       "id": "I",
-      "baseline_designer_scores": null,
+      "baseline_report_scores": null,
       "structural_checks": {
         "business_understanding": [
           true,
