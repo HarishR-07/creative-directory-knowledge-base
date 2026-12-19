@@ -1,78 +1,44 @@
 # M20 Stage H2 — Linux CI Browser Verification
 
-## Status
+## Result
 
-**CI BUILD PASSED; SECOND BROWSER RUN PARTIALLY PASSED — NOT YET BROWSER VERIFIED.** GitHub Actions built the production frontend, started both real services, and passed the 257-test backend suite. The latest run passed three viewport cases and failed the functional case plus two mobile viewport cases. A selector correction is prepared locally; its rerun is pending.
+**PASSED in Linux CI.** [Run 50490142087](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50490142087) succeeded for commit `e8d556c3e3aa99df0b1e57d81e691d44b1e62601`. The real production frontend and backend started on loopback, passed health checks, and communicated through the application API. All six Chromium tests passed.
 
-Workflow: [M20 Stage H2 Linux browser verification](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/workflows/m20-stage-h2-browser.yml)
+[Download screenshots, HTML report and service logs](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50490142087/artifacts/17310592203)
 
-## Repository and environment
+## Environment and checks
 
-- Repository: `C:\Users\HARISH\Projects\CreativeDirectory-M20`; the OneDrive checkout was not accessed.
-- Branch at start: `codex/m20-motion-3d-intelligence`.
-- Starting HEAD: `b345ce92eb66a2f6b2cdbfa147ef7f8b27d7ea67`.
-- Node.js: `v24.18.1`; npm: `11.16.0`; Next.js: `16.5.3`.
-- Playwright Test: `1.66.1`, installed from the official npm registry and pinned exactly in `frontend/package.json` and `frontend/package-lock.json`.
-- CI runner: `ubuntu-latest`; Node 24 and Python 3.14; Chromium installed with the Playwright CLI and Linux dependencies.
-- Existing browser automation was absent; the M19 Edge/CDP harness did not cover the M20 workflow or requested viewports.
+The [M20 Stage H2 workflow](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/workflows/m20-stage-h2-browser.yml) runs on Ubuntu with Node 24, Python 3.14, Next.js 16.5.3 and Playwright 1.66.1. Locked npm installation, npm audit (zero vulnerabilities), TypeScript typecheck and production build passed. The complete backend suite passed 257/257. Earlier verified focused M20 tests passed 23/23, benchmark briefs 8/8 and SQLite integrity passed.
 
-## CI isolation and workflow
+The workflow migrates a disposable SQLite database, seeds synthetic approved recommendations and pending review records, and generates masked per-run administrator credentials. It starts the real services on localhost and removes the processes on exit. No production data or repository secrets are used. Windows native SWC remains blocked by Application Control on the host; the Linux build avoids that limitation.
 
-The new workflow runs on pushes to `codex/m20-motion-3d-intelligence`, pull requests targeting `master`, and manual dispatch. It has only `contents: read` permission. It runs `npm ci`, `npm audit`, frontend typecheck and the real Next.js production build, then installs backend test dependencies and runs the complete backend suite.
+## Functional browser results
 
-The browser step creates a per-run SQLite database in `backend/`, applies the project migrations and seeds synthetic approved M18/M19/M20 records plus two pending review records. It generates a fresh administrator password and application key for the step; the password and Argon2 hash are masked in Actions logs. The backend and built frontend are started on loopback, health-checked, and stopped by the step cleanup trap. The browser suite performs review decisions only on synthetic rows in this disposable database. No production database, user records, repository secrets, or public deployment are used.
+| Check | Result |
+|---|---|
+| Frontend loading and API communication | Passed |
+| Administrator sign-in and session | Passed |
+| Review queue, record details and history | Passed |
+| Approval and rejection of disposable records | Passed |
+| M18 typography and M19 visual direction | Passed |
+| M20 motion and interactive contract preview | Passed |
+| M20 interaction state and feedback | Passed |
+| M20 spatial recommendation, 2D fallback and declared 3D capability | Passed |
+| Reduced-motion preference and static alternative | Passed |
+| Browser console, page errors, failed requests and HTTP errors | Passed |
 
-The workflow uploads Playwright screenshots, HTML report, failure traces/video, and backend/frontend logs even when a test step fails. Artifact retention is 14 days. Artifacts are not created until the GitHub Actions workflow actually executes.
+## Responsive results
 
-## Local preflight results
-
-| Check | Result | Evidence |
+| Viewport | Result | Screenshots in artifact |
 |---|---|---|
-| Locked frontend install | Passed | `npm ci`: 31 packages added; 32 audited. |
-| Dependency audit | Passed | `npm audit`: zero vulnerabilities. |
-| Frontend typecheck | Passed | `npm run typecheck`, exit 0 after adding the Playwright suite. |
-| Playwright test discovery | Passed | `npm run test:e2e -- --list`: six Chromium tests discovered. This lists tests; it does not execute them. |
-| Complete backend suite | Passed | From `backend/`: `python -m unittest discover -s tests -v`; 257 tests passed. |
-| CI seed script | Passed | Alembic migrated a throwaway SQLite file and `scripts/seed_stage_h2_browser.py` seeded the synthetic records. |
-| Authenticated API preflight | Passed | FastAPI `TestClient`: synthetic login and knowledge review queue returned 200; integrated recommendation endpoint returned 200 with recommended M19 direction, M20 motion and interaction, and a 2D spatial fallback. |
-| Synthetic review API preflight | Passed | On the disposable SQLite DB, approval and rejection each returned 200; history recorded the respective transition. This was API-level preflight, not browser interaction. |
-| Local production build/browser | Not run | Prior Stage H confirmed Windows Application Control blocks native SWC, and local WASM packages are absent. H2 browser execution is delegated to Linux CI. |
-| Workflow execution on GitHub | Browser run #2: 3 passed, 3 failed | Run [#1](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50483251600) passed installation/audit/typecheck/build, all 257 backend tests, app startup and health checks but all six browser cases failed. Run [#2](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50484522549) passed the same CI prerequisites and 3 browser cases; the functional case and mobile 390 × 844 and 360 × 800 failed. Artifact [m20-stage-h2-browser-50484522549](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50484522549/artifacts/17308182448) contains diagnostics. |
+| 1440 × 900 | Passed | Dashboard and creative intelligence |
+| 1280 × 800 | Passed | Dashboard and creative intelligence |
+| 768 × 1024 | Passed | Dashboard and creative intelligence |
+| 390 × 844 | Passed | Dashboard and creative intelligence |
+| 360 × 800 | Passed | Dashboard and creative intelligence |
 
-The registry was reachable for the pinned Playwright installation and clean install. A separate unprivileged audit attempt failed due registry DNS; the successful clean-install audit and the later official-registry `npm audit` both reported zero vulnerabilities.
+The tests check navigation, labelled forms, recommendation cards, horizontal overflow and primary action dimensions. The downloaded artifact contains all ten responsive screenshots, the Playwright HTML report and both service logs.
 
-## Browser coverage configured (not yet executed)
+## Recovery and limitations
 
-`frontend/e2e/m20-stage-h2.spec.ts` targets the real running frontend and backend. It is configured to check:
-
-- Login and the HTTP-only session reported by `/api/session`.
-- Review queue, synthetic record detail, empty/history states, approval confirmations, rejection, and recorded history.
-- M18 typography and M19 visual-direction route output using approved synthetic records.
-- Integrated M20 motion recommendation, reduced-motion preference and alternative, interactive motion preview, interaction state transition and feedback, 2D spatial alternative, and declared-capability 3D response.
-- HTTP responses with status 400 or greater and browser page errors.
-- Dashboard and creative-intelligence horizontal overflow, main navigation link, accessible form labels, and primary action target size.
-- Desktop, laptop, tablet, mobile and small-mobile screenshots.
-
-### Requested viewport results
-
-| Viewport | CI test | Result | Screenshot |
-|---|---|---|---|
-| 1440 × 900 | Responsive layout test | Run #2 passed | Run #2 artifact |
-| 1280 × 800 | Responsive layout test | Run #2 passed | Run #2 artifact |
-| 768 × 1024 | Responsive layout test | Run #2 passed | Run #2 artifact |
-| 390 × 844 | Responsive layout test | Run #2 failed strict locator assertion; rerun pending | Run #2 artifact |
-| 360 × 800 | Responsive layout test | Run #2 failed strict locator assertion; rerun pending | Run #2 artifact |
-
-The functional test also captures the post-evaluation M20 page at 1440 × 900; the responsive tests capture dashboard and evaluated creative-intelligence pages at each viewport. No screenshot is claimed until CI produces and uploads it.
-
-## Diagnostics and limitations
-
-The configured browser test fails on any page JavaScript error or HTTP response status 400 or higher. Playwright retains traces and video on failure and produces an HTML report. The current suite uses semantic role/label assertions and verifies the exposed reduced-motion/accessibility text, but it does not yet include a full axe-core WCAG scan. It does not test PostgreSQL, licensed external assets, or an actual 3D renderer; the application explicitly renders a static spatial concept and labels that no 3D renderer is loaded.
-
-Run #1 proves the real production app built and both services started; all its browser tests failed on a motion-record assertion. Run #2 then passed three responsive viewports (1440 × 900, 1280 × 800, 768 × 1024). The responsive mobile cases failed because the 2D text appears in both its labelled fallback paragraph and contract definition, which made a broad Playwright locator ambiguous. The functional test also failed in run #2; its assertion failure remains under diagnosis. The fallback locator is now exact-text scoped. Run #3 is pending, so the responsive and functional suite is not yet fully passed.
-
-Locally, a clean frontend `npm ci` stalled without output or a live Node/npm process and was stopped; local frontend typecheck/build/browser were not rerun. The backend virtual environment successfully migrated and seeded the corrected throwaway SQLite database, and the full backend suite passed 257/257. A FastAPI TestClient call against that same disposable database returned HTTP 200 and confirmed M19 visual, M20 motion and interaction recommendations, plus the 2D spatial fallback. Those checks are API preflight only, not browser verification.
-
-## Final status
-
-**Stage H2: SELECTOR CORRECTION READY; CI RERUN PENDING. M20 remains PARTIALLY COMPLETE — NOT VERIFIED.** The exact-text locator correction must be pushed to trigger run #3. Inspect its logs and artifacts; do not upgrade M20's status without a passing functional scenario and all five viewport cases.
+Earlier runs failed on synthetic fixture suitability and ambiguous Playwright locators. The corrected suite passed in run 50490142087. The spatial preview is a static concept and explicitly indicates that no 3D renderer is loaded. Testing used Chromium and synthetic SQLite data. A full automated WCAG audit, other browsers, PostgreSQL and real 3D rendering were not tested.

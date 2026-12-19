@@ -2,17 +2,17 @@
 
 ## Overall status
 
-**PARTIALLY COMPLETE — NOT VERIFIED.**
+**VERIFIED in Linux CI for the M20 scope.**
 
-The backend environment was prepared, all 257 backend tests passed, focused M20 tests passed, the deterministic eight-brief benchmark passed on repeated runs, and disposable SQLite migration/integrity checks passed. M20 introduced no database migration or model tables.
+The complete backend suite passed 257/257, focused M20 tests passed 23/23, the eight-brief benchmark passed 8/8 and SQLite integrity passed. Next.js 16.5.3 passed locked installation, audit with zero vulnerabilities, typecheck and production build on Linux. All six Playwright Chromium tests passed against the real frontend and backend, including all five requested viewports. See [Stage H2 verification](M20_STAGE_H2_CI_BROWSER_VERIFICATION.md) and [successful run](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50490142087).
 
-Frontend verification is partial: host install, clean install, zero-vulnerability audit and typecheck passed on Next.js 16.5.3 in the prior host run. In this follow-up, typecheck still passes, but npm audit cannot reach the official registry (`ENOTFOUND`). Windows Application Control blocks native SWC; WASM downloads also fail on that network restriction. Default Turbopack and Webpack builds exit 1 before app compilation. WSL returns `Wsl/E_ACCESSDENIED`. A least-privilege GitHub Actions workflow is prepared locally and statically validated, but uncommitted and not run because the feature branch is absent remotely and pushing was not authorized. The dev server cannot remain running, so M20 browser checks remain unperformed. Do not mark M20 complete until production build and browser checks pass.
+Windows Application Control blocked native SWC in earlier host builds. Linux CI provides the successful production build and browser evidence. The spatial preview remains a static concept without a 3D renderer.
 
 ## Scope and implementation
 
 M20 adds evidence carrying intelligence for motion, functional interaction, spatial storytelling and experience composition. It integrates these recommendations with the existing M18 typography and M19 visual direction coordinator. Payloads use existing design-intelligence records, source links, human review history and audit events. No M20 SQLAlchemy model or migration was introduced.
 
-The preview uses the returned contracts. Its spatial preview is intentionally static and identifies itself as a concept; it does not load a 3D engine. The UI and its responsive styles were not verified in a running browser during this session.
+The preview uses the returned contracts. Its spatial preview is intentionally static and identifies itself as a concept; it does not load a 3D engine. The UI and responsive styles passed the Linux Chromium checks recorded in Stage H2.
 
 The original implementation commit for Stage G is `fb78718c667fd356a47123b2a56bf5d71f748a13`. The original final-verification documentation commit was `86ee6a59572dfbcc5a8527a5cb97e2093406b60a`.
 
@@ -188,10 +188,8 @@ At the time of the previous verification, Windows Application Control blocked na
 
 Stage H verification details are recorded in [M20_STAGE_H_BROWSER_VERIFICATION.md](M20_STAGE_H_BROWSER_VERIFICATION.md). This follow-up reconfirmed the branch at `e12b793c5ac76be0e07cb28e2b12bedca1cf55eb` and a clean tree before documentation edits. The known remote-tracking M20 ref points at the same commit; live GitHub DNS lookup was unavailable. The 257-test backend suite passed and frontend typecheck passed. The Windows Next.js build exited 1 before application compilation because Application Control blocked native SWC and the exact-version WASM bindings were absent. Consequently, no frontend page was opened, no live frontend/backend communication or review mutation was tested, no responsive/browser diagnostics or screenshots exist, and no browser workflow was run in GitHub Actions. M20 remains **PARTIALLY COMPLETE — NOT VERIFIED**.
 
-## Stage H2 Linux CI browser setup
+## Stage H2 Linux CI browser verification
 
-The Linux CI browser setup and current findings are recorded in [M20_STAGE_H2_CI_BROWSER_VERIFICATION.md](M20_STAGE_H2_CI_BROWSER_VERIFICATION.md). Playwright 1.66.1 is pinned. Run #1 passed the Linux production build, all 257 backend tests, and isolated services/health checks, but failed all six browser cases. Run #2 passed viewport checks at 1440 × 900, 1280 × 800 and 768 × 1024; its functional case and 390 × 844 / 360 × 800 cases failed. The exact-text selector correction is pending run #3. M20 is **PARTIALLY COMPLETE — NOT VERIFIED**.
+Stage H2 passed in [Linux CI run 50490142087](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50490142087) at `e8d556c3e3aa99df0b1e57d81e691d44b1e62601`. The real frontend and backend started and communicated. All six Chromium tests passed, covering authentication, review decisions and history, M18/M19 integration, M20 recommendations and alternatives, navigation and responsive layout at 1440 × 900, 1280 × 800, 768 × 1024, 390 × 844 and 360 × 800.
 
-### Stage H2 CI outcome and correction
-
-Run [#1](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50483251600) passed install/audit/typecheck/build, 257 backend tests and isolated app startup, but all browser tests failed. Run [#2](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50484522549) passed three responsive viewports; its functional test and two mobile viewport tests failed. The mobile failure was a strict locator ambiguity because the same fallback appears in two rendered places. Screenshots, report, traces/videos and logs are in [artifact 17308182448](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50484522549/artifacts/17308182448). The exact-text selector correction is pending run #3. Browser verification and M20 completion remain **PARTIALLY COMPLETE — NOT VERIFIED**.
+[Download the screenshots, HTML report and service logs](https://github.com/HarishR-07/creative-directory-knowledge-base/actions/runs/50490142087/artifacts/17310592203). See [M20 Stage H2](M20_STAGE_H2_CI_BROWSER_VERIFICATION.md) for individual results and limitations. Earlier Windows and CI failures are historical.
