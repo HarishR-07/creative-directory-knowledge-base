@@ -27,6 +27,12 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
     if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`);
   });
   page.on("pageerror", error => consoleErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("requestfailed", request => {
+    failedResponses.push(`${request.failure()?.errorText ?? "Request failed"} ${request.url()}`);
+  });
 
   await signIn(page);
   await expect(page.getByRole("button", { name: /Stage H2 synthetic approval record/ })).toHaveCount(0);
