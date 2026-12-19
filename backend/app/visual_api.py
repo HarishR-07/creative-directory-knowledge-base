@@ -18,6 +18,7 @@ from app.visual_intelligence.layout import LayoutResult, layout_system
 from app.visual_intelligence.imagery import ImageryResult, art_direction
 from app.visual_intelligence.components import ComponentRequest, ComponentResult, component_selection
 from app.visual_intelligence.direction import DirectionRequest, DirectionResult, recommend_direction
+from app.m20 import contracts as m20_contracts  # Register the strict M20 knowledge schemas.
 
 router = APIRouter(prefix="/api/v1/visual", tags=["visual intelligence"])
 Db = Annotated[Session, Depends(get_db)]

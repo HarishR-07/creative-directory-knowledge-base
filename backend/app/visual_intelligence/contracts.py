@@ -28,6 +28,10 @@ class Domain(StrEnum):
     COMPONENT = "component_pattern"
     INTERFACE = "interface_pattern"
     DIRECTION = "visual_direction"
+    MOTION = "motion"
+    INTERACTION = "interaction"
+    SPATIAL_STORYTELLING = "spatial_storytelling"
+    EXPERIENCE_COMPOSITION = "experience_composition"
 
 
 DOMAIN_MEANINGS = {
@@ -44,6 +48,10 @@ DOMAIN_MEANINGS = {
     Domain.COMPONENT: "Semantic component types and content slots",
     Domain.INTERFACE: "Interaction patterns and state transitions",
     Domain.DIRECTION: "Cross-domain direction references and intent",
+    Domain.MOTION: "Purposeful temporal behaviour and motion guidance",
+    Domain.INTERACTION: "Functional user intent, states and responses",
+    Domain.SPATIAL_STORYTELLING: "Contextual 3D and spatial storytelling decisions",
+    Domain.EXPERIENCE_COMPOSITION: "Ordered, coherent experience narrative beats",
 }
 
 Status = Literal["recommended", "insufficient_approved_knowledge", "no_eligible_candidates",
