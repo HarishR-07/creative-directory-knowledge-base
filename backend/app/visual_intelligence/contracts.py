@@ -112,6 +112,9 @@ class Context(Contract):
     audience: list[Text] = Field(default_factory=list, max_length=30)
     personality: list[Text] = Field(default_factory=list, max_length=20)
     content: list[Code] = Field(default_factory=list, max_length=30)
+    primary_conversion: Text | None = None
+    content_density: Literal["low", "medium", "high"] | None = None
+    product_complexity: Literal["low", "medium", "high"] | None = None
     restrictions: list[Text] = Field(default_factory=list, max_length=30)
 
 
@@ -134,6 +137,9 @@ class Suitability(Contract):
     audiences: list[Code] = Field(default_factory=list)
     personalities: list[Code] = Field(default_factory=list)
     content: list[Code] = Field(default_factory=list)
+    conversions: list[Code] = Field(default_factory=list)
+    density: list[Code] = Field(default_factory=list)
+    complexity: list[Code] = Field(default_factory=list)
     exclusions: list[Code] = Field(default_factory=list)
 
 
@@ -162,7 +168,7 @@ class VisualPayload(Contract):
     schema_version: Literal["visual_knowledge.v1"] = "visual_knowledge.v1"
     domain: Domain
     kind: Code
-    name: Text
+    name: Annotated[str, Field(min_length=1, max_length=240)]
     summary: Text
     intended_use: list[Code] = Field(min_length=1)
     suitability: Suitability

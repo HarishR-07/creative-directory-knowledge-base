@@ -4,6 +4,7 @@ from io import StringIO
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response, status
+from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -26,7 +27,7 @@ from app.typography_api import router as typography_router
 from app.visual_api import router as visual_router
 from app.review_service import ReviewError, apply_review
 from app.db import get_db
-from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
+from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token, bearer, require_admin
 from app.intelligence.colors import contrast_ratio
 from app.ingestion.manual import ingest_manual_text
 from app.models import AuditLog, IngestionJob, KnowledgeFacet, KnowledgeItem, ReviewHistory, Source
@@ -93,13 +94,19 @@ def create_blueprint_preview(payload: CreativeBriefRequest, db: DbSession):
         raise HTTPException(status_code=503, detail={"code": "creative_provider_unavailable"}) from None
 
 
-@app.post("/api/v1/creative/blueprint", response_model=None)
+def authorize_visual_blueprint(payload: WebsiteBlueprintRequest,
+                              credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
+    if payload.visual_intelligence is not None:
+        require_admin(credentials)
+
+
+@app.post("/api/v1/creative/blueprint", response_model=None, dependencies=[Depends(authorize_visual_blueprint)])
 def create_website_blueprint(payload: WebsiteBlueprintRequest, db: DbSession):
     """Return a complete deterministic website blueprint without persistence."""
     try:
         result = build_website_blueprint(payload, db)
-        return result.model_dump(mode="json", exclude={"typography_intelligence"} if
-                                 result.typography_intelligence is None else set())
+        excluded = {name for name in ("typography_intelligence", "visual_intelligence") if getattr(result, name) is None}
+        return result.model_dump(mode="json", exclude=excluded)
     except DirectionSelectionRequired as exc:
         raise HTTPException(status_code=409, detail={"code": "direction_selection_required", "message": str(exc)}) from None
     except BlueprintInputMismatch as exc:

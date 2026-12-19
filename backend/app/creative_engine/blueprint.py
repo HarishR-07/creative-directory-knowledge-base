@@ -475,6 +475,34 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
             raise BlueprintInputMismatch("Brief context exceeds the typography request constraints") from None
         typography = request_typography(db, typography_request)
         project_blueprint_typography(blueprint, typography)
+    visual = None
+    if request.visual_intelligence is not None:
+        from app.visual_intelligence.direction import recommend_direction
+        visual_request = request.visual_intelligence.model_copy(deep=True)
+        context = visual_request.context
+        for field, value in (("business_category", request.brand.industry),
+                             ("business_description", request.brand.business_description),
+                             ("audience", request.brand.target_audience),
+                             ("personality", request.brand.brand_personality)):
+            current = getattr(context, field)
+            if current and value and current != value:
+                raise BlueprintInputMismatch("Visual context conflicts with the supplied brand brief")
+            if not current and value:
+                setattr(context, field, value)
+        if request.brand.restrictions or request.constraints:
+            context.restrictions.extend(request.brand.restrictions + request.constraints)
+        if not visual_request.primary_conversion:
+            visual_request.primary_conversion = request.brand.desired_action
+        elif request.brand.desired_action and visual_request.primary_conversion != request.brand.desired_action:
+            raise BlueprintInputMismatch("Visual conversion conflicts with the supplied brand brief")
+        supplied_colours = {c.upper() for c in request.brand.existing_visual_identity.colors}
+        if visual_request.existing_colours and not supplied_colours <= {c.upper() for c in visual_request.existing_colours}:
+            raise BlueprintInputMismatch("Visual colours conflict with the supplied brand identity")
+        if not visual_request.existing_colours:
+            visual_request.existing_colours = request.brand.existing_visual_identity.colors
+        visual = recommend_direction(db, visual_request)
+        if visual.selected:
+            blueprint.visual_strategy["visual_intelligence_reference"] = visual.selected.id
     _validate_blueprint(blueprint, evidence_ids, selected.direction_id, selected)
     return WebsiteBlueprintResponse(brand_profile=profile, selected_direction=selected, evidence=evidence,
-                                    blueprint=blueprint, typography_intelligence=typography)
+                                    blueprint=blueprint, typography_intelligence=typography, visual_intelligence=visual)

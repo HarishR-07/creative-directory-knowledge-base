@@ -9,11 +9,15 @@ def normalize(value):
     return "-".join(re.findall(r"[a-z0-9]+", (value or "").casefold()))
 
 
-def recommend(db, domain, request, *, kind=None, predicate=None):
+def recommend(db, domain, request, *, kind=None, predicate=None, catalogue_rows=None):
+    if request.context.restrictions:
+        return DomainDecision(domain=domain, status="policy_restricted",
+            reasons=["Free-text restrictions require review and structured constraints."])
     if not request.context.purpose and not request.context.business_category:
         return DomainDecision(domain=domain, status="insufficient_request_context",
             reasons=["A business category or website purpose is required."], missing=["purpose or category"])
-    rows = retrieve(db, [domain])
+    rows = retrieve(db, [domain]) if catalogue_rows is None else [
+        row for row in catalogue_rows if row[1].domain == domain]
     if not rows:
         return DomainDecision(domain=domain, status="insufficient_approved_knowledge",
             reasons=["No validated, human-approved knowledge is available."], missing=[domain.value])
@@ -26,6 +30,9 @@ def recommend(db, domain, request, *, kind=None, predicate=None):
         "audiences": {normalize(v) for v in context.audience},
         "personalities": {normalize(v) for v in context.personality},
         "content": set(context.content),
+        "conversions": {normalize(context.primary_conversion)} - {""},
+        "density": {context.content_density} - {None},
+        "complexity": {context.product_complexity} - {None},
     }
     for record_id, payload, evidence in rows:
         if kind and payload.kind != kind:
