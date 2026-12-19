@@ -1,0 +1,848 @@
+[
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "visual_hierarchy",
+    "kind": "principle",
+    "name": "Architectural project captions",
+    "summary": "Consider Source Serif 4 for editorial project titles paired with a clear sans interface; test actual project names and scripts.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Consider Source Serif 4 for editorial project titles paired with a clear sans interface; test actual project names and scripts.",
+        "Keep dimensions and specifications in a compact, readable sans role. Verify font asset terms before use."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "font",
+          "url": "https://github.com/google/fonts/blob/main/ofl/sourceserif4/DESCRIPTION.en_us.html",
+          "locator": "Source Serif 4 description and pairing",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "font"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "layout",
+    "kind": "principle",
+    "name": "Architecture project sequence",
+    "summary": "Lead with a verified completed project photograph when available, then show location, scope and a labelled plan.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Lead with a verified completed project photograph when available, then show location, scope and a labelled plan.",
+        "Place enquiry after relevant project evidence; stack plan and caption on narrow screens."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "imagery",
+    "kind": "principle",
+    "name": "Architecture image sequence",
+    "summary": "Sequence exterior, interior and detail views only when the studio owns or has permission to use them.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Sequence exterior, interior and detail views only when the studio owns or has permission to use them.",
+        "Explain spatial relationships in adjacent text; label plans and distinguish renders from completed work."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "motion",
+    "kind": "principle",
+    "name": "Architecture image navigation",
+    "summary": "Use explicit previous and next controls for project images; keep the current image still by default.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Use explicit previous and next controls for project images; keep the current image still by default.",
+        "Provide a static image sequence for reduced motion and avoid scroll-driven camera movement."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "locator": "Value and accessibility guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "motion"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "principle",
+    "name": "Architecture enquiry",
+    "summary": "Ask for project location, scope and contact details only when necessary for an enquiry.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Ask for project location, scope and contact details only when necessary for an enquiry.",
+        "Label fields and preserve entered values on validation errors."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "forms",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "locator": "Labeling controls, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "forms"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "spatial_storytelling",
+    "kind": "principle",
+    "name": "Architecture spatial exploration",
+    "summary": "Offer optional spatial exploration only when a verified model explains circulation or scale.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Offer optional spatial exploration only when a verified model explains circulation or scale.",
+        "Provide a labelled floor plan and text equivalent when a model or capable device is unavailable."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "visual_hierarchy",
+    "kind": "principle",
+    "name": "Product evaluation typography",
+    "summary": "Use a legible sans hierarchy for product UI, navigation and technical labels.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Use a legible sans hierarchy for product UI, navigation and technical labels.",
+        "Differentiate headings by size and weight; test dense labels and multilingual expansion before selecting font assets."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "sans",
+          "url": "https://github.com/google/fonts/blob/main/ofl/sourcesans3/DESCRIPTION.en_us.html",
+          "locator": "Source Sans 3 description",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "sans"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "layout",
+    "kind": "principle",
+    "name": "SaaS workflow evaluation",
+    "summary": "Lead with the stated workflow and a labelled product screenshot, followed by capabilities and a demo action.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Lead with the stated workflow and a labelled product screenshot, followed by capabilities and a demo action.",
+        "On mobile stack steps in task order and keep form labels visible."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "forms",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "locator": "Labeling controls, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "forms"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "imagery",
+    "kind": "principle",
+    "name": "SaaS product imagery",
+    "summary": "Use approved product screenshots with realistic, non-sensitive sample data.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Use approved product screenshots with realistic, non-sensitive sample data.",
+        "Describe the workflow in text and keep annotations legible at narrow widths."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "motion",
+    "kind": "principle",
+    "name": "SaaS state feedback",
+    "summary": "Use brief transitions for user-initiated state changes; avoid looping decorative dashboards.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Use brief transitions for user-initiated state changes; avoid looping decorative dashboards.",
+        "Show immediate static loading, success and error text when reduced motion is requested."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "locator": "Value and accessibility guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "motion"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "principle",
+    "name": "SaaS demo request",
+    "summary": "Validate required demo-request fields with named controls and inline errors.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Validate required demo-request fields with named controls and inline errors.",
+        "After a successful request, explain confirmed next steps without inventing response times."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "confirmation",
+          "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+          "locator": "How it works",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "confirmation"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "spatial_storytelling",
+    "kind": "principle",
+    "name": "SaaS data explanation",
+    "summary": "Prefer a labelled 2D workflow or chart for ordinary product explanations.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Prefer a labelled 2D workflow or chart for ordinary product explanations.",
+        "Consider spatial treatment only if a real spatial data relationship cannot be conveyed clearly in 2D."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "visual_hierarchy",
+    "kind": "principle",
+    "name": "Hospitality editorial hierarchy",
+    "summary": "Consider editorial serif display titles with restrained sans booking controls, subject to identity review.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Consider editorial serif display titles with restrained sans booking controls, subject to identity review.",
+        "Keep room details and prices legible; verify language coverage and actual font licensing."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "font",
+          "url": "https://github.com/google/fonts/blob/main/ofl/sourceserif4/DESCRIPTION.en_us.html",
+          "locator": "Source Serif 4 description and pairing",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "font"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "layout",
+    "kind": "principle",
+    "name": "Hospitality property journey",
+    "summary": "Introduce the actual property with an authorized image, then room options and clear booking entry.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Introduce the actual property with an authorized image, then room options and clear booking entry.",
+        "Keep dates, guests and confirmation expectations explicit; stack content on small screens."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "confirmation",
+          "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+          "locator": "How it works",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "confirmation"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "imagery",
+    "kind": "principle",
+    "name": "Hospitality property imagery",
+    "summary": "Use authorized property-specific photographs of rooms, shared spaces and setting.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Use authorized property-specific photographs of rooms, shared spaces and setting.",
+        "Label room categories accurately and provide text for informative imagery; avoid unverified amenities."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "motion",
+    "kind": "principle",
+    "name": "Hospitality gallery motion",
+    "summary": "Allow deliberate gallery navigation without autoplay or forced scroll effects.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Allow deliberate gallery navigation without autoplay or forced scroll effects.",
+        "Keep a still image and labelled controls available under reduced motion."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "locator": "Value and accessibility guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "motion"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "principle",
+    "name": "Hospitality booking feedback",
+    "summary": "Label dates, guest count and contact fields; explain errors before submission.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Label dates, guest count and contact fields; explain errors before submission.",
+        "Preserve selections and show confirmed booking status only after a successful response."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "forms",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "locator": "Labeling controls, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "forms"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "spatial_storytelling",
+    "kind": "principle",
+    "name": "Hospitality room exploration",
+    "summary": "Consider a verified room panorama only when spatial orientation helps compare accommodation.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "attributes": {
+      "technique": "contextual-planning",
+      "rules": [
+        "Consider a verified room panorama only when spatial orientation helps compare accommodation.",
+        "Provide a labelled photo sequence and room description when the panorama is unavailable."
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes.rules",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    }
+  }
+]
