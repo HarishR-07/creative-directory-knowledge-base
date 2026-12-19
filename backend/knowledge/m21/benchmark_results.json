@@ -1,5 +1,5 @@
 {
-  "method": "Starter catalogue in isolated SQLite, no synthetic approvals. Structural proxies and baseline designer judgments use different methods and cannot establish score improvement.",
+  "method": "Starter catalogue in isolated SQLite, no synthetic approvals. Structural checks are diagnostics, not creative quality scores. See the separate provisional review.",
   "inventory": {
     "sources": 48,
     "knowledge_by_state": {
@@ -26,21 +26,7 @@
         "explainability": 3,
         "practical_usefulness": 5
       },
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 10,
-        "originality": 10,
-        "typography": 10,
-        "visual_coherence": 10,
-        "motion_suitability": 10,
-        "interaction_quality": 10,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 10
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -122,6 +108,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "Source Serif 4",
@@ -143,21 +140,7 @@
         "explainability": 3,
         "practical_usefulness": 5
       },
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 10,
-        "originality": 10,
-        "typography": 7,
-        "visual_coherence": 10,
-        "motion_suitability": 10,
-        "interaction_quality": 10,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 10
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -239,6 +222,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "Source Sans 3",
@@ -260,21 +254,7 @@
         "explainability": 3,
         "practical_usefulness": 4
       },
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 10,
-        "originality": 10,
-        "typography": 10,
-        "visual_coherence": 10,
-        "motion_suitability": 10,
-        "interaction_quality": 10,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 10
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -356,6 +336,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "Source Serif 4",
@@ -364,21 +355,7 @@
     {
       "id": "D",
       "baseline_designer_scores": null,
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 7,
-        "originality": 7,
-        "typography": 4,
-        "visual_coherence": 7,
-        "motion_suitability": 7,
-        "interaction_quality": 7,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 7
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -460,6 +437,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "system-ui",
@@ -468,21 +456,7 @@
     {
       "id": "E",
       "baseline_designer_scores": null,
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 7,
-        "originality": 7,
-        "typography": 4,
-        "visual_coherence": 7,
-        "motion_suitability": 7,
-        "interaction_quality": 7,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 7
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -564,6 +538,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "system-ui",
@@ -572,21 +557,7 @@
     {
       "id": "F",
       "baseline_designer_scores": null,
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 7,
-        "originality": 7,
-        "typography": 4,
-        "visual_coherence": 7,
-        "motion_suitability": 7,
-        "interaction_quality": 7,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 7
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -668,6 +639,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "system-ui",
@@ -676,21 +658,7 @@
     {
       "id": "G",
       "baseline_designer_scores": null,
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 7,
-        "originality": 7,
-        "typography": 4,
-        "visual_coherence": 7,
-        "motion_suitability": 7,
-        "interaction_quality": 7,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 7
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -772,6 +740,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "system-ui",
@@ -780,21 +759,7 @@
     {
       "id": "H",
       "baseline_designer_scores": null,
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 7,
-        "originality": 7,
-        "typography": 4,
-        "visual_coherence": 7,
-        "motion_suitability": 7,
-        "interaction_quality": 7,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 7
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -876,6 +841,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "system-ui",
@@ -884,21 +860,7 @@
     {
       "id": "I",
       "baseline_designer_scores": null,
-      "structural_proxy_scores": {
-        "business_understanding": 10,
-        "audience_relevance": 7,
-        "originality": 7,
-        "typography": 4,
-        "visual_coherence": 7,
-        "motion_suitability": 7,
-        "interaction_quality": 7,
-        "spatial_suitability": 7,
-        "accessibility": 10,
-        "technical_feasibility": 10,
-        "explainability": 4,
-        "practical_usefulness": 7
-      },
-      "checks": {
+      "structural_checks": {
         "business_understanding": [
           true,
           true,
@@ -980,6 +942,17 @@
         ]
       },
       "integrated_status": "capability_limited",
+      "missing_visual_domains": [
+        "Unsupported capability: art-direction",
+        "Unsupported capability: colour-tokens",
+        "Unsupported capability: component-patterns"
+      ],
+      "domain_statuses": {
+        "motion": "insufficient_approved_knowledge",
+        "interaction": "insufficient_approved_knowledge",
+        "spatial_storytelling": "insufficient_approved_knowledge",
+        "composition": "insufficient_approved_knowledge"
+      },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
       "display_family": "system-ui",

@@ -78,15 +78,17 @@ def run():
                     [bool(system.decisions), quality.status == "evidence_backed", quality.directly_supported_count > 0],
                     [bool(response.blueprint.pages), bool(system.layout_tokens.get("context_composition")), bool(quality.limitations)],
                 ]
-                proxy = {name: 1 + 3 * sum(bool(v) for v in values) for name, values in zip(DIMENSIONS, checks, strict=True)}
                 results.append({"id": case["id"], "baseline_designer_scores": dict(zip(DIMENSIONS, BASELINE[case["id"]], strict=True)) if case["id"] in BASELINE else None,
-                                "structural_proxy_scores": proxy, "checks": dict(zip(DIMENSIONS, checks, strict=True)),
+                                "structural_checks": dict(zip(DIMENSIONS, checks, strict=True)),
                                 "quality": quality.model_dump(), "integrated_status": integrated.status,
+                                "missing_visual_domains": integrated.visual.missing,
+                                "domain_statuses": {name: getattr(integrated, name).status for name in
+                                    ("motion", "interaction", "spatial_storytelling", "composition")},
                                 "spatial_status": integrated.spatial_storytelling.status,
                                 "spatial_approach": integrated.spatial_storytelling.approach,
                                 "display_family": system.typography_roles[0].family,
                                 "context_composition": system.layout_tokens.get("context_composition")})
-            return {"method": "Starter catalogue in isolated SQLite, no synthetic approvals. Structural proxies and baseline designer judgments use different methods and cannot establish score improvement.",
+            return {"method": "Starter catalogue in isolated SQLite, no synthetic approvals. Structural checks are diagnostics, not creative quality scores. See the separate provisional review.",
                     "inventory": inventory, "cases": results}
     finally:
         engine.dispose()
