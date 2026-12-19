@@ -10,6 +10,7 @@ from app.m20.contracts import M20Request
 from app.m20.recommendation_contracts import M20Recommendation
 from app.m20.motion import recommend_motion
 from app.m20.interaction import recommend_interaction
+from app.m20.spatial import recommend_spatial
 
 router = APIRouter(prefix="/api/v1", tags=["M20 creative intelligence"])
 Db = Annotated[Session, Depends(get_db)]
@@ -23,6 +24,11 @@ def motion(request: M20Request, db: Db, _: AdminUser):
 @router.post("/interaction/recommend", response_model=M20Recommendation)
 def interaction(request: M20Request, db: Db, _: AdminUser):
     return recommend_interaction(db, request)
+
+
+@router.post("/spatial-storytelling/recommend", response_model=M20Recommendation)
+def spatial_storytelling(request: M20Request, db: Db, _: AdminUser):
+    return recommend_spatial(db, request)
 
 
 
