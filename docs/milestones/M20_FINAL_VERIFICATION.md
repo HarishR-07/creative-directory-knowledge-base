@@ -28,7 +28,7 @@ The original implementation commit for Stage G is `fb78718c667fd356a47123b2a56bf
 | Pydantic | 2.14.4; application import succeeded. |
 | SQLAlchemy | 2.1.10; source-built with the documented `DISABLE_SQLALCHEMY_CEXT=1` fallback after Windows Application Control blocked the native extension. |
 | Database driver | SQLite exercised successfully. psycopg 3.3.10 is installed, but its binary wrapper is blocked by Windows Application Control (`no pq wrapper available`), so PostgreSQL connectivity was not tested. |
-| Frontend dependencies | Not installed. Exact package pins were retained; lock metadata was refreshed after npm ci demonstrated missing optional platform entries and `@emnapi/runtime`. |
+| Frontend dependencies | Host `npm ci` passed on Next.js 16.4.0 (27 packages added, 28 audited). A critical Next.js audit finding prompted a targeted exact pin update to 16.5.3; `package.json` and `package-lock.json` now agree, but the clean install on 16.5.3 is pending. |
 | Python dependency consistency | `pip check` passed. |
 
 The backend virtual environment is `backend/.venv` and is ignored by Git. No credentials were written to tracked files. SQLAlchemy’s fallback behavior is documented in [SQLAlchemy App Control troubleshooting](../SQLALCHEMY_APP_CONTROL_BLOCK.md).
@@ -64,19 +64,13 @@ Command:
 
 ## Frontend results
 
-**Blocked.** `npm ci` could not resolve `registry.npmjs.org` (`ENOTFOUND`). Attempts were stopped; the resulting partial `node_modules` is ignored. `npm run typecheck` reports `tsc` is unavailable, and `npm run build` reports `next` is unavailable. These are not successful checks.
+**Passed on the previous, vulnerable pin (Next.js 16.4.0):** host `npm ci` completed (27 packages added, 28 audited); `npm run typecheck` passed; `npm run build` passed. The first build warned that Next.js selected `C:\Users\HARISH\package-lock.json` outside the repository. Setting `turbopack.root` to `process.cwd()` in `frontend/next.config.ts` fixed the workspace selection; typecheck and production build were rerun successfully with no such warning.
 
-The lockfile was incomplete for the existing exact package pins: the initial clean install reported missing Next.js optional Sharp platform entries and `@emnapi/runtime`. The lockfile-only metadata was refreshed; `frontend/package.json` was not changed. The refreshed lockfile still needs a successful clean install in an environment that can reach the npm registry. Current network diagnosis: npm registry is the default `https://registry.npmjs.org/`; npm `proxy` and `https-proxy` are unset. `Resolve-DnsName registry.npmjs.org` returned Access is denied, and HTTPS returned “No such host is known.” No additional npm install retry was made. Git Bash is installed at `C:\Program Files\Git\bin\bash.exe`, but launching it from this Codex sandbox failed with `NtCreateDirectoryObject ... 0xC0000022`, so its host network path could not be tested here.
+**Security issue found; fix pending clean install.** The host audit for Next.js 16.4.0 reported one critical vulnerability spanning ten Next.js advisories. The official Next.js December security release identifies 16.5.2 as its patched 16.x release; npm's audit recommended 16.5.3. The exact `next` pin is now 16.5.3, and the lockfile now resolves `node_modules/next` to 16.5.3. This is a targeted security update, with React/React DOM and other package pins unchanged. See the [Next.js security release](https://nextjs.org/blog/december-2026-security-release), [critical image optimization advisory](https://github.com/advisories/GHSA-2464-fhr4-w9xw), and [Next.js 16.5.3 release](https://github.com/vercel/next.js/releases/tag/v16.5.3).
+
+**Pending.** The sandbox could not reach the npm registry; one elevated `npm install` attempt stalled and was interrupted. The user is running the lockfile install from host Git Bash. In this sandbox, `npm ls next --depth=0` currently reports an invalid/missing install because `node_modules/next` is absent. Do not count the host install, clean install, audit on 16.5.3, typecheck, or build on 16.5.3 as passed until their outputs are available. The earlier offline audit cache showed zero findings and is not authoritative; the host audit output must be used.
 
 There is no lint script in `frontend/package.json`. No separate frontend unit test command is configured.
-
-## Browser and responsive results
-
-**Not performed / blocked.** The frontend server could not start without Next.js dependencies. No real browser interaction, screenshots, console/network inspection, reduced-motion browser run, or visual inspection was completed.
-
-Required checks still outstanding: desktop 1440×900 and 1280×800; tablet 768×1024; mobile 390×844 and 360×800. Navigation, dashboard, creative-direction and M20 preview interactions, loading/error behavior, keyboard use, reduced motion, overflow and responsive typography remain visually unverified.
-
-The repository has an existing browser smoke-test script, but it requires the production build and installed Next dependencies. It covers a responsive preview route and currently does not exercise the M20 creative-intelligence page or all requested viewport sizes.
 
 ## Database and migration results
 
@@ -86,13 +80,14 @@ The repository has an existing browser smoke-test script, but it requires the pr
 - `test_migration_0007.py`: 1 test passed.
 - `test_evidence_curation.py`: 8 tests passed, including pending/review and upgrade/downgrade behavior.
 
-M20 uses the existing approved snapshot and review-attestation filtering. M20 tests verify that pending proposals do not enter approved recommendations and that 2D fallback respects capabilities. Application import succeeded. A disposable SQLite Uvicorn server returned HTTP `200` and `{"status":"ok"}` from `/health` when the server and probe ran in the same process namespace. The earlier timeout came from probing across separate isolated shells; it did not establish backend failure or health. No production database was opened or modified. PostgreSQL behavior remains untested because the Windows security policy blocks the installed psycopg native wrapper.
+M20 uses the existing approved snapshot and review-attestation filtering. M20 tests verify that pending proposals do not enter approved recommendations and that 2D fallback respects capabilities. Application import succeeded. A disposable SQLite Uvicorn server returned HTTP `200` and `{"status":"ok"}` from `/health` in a same-process probe. In the current host run, Chrome also loaded `http://127.0.0.1:8125/health` and displayed `{"status":"ok"}`. The earlier timeout came from probing across separate isolated shells; it did not establish backend failure or health. No production database was opened or modified. PostgreSQL behavior remains untested because the Windows security policy blocks the installed psycopg native wrapper.
 
 ## Repairs and commits
 
 1. `264bd55` — `M20 verification: fix runtime schemas and test contracts`. Fixed the `BrandProfile` import ordering issue and invalid M20 test data/expectations; added a missing-capability spatial fallback case.
 2. `273b9d2` — `M20 verification: correct benchmark scoring and fixtures`. Fixed fixture values and capability declarations, completed benchmark dimensions, and corrected technical-feasibility scoring for the deliberate 2D fallback. Added the executed report.
 3. `cc1e9ef` — `Frontend: complete lock metadata for pinned Next dependencies`. Added missing lockfile optional package metadata only; left package version declarations unchanged.
+4. Pending frontend recovery changes: set Turbopack root to the repository frontend directory; update the exact Next.js pin and lockfile to patched 16.5.3 after the critical audit finding. These changes are not yet committed because the clean install and post-upgrade verification remain pending.
 
 ## Exact verification commands
 
@@ -102,7 +97,10 @@ Run from the repository root unless noted:
 .\backend\.venv\Scripts\python.exe -m unittest discover -s backend\tests -p "test_m20*.py" -v
 .\backend\.venv\Scripts\python.exe -m unittest discover -s backend\tests -v
 .\backend\.venv\Scripts\python.exe backend\scripts\run_m20_benchmark.py
+npm install --save-exact next@16.5.3
+npm audit
 npm ci
+npm ls next --depth=0
 npm run typecheck
 npm run build
 ```
@@ -116,7 +114,7 @@ $env:DATABASE_URL='sqlite:///./m20_disposable_verify.db'
 # SQLite integrity was checked with PRAGMA integrity_check, then the disposable file was removed.
 ```
 
-The npm commands are recorded as failed/blocked by unavailable registry access and missing installed executables. In Windows Git Bash on the host (outside the Codex sandbox), run this single registry check first:
+The Codex sandbox cannot resolve the npm registry (`Resolve-DnsName` returned Access is denied; HTTPS returned “No such host is known”). From host Git Bash, the user confirmed `curl` to `https://registry.npmjs.org/-/ping` returned HTTP 200, npm registry is the official URL, and both proxy settings are `null`. The initial host `npm ci` succeeded, confirming host registry access. The host `npm install --save-exact next@16.5.3` has been started; its completed output and the follow-up checks are still pending. Git Bash itself cannot be launched from this sandbox (`NtCreateDirectoryObject ... 0xC0000022`).
 
 ```bash
 getent hosts registry.npmjs.org
@@ -126,16 +124,19 @@ npm config get proxy
 npm config get https-proxy
 ```
 
-If DNS and HTTPS work and the registry is the standard URL, continue from Git Bash:
+The host installation sequence is:
 
 ```bash
 cd /c/Users/HARISH/Projects/CreativeDirectory-M20/frontend
+npm install --save-exact next@16.5.3
+npm audit
 npm ci
+npm ls next --depth=0
 npm run typecheck
 npm run build
 ```
 
-Do not set an alternate registry or disable TLS. If the host check also fails, provide its DNS, curl and npm output to the network administrator; do not repeat the install until access is restored.
+Do not use `npm audit fix --force`, an alternate registry, or TLS workarounds. The dependency install and post-upgrade checks must finish before claiming frontend verification.
 
 ## Git and remote
 
@@ -149,4 +150,4 @@ The original OneDrive checkout was not used. The virtual environment, Python cac
 
 ## Next action
 
-After the host Git Bash network check succeeds, run the listed frontend commands. Then start the backend with a disposable SQLite URL and safe local test credentials, confirm `/health` returns HTTP 200, and start Next.js. Open `/creative-intelligence` in a real browser, exercise recommendations, 2D fallback and reduced-motion behavior, and inspect network/console output at 1440×900, 1280×800, 768×1024, 390×844 and 360×800. Record each actual result here. After all required checks pass, fetch the remote branch, verify it is a fast-forward, and push normally. If any check remains blocked or fails, keep the status **PARTIALLY COMPLETE — NOT VERIFIED**.
+After the patched Next.js install, audit, clean install, typecheck and build pass, restart the frontend server. In Chrome, open `/creative-intelligence`, sign in with the synthetic local account, exercise recommendations, the motion preview, interaction state transition, 3D option and 2D fallback, plus reduced-motion behavior. Inspect console/network errors and horizontal overflow at 1440×900, 1280×800, 768×1024, 390×844 and 360×800. These frontend browser checks have not yet been performed. After all required checks pass, fetch the remote branch, verify it is a fast-forward, and push normally. If any check remains blocked or fails, keep the status **PARTIALLY COMPLETE — NOT VERIFIED**.
