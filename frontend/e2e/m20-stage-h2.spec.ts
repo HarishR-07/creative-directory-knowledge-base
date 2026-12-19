@@ -87,13 +87,13 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
   await expect(motion.getByRole("button", { name: "Action confirmed" })).toBeVisible();
 
   const interaction = page.locator("section").filter({ has: page.getByText("Interaction", { exact: true }) }).first();
-  await expect(interaction.getByText("Enquiry form form")).toBeVisible();
+  await expect(interaction.getByRole("heading", { name: "Enquiry form form", exact: true })).toBeVisible();
   await interaction.getByRole("button", { name: "submit" }).click();
   await expect(interaction.getByText("success", { exact: true })).toBeVisible();
   await expect(interaction.getByRole("status")).toContainText("Show a confirmation.");
 
   const spatial = page.locator("section").filter({ has: page.getByText("3D storytelling", { exact: true }) }).first();
-  await expect(spatial.getByText("Synthetic spatial option")).toBeVisible();
+  await expect(spatial.getByRole("heading", { name: "Synthetic spatial option", exact: true })).toBeVisible();
   await expect(spatial.getByText("2D alternative:")).toBeVisible();
   await expect(spatial.getByText("Use a labelled sequence of product photographs.", { exact: true })).toBeVisible();
 
