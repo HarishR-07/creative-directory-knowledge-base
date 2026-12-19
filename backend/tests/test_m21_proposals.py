@@ -33,3 +33,12 @@ class ProposalTests(unittest.TestCase):
         finally:
             db.close()
             engine.dispose()
+
+    def test_experience_proposals_use_typed_review_contracts(self):
+        path = Path(__file__).resolve().parents[1] / "knowledge/m21/experience_proposals.json"
+        records = [parse_payload(r) for r in json.loads(path.read_text(encoding="utf-8"))]
+        self.assertEqual(len(records), 9)
+        self.assertEqual({r.domain for r in records},
+                         {Domain.MOTION, Domain.INTERACTION, Domain.SPATIAL_STORYTELLING})
+        self.assertTrue(all(not r.eligibility_issues() for r in records))
+        self.assertTrue(all(r.rights.state == "unknown" for r in records))

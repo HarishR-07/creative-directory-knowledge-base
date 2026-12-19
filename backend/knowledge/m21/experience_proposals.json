@@ -1,0 +1,683 @@
+[
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "motion",
+    "kind": "technique",
+    "name": "Architecture image navigation — structured proposal",
+    "summary": "Use explicit previous and next controls for project images; keep the current image still by default.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "locator": "Value and accessibility guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "motion"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "category": "micro_interaction",
+      "purpose": "state-feedback",
+      "trigger": "user-action",
+      "duration_ms": 180,
+      "easing": "ease-out",
+      "repetition": "once",
+      "playback": "state_driven",
+      "reduced_motion_alternative": "Provide a static image sequence for reduced motion and avoid scroll-driven camera movement.",
+      "accessibility": [
+        "Expose the same state in text and to assistive technology."
+      ],
+      "performance": [
+        "Animate only when needed; measure on target devices."
+      ],
+      "responsive": [
+        "Keep feedback available without hover."
+      ],
+      "implementation": [
+        "Use explicit previous and next controls for project images; keep the current image still by default."
+      ],
+      "inappropriate_contexts": [
+        "Do not animate when the brief prohibits motion."
+      ]
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "pattern",
+    "name": "Architecture enquiry — structured proposal",
+    "summary": "Ask for project location, scope and contact details only when necessary for an enquiry.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "forms",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "locator": "Labeling controls, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "forms"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "category": "enquiry",
+      "user_intent": "Ask for project location, scope and contact details only when necessary for an enquiry.",
+      "states": [
+        "ready",
+        "invalid",
+        "submitting",
+        "confirmed"
+      ],
+      "transitions": [
+        {
+          "from_state": "ready",
+          "action": "submit-invalid",
+          "to_state": "invalid",
+          "feedback": "Identify the fields needing correction."
+        },
+        {
+          "from_state": "invalid",
+          "action": "correct",
+          "to_state": "ready",
+          "feedback": "Preserve entered values."
+        },
+        {
+          "from_state": "ready",
+          "action": "submit-valid",
+          "to_state": "submitting",
+          "feedback": "Announce progress."
+        },
+        {
+          "from_state": "submitting",
+          "action": "confirmed",
+          "to_state": "confirmed",
+          "feedback": "Label fields and preserve entered values on validation errors."
+        },
+        {
+          "from_state": "submitting",
+          "action": "failed",
+          "to_state": "ready",
+          "feedback": "Explain failure and permit retry."
+        }
+      ],
+      "keyboard": [
+        "Use labelled native controls."
+      ],
+      "focus_management": [
+        "Move focus to an error summary when appropriate."
+      ],
+      "touch": [
+        "Keep controls usable without hover."
+      ],
+      "semantic_control": "form",
+      "screen_reader_feedback": [
+        "Announce errors and confirmed results."
+      ],
+      "journey_role": "conversion"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "spatial_storytelling",
+    "kind": "pattern",
+    "name": "Architecture spatial exploration — structured proposal",
+    "summary": "Offer optional spatial exploration only when a verified model explains circulation or scale.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "architecture"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "use_case": "architecture",
+      "presentation": "interactive_exploration",
+      "communication_value": "Offer optional spatial exploration only when a verified model explains circulation or scale.",
+      "two_d_alternative": "Provide a labelled floor plan and text equivalent when a model or capable device is unavailable.",
+      "use_3d_when": [
+        "A verified spatial relationship materially improves understanding."
+      ],
+      "prefer_2d_when": [
+        "No verified model, capability or measurable spatial benefit is available."
+      ],
+      "loading_strategy": [
+        "Load only after deliberate activation and capability checks."
+      ],
+      "fallback": "Provide a labelled floor plan and text equivalent when a model or capable device is unavailable.",
+      "keyboard_controls": [
+        "Provide labelled controls and a text equivalent."
+      ],
+      "text_equivalent": "Provide a labelled floor plan and text equivalent when a model or capable device is unavailable.",
+      "reduced_motion_alternative": "Provide a labelled floor plan and text equivalent when a model or capable device is unavailable."
+    },
+    "constraints": {
+      "capabilities": [
+        "interactive-3d"
+      ]
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "motion",
+    "kind": "technique",
+    "name": "SaaS state feedback — structured proposal",
+    "summary": "Use brief transitions for user-initiated state changes; avoid looping decorative dashboards.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "locator": "Value and accessibility guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "motion"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "category": "micro_interaction",
+      "purpose": "state-feedback",
+      "trigger": "user-action",
+      "duration_ms": 180,
+      "easing": "ease-out",
+      "repetition": "once",
+      "playback": "state_driven",
+      "reduced_motion_alternative": "Show immediate static loading, success and error text when reduced motion is requested.",
+      "accessibility": [
+        "Expose the same state in text and to assistive technology."
+      ],
+      "performance": [
+        "Animate only when needed; measure on target devices."
+      ],
+      "responsive": [
+        "Keep feedback available without hover."
+      ],
+      "implementation": [
+        "Use brief transitions for user-initiated state changes; avoid looping decorative dashboards."
+      ],
+      "inappropriate_contexts": [
+        "Do not animate when the brief prohibits motion."
+      ]
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "pattern",
+    "name": "SaaS demo request — structured proposal",
+    "summary": "Validate required demo-request fields with named controls and inline errors.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "confirmation",
+          "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/",
+          "locator": "How it works",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "confirmation"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "category": "form",
+      "user_intent": "Validate required demo-request fields with named controls and inline errors.",
+      "states": [
+        "ready",
+        "invalid",
+        "submitting",
+        "confirmed"
+      ],
+      "transitions": [
+        {
+          "from_state": "ready",
+          "action": "submit-invalid",
+          "to_state": "invalid",
+          "feedback": "Identify the fields needing correction."
+        },
+        {
+          "from_state": "invalid",
+          "action": "correct",
+          "to_state": "ready",
+          "feedback": "Preserve entered values."
+        },
+        {
+          "from_state": "ready",
+          "action": "submit-valid",
+          "to_state": "submitting",
+          "feedback": "Announce progress."
+        },
+        {
+          "from_state": "submitting",
+          "action": "confirmed",
+          "to_state": "confirmed",
+          "feedback": "After a successful request, explain confirmed next steps without inventing response times."
+        },
+        {
+          "from_state": "submitting",
+          "action": "failed",
+          "to_state": "ready",
+          "feedback": "Explain failure and permit retry."
+        }
+      ],
+      "keyboard": [
+        "Use labelled native controls."
+      ],
+      "focus_management": [
+        "Move focus to an error summary when appropriate."
+      ],
+      "touch": [
+        "Keep controls usable without hover."
+      ],
+      "semantic_control": "form",
+      "screen_reader_feedback": [
+        "Announce errors and confirmed results."
+      ],
+      "journey_role": "conversion"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "spatial_storytelling",
+    "kind": "pattern",
+    "name": "SaaS data explanation — structured proposal",
+    "summary": "Prefer a labelled 2D workflow or chart for ordinary product explanations.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "saas"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "use_case": "data_explanation",
+      "presentation": "interactive_exploration",
+      "communication_value": "Prefer a labelled 2D workflow or chart for ordinary product explanations.",
+      "two_d_alternative": "Consider spatial treatment only if a real spatial data relationship cannot be conveyed clearly in 2D.",
+      "use_3d_when": [
+        "A verified spatial relationship materially improves understanding."
+      ],
+      "prefer_2d_when": [
+        "No verified model, capability or measurable spatial benefit is available."
+      ],
+      "loading_strategy": [
+        "Load only after deliberate activation and capability checks."
+      ],
+      "fallback": "Consider spatial treatment only if a real spatial data relationship cannot be conveyed clearly in 2D.",
+      "keyboard_controls": [
+        "Provide labelled controls and a text equivalent."
+      ],
+      "text_equivalent": "Consider spatial treatment only if a real spatial data relationship cannot be conveyed clearly in 2D.",
+      "reduced_motion_alternative": "Consider spatial treatment only if a real spatial data relationship cannot be conveyed clearly in 2D."
+    },
+    "constraints": {
+      "capabilities": [
+        "interactive-3d"
+      ]
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "motion",
+    "kind": "technique",
+    "name": "Hospitality gallery motion — structured proposal",
+    "summary": "Allow deliberate gallery navigation without autoplay or forced scroll effects.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+          "locator": "Value and accessibility guidance",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "motion"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "category": "micro_interaction",
+      "purpose": "state-feedback",
+      "trigger": "user-action",
+      "duration_ms": 180,
+      "easing": "ease-out",
+      "repetition": "once",
+      "playback": "state_driven",
+      "reduced_motion_alternative": "Keep a still image and labelled controls available under reduced motion.",
+      "accessibility": [
+        "Expose the same state in text and to assistive technology."
+      ],
+      "performance": [
+        "Animate only when needed; measure on target devices."
+      ],
+      "responsive": [
+        "Keep feedback available without hover."
+      ],
+      "implementation": [
+        "Allow deliberate gallery navigation without autoplay or forced scroll effects."
+      ],
+      "inappropriate_contexts": [
+        "Do not animate when the brief prohibits motion."
+      ]
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "interaction",
+    "kind": "pattern",
+    "name": "Hospitality booking feedback — structured proposal",
+    "summary": "Label dates, guest count and contact fields; explain errors before submission.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "forms",
+          "url": "https://www.w3.org/WAI/tutorials/forms/labels/",
+          "locator": "Labeling controls, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "forms"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "category": "booking",
+      "user_intent": "Label dates, guest count and contact fields; explain errors before submission.",
+      "states": [
+        "ready",
+        "invalid",
+        "submitting",
+        "confirmed"
+      ],
+      "transitions": [
+        {
+          "from_state": "ready",
+          "action": "submit-invalid",
+          "to_state": "invalid",
+          "feedback": "Identify the fields needing correction."
+        },
+        {
+          "from_state": "invalid",
+          "action": "correct",
+          "to_state": "ready",
+          "feedback": "Preserve entered values."
+        },
+        {
+          "from_state": "ready",
+          "action": "submit-valid",
+          "to_state": "submitting",
+          "feedback": "Announce progress."
+        },
+        {
+          "from_state": "submitting",
+          "action": "confirmed",
+          "to_state": "confirmed",
+          "feedback": "Preserve selections and show confirmed booking status only after a successful response."
+        },
+        {
+          "from_state": "submitting",
+          "action": "failed",
+          "to_state": "ready",
+          "feedback": "Explain failure and permit retry."
+        }
+      ],
+      "keyboard": [
+        "Use labelled native controls."
+      ],
+      "focus_management": [
+        "Move focus to an error summary when appropriate."
+      ],
+      "touch": [
+        "Keep controls usable without hover."
+      ],
+      "semantic_control": "form",
+      "screen_reader_feedback": [
+        "Announce errors and confirmed results."
+      ],
+      "journey_role": "conversion"
+    }
+  },
+  {
+    "schema_version": "visual_knowledge.v1",
+    "domain": "spatial_storytelling",
+    "kind": "pattern",
+    "name": "Hospitality room exploration — structured proposal",
+    "summary": "Consider a verified room panorama only when spatial orientation helps compare accommodation.",
+    "intended_use": [
+      "creative-planning"
+    ],
+    "suitability": {
+      "categories": [
+        "hospitality"
+      ]
+    },
+    "provenance": {
+      "sources": [
+        {
+          "key": "images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+          "locator": "Informative images, overview",
+          "checked_on": "2026-12-19",
+          "source_kind": "official_documentation"
+        }
+      ],
+      "claims": [
+        {
+          "path": "attributes",
+          "basis": "contextual_judgment",
+          "source_keys": [
+            "images"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "limitations": [
+        "Sector-specific application is a design hypothesis. Review against actual assets, audience and constraints before approval."
+      ],
+      "confidence": "low"
+    },
+    "attributes": {
+      "use_case": "interior",
+      "presentation": "interactive_exploration",
+      "communication_value": "Consider a verified room panorama only when spatial orientation helps compare accommodation.",
+      "two_d_alternative": "Provide a labelled photo sequence and room description when the panorama is unavailable.",
+      "use_3d_when": [
+        "A verified spatial relationship materially improves understanding."
+      ],
+      "prefer_2d_when": [
+        "No verified model, capability or measurable spatial benefit is available."
+      ],
+      "loading_strategy": [
+        "Load only after deliberate activation and capability checks."
+      ],
+      "fallback": "Provide a labelled photo sequence and room description when the panorama is unavailable.",
+      "keyboard_controls": [
+        "Provide labelled controls and a text equivalent."
+      ],
+      "text_equivalent": "Provide a labelled photo sequence and room description when the panorama is unavailable.",
+      "reduced_motion_alternative": "Provide a labelled photo sequence and room description when the panorama is unavailable."
+    },
+    "constraints": {
+      "capabilities": [
+        "interactive-3d"
+      ]
+    }
+  }
+]
