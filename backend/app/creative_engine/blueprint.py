@@ -1,6 +1,7 @@
 from app.creative_engine.reasoning import generate_creative_directions
 from app.creative_engine.schemas import (
     BlueprintColor,
+    BlueprintQualityAssessment,
     BlueprintDecision,
     BlueprintPage,
     WebsiteBlueprintSection,
@@ -14,6 +15,7 @@ from app.creative_engine.design_system import build_design_system
 from app.creative_engine.service import understand_brand
 from app.creative_engine.industry_intelligence import business_model_kind, resolve_industry_plan
 from app.intelligence.colors import contrast_ratio
+from app.creative_engine.context_profiles import brief_profile
 
 
 class DirectionSelectionRequired(ValueError):
@@ -342,7 +344,7 @@ def _validate_blueprint(blueprint: WebsiteBlueprint, evidence_ids: set[str], sel
             raise ValueError("Decision references evidence outside the supplied evidence pack")
 
 
-def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlueprintResponse:
+def build_website_blueprint(request: WebsiteBlueprintRequest, db, *, design_policy="m21") -> WebsiteBlueprintResponse:
     profile = understand_brand(
         type("BriefRequest", (), {"brand": request.brand, "locale": "en"})(), db
     )
@@ -372,6 +374,13 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
     no_motion = any("no motion" in constraint.casefold() or "no animation" in constraint.casefold() or "avoid animation" in constraint.casefold() for constraint in constraints)
     evidence = directions_response.evidence
     evidence_ids = {item.evidence_id for item in evidence}
+    direct = {item.evidence_id: item for item in evidence
+              if item.review_status == "approved" and item.relationship == "directly_relevant_design_guidance"}
+    def directly_supported(decision):
+        return any(identifier in direct and any(
+            link.get("retrieval_intent") == decision.category and
+            link.get("relationship") == "directly_relevant_design_guidance"
+            for link in direct[identifier].decision_relevance) for identifier in decision.evidence_ids)
     unresolved = list(dict.fromkeys(profile.missing_information + selected.unresolved_questions))
     assumptions = [attribute.attribute for attribute in profile.attributes if attribute.provenance in {"system_inference", "unverified_assumption"}]
     decisions = [
@@ -382,14 +391,15 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
             related_profile_attributes=decision.related_profile_attributes,
             direction_id=selected.direction_id,
             evidence_ids=decision.evidence_ids,
-            origin="knowledge_supported" if decision.evidence_ids else "system_interpretation",
+            origin="knowledge_supported" if directly_supported(decision) else "system_interpretation",
             assumptions=decision.assumptions,
             alternatives=decision.tradeoffs,
         )
         for decision in selected.decisions
     ]
     strategy = derive_website_strategy(profile)
-    design_system = build_design_system(request.brand, strategy, selected, evidence, constraints)
+    design_system = build_design_system(request.brand, strategy, selected, evidence, constraints,
+                                        contextual=design_policy != "m14")
     colors = []
     # Preserve the legacy color_system contract: a supplied brand color is
     # presented first as the primary color, while design_system keeps its
@@ -504,5 +514,15 @@ def build_website_blueprint(request: WebsiteBlueprintRequest, db) -> WebsiteBlue
         if visual.selected:
             blueprint.visual_strategy["visual_intelligence_reference"] = visual.selected.id
     _validate_blueprint(blueprint, evidence_ids, selected.direction_id, selected)
+    unsupported = [d.decision_id for d in decisions if d.origin != "knowledge_supported"]
+    supported_count = len(decisions) - len(unsupported)
+    quality = BlueprintQualityAssessment(
+        status=("insufficient_knowledge" if not decisions else "evidence_backed" if not unsupported
+                else "provisional" if supported_count or brief_profile(request.brand) else "generic_fallback"),
+        decision_count=len(decisions), directly_supported_count=supported_count,
+        unsupported_decisions=unsupported,
+        limitations=["Direct topical retrieval is not claim-level verification. Review each decision against its source.",
+                     "Interpretations and proposals require design and asset review."])
     return WebsiteBlueprintResponse(brand_profile=profile, selected_direction=selected, evidence=evidence,
-                                    blueprint=blueprint, typography_intelligence=typography, visual_intelligence=visual)
+                                    blueprint=blueprint, typography_intelligence=typography, visual_intelligence=visual,
+                                    quality_assessment=quality)

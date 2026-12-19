@@ -8,6 +8,7 @@ import re
 from app.creative_engine.schemas import DesignSystem, DesignSystemDecision
 from app.creative_engine.strategy import StrategySignal
 from app.intelligence.colors import contrast_ratio
+from app.creative_engine.context_profiles import brief_profile
 
 
 _HUE_CUES = (
@@ -45,7 +46,7 @@ def _words(value: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", value.casefold()))
 
 
-def _accent_from_brand(brand) -> tuple[str, str, str, list[str], list[str]]:
+def _accent_from_brand(brand, contextual=True) -> tuple[str, str, str, list[str], list[str]]:
     supplied = list(brand.existing_visual_identity.colors)
     if supplied:
         return (
@@ -55,6 +56,12 @@ def _accent_from_brand(brand) -> tuple[str, str, str, list[str], list[str]]:
             ["existing_visual_identity.colors"],
             ["Use a neutral action token if the supplied color fails the intended contrast check."],
         )
+
+    profile = brief_profile(brand) if contextual else None
+    if profile:
+        return (_contrast_safe_accent(profile["accent"]), profile["accent_reason"],
+                "system_inference", ["brand.industry"],
+                ["Confirm the proposed color with the brand owner and test actual state pairings."])
 
     cue_fields = {
         "brand_personality": " ".join(brand.brand_personality),
@@ -77,7 +84,7 @@ def _accent_from_brand(brand) -> tuple[str, str, str, list[str], list[str]]:
     )
 
 
-def _typography_profile(brand, strategy) -> tuple[list[dict], str, str, list[str], list[str]]:
+def _typography_profile(brand, strategy, contextual=True) -> tuple[list[dict], str, str, list[str], list[str]]:
     style_text = " ".join((brand.brand_personality or []) + (brand.preferences or []) + [brand.market_positioning or ""])
     display_style = bool(_words(style_text) & set(_DISPLAY_CUES))
     reading_text = " ".join((brand.products_services or []) + [brand.business_description, strategy.content_need.value]).casefold()
@@ -89,6 +96,15 @@ def _typography_profile(brand, strategy) -> tuple[list[dict], str, str, list[str
         {"role": "body", "family": "system-ui", "weight": 400, "size_px": {"mobile": 16, "desktop": 18}, "line_height": 1.65 if reading_focused else 1.55, "fallbacks": ["Arial", "sans-serif"], "licensing": "System stack; confirm platform availability and test rendered legibility."},
         {"role": "interface", "family": "system-ui", "weight": 550, "size_px": {"mobile": 16, "desktop": 16}, "line_height": 1.4 if reading_focused else 1.35, "fallbacks": ["Arial", "sans-serif"], "licensing": "System stack; confirm platform availability and test rendered legibility."},
     ]
+    profile = brief_profile(brand) if contextual else None
+    if profile:
+        licensing = "Proposed family only. Verify the specific font asset, license and language coverage before use."
+        roles[0].update(family=profile["display"], weight=600,
+                        fallbacks=["Georgia", "serif"] if profile["display"] == "Source Serif 4" else ["Arial", "sans-serif"],
+                        licensing=licensing)
+        roles[1].update(family="Source Sans 3", licensing=licensing)
+        roles[2].update(family="Source Sans 3", licensing=licensing)
+        return roles, "system_inference", "A provisional display and interface hierarchy follows the supplied industry context. Confirm identity and language coverage.", ["brand.industry"], ["Use a tested system stack until font assets are verified."]
     attributes = []
     if display_style:
         attributes.extend(key for key, value in (("brand_personality", brand.brand_personality), ("preferences", brand.preferences), ("market_positioning", brand.market_positioning)) if value and (_words(" ".join(value) if isinstance(value, list) else value) & set(_DISPLAY_CUES)))
@@ -104,7 +120,7 @@ def _typography_profile(brand, strategy) -> tuple[list[dict], str, str, list[str
     return roles, "system_inference", "; ".join(rationale_parts) + ".", sorted(set(attributes)), ["Use system-ui for all roles if the display-style interpretation does not fit the approved identity."]
 
 
-def build_design_system(brand, strategy, direction, evidence, constraints=None) -> DesignSystem:
+def build_design_system(brand, strategy, direction, evidence, constraints=None, *, contextual=True) -> DesignSystem:
     """Build a reviewable design system from the brief, strategy and chosen direction."""
     evidence_by_category: dict[str, list[str]] = {}
     for item in evidence:
@@ -122,7 +138,7 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
             attrs[name] = signal.source_attributes
     unknowns = list(strategy.unknowns)
 
-    accent, accent_reason, accent_origin, accent_attributes, accent_alternatives = _accent_from_brand(brand)
+    accent, accent_reason, accent_origin, accent_attributes, accent_alternatives = _accent_from_brand(brand, contextual)
     accent_confidence = "high" if accent_origin == "user_provided" else "low" if accent_origin == "system_inference" else "unknown"
     accent_evidence = evidence_for("color")
     colors = [
@@ -181,8 +197,15 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
         {"pattern": "feedback", "behavior": "Keep validation and completion states visible in text; do not rely on color or motion alone."},
         {"pattern": "motion", "behavior": "No motion recommendations due to the supplied restriction." if no_motion else "Use motion only to clarify state or sequence; honor reduced-motion settings and provide a static equivalent."},
     ]
+    profile = brief_profile(brand) if contextual else None
+    if profile:
+        layout["context_composition"] = profile["layout"]
+        components.append({"pattern": "context_sequence", "selection": profile["layout"],
+                           "behavior": "Reflow the sequence in reading order on narrow screens."})
+        if not no_motion:
+            interactions.append({"pattern": "context_feedback", "behavior": profile["interaction"]})
 
-    typography, typography_origin, typography_reason, typography_attributes, typography_alternatives = _typography_profile(brand, strategy)
+    typography, typography_origin, typography_reason, typography_attributes, typography_alternatives = _typography_profile(brand, strategy, contextual)
     typography_confidence = "low" if typography_origin in {"system_inference", "provisional"} else "unknown"
     text_contrast_failures = [
         {"token": token["name"], "foreground": token["value"], "background": "#FFFFFF", "ratio": contrast_ratio(token["value"], "#FFFFFF"),
@@ -198,11 +221,13 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
             constraints_considered=["Preserve supplied identity colors.", "Meet applicable contrast requirements for each real text and control pairing."],
             alternatives_considered=accent_alternatives),
         "typography": DesignSystemDecision(
-            recommendation=f"Use {typography[0]['family']} for display and system-ui for body and interface roles.",
+            recommendation=(f"Use {typography[0]['family']} for display and {typography[1]['family']} for body and {typography[2]['family']} for interface roles."
+                            if profile else f"Use {typography[0]['family']} for display and system-ui for body and interface roles."),
             rationale=typography_reason, origin=typography_origin, confidence=typography_confidence,
             source_attributes=typography_attributes, evidence_ids=evidence_for("typography"),
             assumptions=["Typeface suitability and target-language rendering require design review."],
-            constraints_considered=["Use system-installed families only; verify rendering, licensing and readability."],
+            constraints_considered=(["Verify asset licensing, language coverage, rendering and readability before use."] if profile else
+                                   ["Use system-installed families only; verify rendering, licensing and readability."]),
             alternatives_considered=typography_alternatives),
         "layout": DesignSystemDecision(
             recommendation=layout["density"], rationale=f"Content density follows the strategy's product-complexity signal: {product_complexity}.",
@@ -250,6 +275,6 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None) 
         strategy_signals=signals, strategy_unknowns=unknowns, visual_unknowns=visual_unknowns,
         color_tokens=colors, typography_roles=typography,
         layout_tokens=layout, component_patterns=components, interaction_patterns=interactions,
-        visual_asset_guidance={"recommendation": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.", "direction": direction.imagery_approach, "avoid": ["fabricated testimonials or outcomes", "unverified product screens", "decorative assets that obscure task information"], "motion_3d": "No generated assets, paid APIs, or 3D dependency is required."},
+        visual_asset_guidance={"recommendation": profile["imagery"] if profile else "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.", "direction": direction.imagery_approach, "avoid": ["fabricated testimonials or outcomes", "unverified product screens", "decorative assets that obscure task information"], "motion_3d": "No generated assets, paid APIs, or 3D dependency is required."},
         decisions=decisions, validation=validation,
     )

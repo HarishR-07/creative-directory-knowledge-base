@@ -353,6 +353,16 @@ class WebsiteBlueprint(BaseModel):
     completeness: dict
 
 
+class BlueprintQualityAssessment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal["evidence_backed", "provisional", "generic_fallback", "insufficient_knowledge"]
+    decision_count: int
+    directly_supported_count: int
+    unsupported_decisions: list[str]
+    limitations: list[str]
+
+
 class WebsiteBlueprintResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -363,6 +373,7 @@ class WebsiteBlueprintResponse(BaseModel):
     blueprint: WebsiteBlueprint
     typography_intelligence: EngineTypographyResponse | None = None
     visual_intelligence: DirectionResult | None = None
+    quality_assessment: BlueprintQualityAssessment | None = None
 
 
 class CreativeDecision(BaseModel):

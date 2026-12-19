@@ -188,7 +188,7 @@ def evaluate_real_brand_strategies(db) -> dict:
         selected_id = directions.comparison.recommended_direction_id or directions.directions[0].direction_id
         blueprint_response = build_website_blueprint(WebsiteBlueprintRequest(
             brand=brief.brand, brand_profile=profile, available_directions=directions.directions,
-            selected_direction_id=selected_id), db)
+            selected_direction_id=selected_id), db, design_policy="m14")
         direction = blueprint_response.selected_direction
         blueprint = blueprint_response.blueprint
         design_system = blueprint.design_system
