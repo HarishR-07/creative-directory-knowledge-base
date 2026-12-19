@@ -248,7 +248,12 @@ def register(domain: Domain, kind: str, schema: type[VisualPayload]):
 
 def parse_payload(data: dict) -> VisualPayload:
     try:
-        schema = SCHEMAS[(Domain(data["domain"]), data["kind"])]
+        domain = Domain(data["domain"])
+        key = (domain, data["kind"])
+        if key not in SCHEMAS and domain in {Domain.MOTION, Domain.INTERACTION,
+                                             Domain.SPATIAL_STORYTELLING, Domain.EXPERIENCE_COMPOSITION}:
+            from app.m20 import contracts as _m20_contracts  # noqa: F401
+        schema = SCHEMAS[key]
     except (KeyError, ValueError, TypeError):
         raise ValueError("Unknown visual domain or kind") from None
     return schema.model_validate(data)
@@ -271,6 +276,7 @@ class ScorePart(Contract):
 
 class Candidate(Contract):
     record_id: RecordId
+    review_status: Literal["approved"] = "approved"
     payload: SerializeAsAny[VisualPayload]
     evidence: list[Evidence]
     score: list[ScorePart]
