@@ -1,97 +1,133 @@
-# M20 Final Verification
+# M20 Runtime Verification & Repair
 
-## Status
+## Overall status
 
-M20 implementation is **partially complete and locally unverified**. The Stage A–G code, tests, preview, benchmark fixtures and documentation are committed. Static Python compilation, benchmark-fixture JSON parsing and Git whitespace checks pass. Backend dependencies and frontend packages are absent from this checkout, so runtime tests, the benchmark, API validation, TypeScript checks, production build and visual inspection could not run. Do not treat the acceptance criteria as verified until those checks pass in an environment with the project dependencies installed.
+**PARTIALLY COMPLETE — NOT VERIFIED.**
 
-## Objectives and scope
+The backend environment was prepared, all 257 backend tests passed, focused M20 tests passed, the deterministic eight-brief benchmark passed on repeated runs, and disposable SQLite migration/integrity checks passed. M20 introduced no database migration or model tables.
 
-M20 adds evidence-carrying intelligence for motion, functional interaction, spatial storytelling and experience composition. It integrates those recommendations with the existing M18 typography and M19 visual-direction coordinator. The milestone does not build a website-generation engine, research agent, portable intelligence API/skill, or deployment system. M21–M24 remain out of scope.
+Frontend verification is blocked: npm could not resolve `registry.npmjs.org` for a clean install, so TypeScript, production build, actual browser interaction, and desktop/tablet/mobile layout checks could not run. The branch has not been fetched or pushed. Do not treat M20 as complete until those checks and remote safety checks are completed.
 
-## Architecture and data model
+## Scope and implementation
 
-Four versioned payloads are registered in the existing visual design-intelligence domain registry: `motion/technique`, `interaction/pattern`, `spatial_storytelling/pattern` and `experience_composition/composition`. They use `DesignIntelligenceRecord.record_data`, existing source links, design review history, human confirmations and audit events. No SQLAlchemy model or migration was added.
+M20 adds evidence carrying intelligence for motion, functional interaction, spatial storytelling and experience composition. It integrates these recommendations with the existing M18 typography and M19 visual direction coordinator. Payloads use existing design-intelligence records, source links, human review history and audit events. No M20 SQLAlchemy model or migration was introduced.
 
-M20 requests and responses use strict Pydantic contracts. Motion properties are optional where appropriate. Interaction records describe user intent, declared states, valid transitions, keyboard/focus behavior, touch requirements, screen-reader feedback and optional linked journey steps. Spatial records include use case, communication value, a 2D alternative, loading/fallback guidance, keyboard controls, text equivalent, reduced-motion behavior and rendering-cost estimates. Composition records order experience beats, require an opening and a conversion/completion beat, provide a reduced-motion sequence and bound high-intensity motion.
+The preview uses the returned contracts. Its spatial preview is intentionally static and identifies itself as a concept; it does not load a 3D engine. The UI and its responsive styles were not verified in a running browser during this session.
 
-## Stage implementation
+The original implementation commit for Stage G is `fb78718c667fd356a47123b2a56bf5d71f748a13`. The original final-verification documentation commit was `86ee6a59572dfbcc5a8527a5cb97e2093406b60a`.
 
-| Stage | Implementation | Commit |
-| --- | --- | --- |
-| Phase Zero | Architecture audit and acceptance criteria committed after discovering both files were untracked at the stated M19 baseline. | `158eec0b738b8b21188944d0aeb7eca90782ab4e` |
-| A | Registered M20 domains and validated the motion, interaction, spatial and composition payload foundations. | `30586fefa90f1a71f77c5fcd7edc8f6e776d584c` |
-| B | Added contextual motion ranking, reduced-motion alternatives, mobile checks and authenticated motion recommendation API. | `3f3e10ea62e1fbc736367b104221e9b8fe2deb4a` |
-| C | Added stateful interaction recommendations with accessible feedback, task filtering and journey references. | `4af5fc92f75e0c70cd91c8a77f63e163df3d36c7` |
-| D | Added contextual 3D suitability, explicit 2D fallback, device/performance restraint and rendering capability gating. | `43e348fe3d88517a34bcf0337aab3ca0701434ca` |
-| E | Added ordered experience composition, narrative bounds, reduced-motion sequence and composition endpoint. | `46b9bf1fbad5d7a5b2378006fa18f5f7e81cc8a2` |
-| F | Coordinated M18/M19 visual direction with M20 recommendations, matching brief contexts and reporting cross-domain conflicts. | `7d2c0b34431aa0f88294312b2c435e91a8efb3fb` |
-| G | Added a responsive, contract-driven preview, eight benchmark briefs, deterministic scoring runner and API/architecture documentation. | `fb78718c667fd356a47123b2a56bf5d71f748a13` |
-| Final verification documentation | This document records verification and limitations; its commit is reported in Git history and the completion report. | Final docs commit |
+## Environment
 
-## API changes
-
-New authenticated routes are:
-
-- `POST /api/v1/motion/recommend`
-- `POST /api/v1/interaction/recommend`
-- `POST /api/v1/spatial-storytelling/recommend`
-- `POST /api/v1/experience/composition`
-- `POST /api/v1/creative/experience`
-
-The last route accepts an M18/M19 direction request and M20 request together. A mismatched brief is policy-restricted. Partial results, missing approved knowledge and capability limits remain explicit. Existing proposal and review routes remain the entry point for new records. The API reference is updated in `docs/API_DOCUMENTATION.md`.
-
-## Governance and evidence
-
-M20 reuses the existing human-review path. New proposals start pending review; recommendation retrieval uses the existing validated approved snapshot and review attestation checks. Rejected, pending, archived or invalidly attested records are not authoritative recommendation candidates. Recommended candidates expose `review_status: approved` and preserve their evidence, sources, confidence and limitations. Rights remain unknown unless reviewed license evidence supports a different state. No M20 production seed was automatically approved.
-
-The benchmark runner creates synthetic records in an in-memory database and passes them through the project review service only to exercise decision behavior. Those fixture approvals are isolated benchmark setup, not production approvals or authoritative source claims.
-
-## Frontend and previews
-
-The new `/creative-intelligence` view collects a business brief, device, performance budget, reduced-motion preference and declared 3D capability. It calls the integrated endpoint and presents the M18/M19 direction status, M20 decisions, evidence references, approved status, accessibility/performance/responsive notes, limitations and cross-domain checks. Motion and interaction previews use returned contracts. The spatial preview is deliberately static and labels itself as a concept; it does not load a 3D engine. The CSS preview honors `prefers-reduced-motion` and has a static behavior. The dashboard overview links to the view.
-
-Responsive styles are implemented for narrow screens. Desktop, tablet and mobile renders were **not inspected** because the frontend runtime is unavailable; no visual verification is claimed.
-
-## Benchmark method
-
-`backend/tests/fixtures/m20_benchmark.v1.json` contains eight distinct synthetic briefs for SaaS, education, healthcare, finance, ecommerce, hospitality, professional services and creative studios. The runner creates synthetic, approved records in a disposable SQLite in-memory database and evaluates motion appropriateness, interaction quality, expected 2D/3D approach, composition availability, cross-domain context consistency, evidence traceability, explainability, accessibility, performance awareness, responsiveness, technical capability fit and motion-category diversity.
-
-Scores are deterministic decision checks, not user-study scores or aesthetic-quality measures. The synthetic sources do not substantiate production facts. Benchmark execution was blocked by missing Pydantic/SQLAlchemy dependencies; no scores are reported.
-
-## Verification results
-
-| Check | Result |
+| Component | Observed |
 | --- | --- |
-| `python -m compileall -q backend/app backend/tests backend/scripts` | Passed (static syntax compilation only). |
-| Parse `m20_benchmark.v1.json` with PowerShell JSON parser | Passed. |
-| `git diff --check` | Passed before the Stage G commit. |
-| Focused M20 unittest discovery | Blocked: all six M20 test modules failed to import because system Python has no `pydantic`. No M20 test cases ran. |
-| Full backend unittest discovery | Blocked: 39 test modules failed to import due missing `fastapi`, `pydantic` and/or `sqlalchemy`. No suite tests ran. |
-| `python scripts/run_m20_benchmark.py` | Blocked: `pydantic` is unavailable. No benchmark result produced. |
-| `npm run typecheck` | Blocked: `tsc` is not installed; `frontend/node_modules` is absent. |
-| `npm run build` | Blocked: `next` is not installed; `frontend/node_modules` is absent. |
-| Lint | Not run; `frontend/package.json` has no lint script. |
-| API/runtime contract validation | Not run; backend dependencies are unavailable. |
-| Database integrity and migration checks | Not run. M20 adds no migration and does not modify application database contents. |
-| Desktop/tablet/mobile browser verification | Not run; no frontend server or browser inspection was available. |
-| Performance measurement | Not run. Contract notes are implementation considerations, not measured results. |
+| OS / architecture | Windows x64 |
+| Python | 3.12.10 |
+| Node.js | v24.18.1 |
+| npm | 11.16.0 |
+| FastAPI | 0.168.3; application import succeeded. |
+| Pydantic | 2.14.4; application import succeeded. |
+| SQLAlchemy | 2.1.10; source-built with the documented `DISABLE_SQLALCHEMY_CEXT=1` fallback after Windows Application Control blocked the native extension. |
+| Database driver | SQLite exercised successfully. psycopg 3.3.10 is installed, but its binary wrapper is blocked by Windows Application Control (`no pq wrapper available`), so PostgreSQL connectivity was not tested. |
+| Frontend dependencies | Not installed. Exact package pins were retained; lock metadata was refreshed after npm ci demonstrated missing optional platform entries and `@emnapi/runtime`. |
+| Python dependency consistency | `pip check` passed. |
 
-The repository documents a `.venv` in its setup instructions, but no `.venv` directory or installed Python packages were present in this checkout. The system Python is 3.12 and lacks the application dependencies. Node and npm are present, but the frontend dependencies are not installed. No dependency installation or network access was attempted.
+The backend virtual environment is `backend/.venv` and is ignored by Git. No credentials were written to tracked files. SQLAlchemy’s fallback behavior is documented in [SQLAlchemy App Control troubleshooting](../SQLALCHEMY_APP_CONTROL_BLOCK.md).
 
-## Known limitations
+## Backend results
 
-- Stage acceptance tests and the full regression suite have not executed. Runtime behavior, response serialization, API routing and review integration remain unverified.
-- The TypeScript typecheck and Next.js production build have not executed. The new UI may still need type or build corrections.
-- No browser screenshots, keyboard walkthrough or reduced-motion browser run was possible. Responsive CSS is implemented but visually unverified.
-- Benchmark output and scores are unavailable until dependencies are installed and the runner completes. The benchmark is synthetic and cannot validate subjective design quality.
-- Cross-domain conflict checks are deterministic heuristics and remain partial. They cannot replace human review of rendered readability, perceived motion, content pacing or spatial usefulness.
-- 3D and motion performance values are not measured. Declaring a capability only confirms a request-side engine declaration; it does not verify the deployed engine.
-- The working branch has not been pushed. Remote freshness and remote branch contents were not verified.
+**Passed.** Complete suite: 257 tests.
 
-## Operational verification to complete
+**Passed.** Focused M20 discovery: 23 tests.
 
-From `backend/`, install the project's declared dependencies in its documented virtual environment, then run focused M20 tests, the full unittest suite and `python scripts/run_m20_benchmark.py`. From `frontend/`, install the lockfile dependencies, run `npm run typecheck` and `npm run build`, then inspect the page at desktop, tablet and mobile widths with keyboard and reduced-motion preferences. Recheck database integrity against a disposable database. Record the actual outputs here before calling M20 complete or pushing the branch.
+Commands, run from the repository root:
 
-## Git and deployment
+```powershell
+.\backend\.venv\Scripts\python.exe -m unittest discover -s backend\tests -p "test_m20*.py" -v
+.\backend\.venv\Scripts\python.exe -m unittest discover -s backend\tests -v
+```
 
-Repository root: `C:\Users\HARISH\Projects\CreativeDirectory-M20`. Branch: `codex/m20-motion-3d-intelligence`. Starting M19 HEAD: `9e9c0ad63928a0c3c8916a1b7c5e9d97c7c0de7f`. HEAD when this document was written: `fb78718c667fd356a47123b2a56bf5d71f748a13`. The Phase Zero documents were untracked at the starting M19 commit despite the brief saying they were committed; they are now committed as `158eec0b738b8b21188944d0aeb7eca90782ab4e`. Stage commits are listed above. The configured `origin` points to the stated GitHub repository, but remote freshness was not checked. The branch was not pushed or merged. No database migration, paid API, hosted AI service, remote 3D renderer or deployment change was introduced.
+The full suite covered prior milestone modules, including review, knowledge, typography and visual-direction functionality. The application import exposed a runtime schema ordering defect; moving `BrandProfile` above the response model that references it fixed the import. M20 test fixtures also used values outside the kebab-case contract, repeated a unique record title, asserted on the wrong accessibility item, and expected a 3D capability the fixture did not declare. Those fixtures were corrected without relaxing the contracts. A new spatial test verifies explicit 2D fallback when 3D capability is absent.
+
+## Benchmark
+
+**Passed and reproducible.** Eight briefs cover SaaS, education, healthcare, finance, ecommerce, hospitality, professional services and creative studios. Two consecutive runner executions produced identical parsed JSON outputs.
+
+All 11 dimensions scored 8/8 (rate 1.0): motion appropriateness, interaction quality, spatial suitability, composition, cross-domain coherence, evidence traceability, explainability, accessibility, performance awareness, responsiveness and technical feasibility. Motion category diversity was 3: `button_feedback`, `scroll_reveal` and `status_feedback`. The cases exercise both 2D fallback and 3D selection under declared capabilities.
+
+The exact generated report is [m20_benchmark_report.v1.json](../../data/evaluations/m20_benchmark_report.v1.json). The benchmark uses synthetic internally approved in-memory records. It validates rule behavior and provenance plumbing, not production evidence, subjective design quality or measured performance.
+
+Command:
+
+```powershell
+.\backend\.venv\Scripts\python.exe backend\scripts\run_m20_benchmark.py
+```
+
+## Frontend results
+
+**Blocked.** `npm ci` could not resolve `registry.npmjs.org` (`ENOTFOUND`). Attempts were stopped; the resulting partial `node_modules` is ignored. `npm run typecheck` reports `tsc` is unavailable, and `npm run build` reports `next` is unavailable. These are not successful checks.
+
+The lockfile was incomplete for the existing exact package pins: the initial clean install reported missing Next.js optional Sharp platform entries and `@emnapi/runtime`. The lockfile-only metadata was refreshed; `frontend/package.json` was not changed. The refreshed lockfile still needs a successful clean install in an environment that can reach the npm registry.
+
+There is no lint script in `frontend/package.json`. No separate frontend unit test command is configured.
+
+## Browser and responsive results
+
+**Not performed / blocked.** The frontend server could not start without Next.js dependencies. No real browser interaction, screenshots, console/network inspection, reduced-motion browser run, or visual inspection was completed.
+
+Required checks still outstanding: desktop 1440×900 and 1280×800; tablet 768×1024; mobile 390×844 and 360×800. Navigation, dashboard, creative-direction and M20 preview interactions, loading/error behavior, keyboard use, reduced motion, overflow and responsive typography remain visually unverified.
+
+The repository has an existing browser smoke-test script, but it requires the production build and installed Next dependencies. It covers a responsive preview route and currently does not exercise the M20 creative-intelligence page or all requested viewport sizes.
+
+## Database and migration results
+
+**Passed.** A disposable SQLite database was upgraded from an empty file through Alembic head `0008_knowledge_evidence_classification`; `PRAGMA integrity_check` returned `ok`, and 17 tables were present. The temporary database was removed. No table name contained `m20`. This supports the implementation claim that M20 adds no database migration.
+
+**Passed.** Existing migration/review behavior checks:
+- `test_migration_0007.py`: 1 test passed.
+- `test_evidence_curation.py`: 8 tests passed, including pending/review and upgrade/downgrade behavior.
+
+M20 uses the existing approved snapshot and review-attestation filtering. M20 tests verify that pending proposals do not enter approved recommendations and that 2D fallback respects capabilities. Application import succeeded and Uvicorn reported startup complete against a disposable SQLite URL. A separate HTTP health probe from another isolated shell timed out, so no successful health response is claimed. No production database was opened or modified. PostgreSQL behavior remains untested because the Windows security policy blocks the installed psycopg native wrapper.
+
+## Repairs and commits
+
+1. `264bd55` — `M20 verification: fix runtime schemas and test contracts`. Fixed the `BrandProfile` import ordering issue and invalid M20 test data/expectations; added a missing-capability spatial fallback case.
+2. `273b9d2` — `M20 verification: correct benchmark scoring and fixtures`. Fixed fixture values and capability declarations, completed benchmark dimensions, and corrected technical-feasibility scoring for the deliberate 2D fallback. Added the executed report.
+3. `cc1e9ef` — `Frontend: complete lock metadata for pinned Next dependencies`. Added missing lockfile optional package metadata only; left package version declarations unchanged.
+
+## Exact verification commands
+
+Run from the repository root unless noted:
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m unittest discover -s backend\tests -p "test_m20*.py" -v
+.\backend\.venv\Scripts\python.exe -m unittest discover -s backend\tests -v
+.\backend\.venv\Scripts\python.exe backend\scripts\run_m20_benchmark.py
+npm ci
+npm run typecheck
+npm run build
+```
+
+Disposable database, run from `backend/`:
+
+```powershell
+$env:DATABASE_URL='sqlite:///./m20_disposable_verify.db'
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m alembic current
+# SQLite integrity was checked with PRAGMA integrity_check, then the disposable file was removed.
+```
+
+The npm commands are recorded as failed/blocked by unavailable registry access and missing installed executables.
+
+## Git and remote
+
+Repository: `C:\Users\HARISH\Projects\CreativeDirectory-M20`
+Branch: `codex/m20-motion-3d-intelligence`
+Starting M20 implementation HEAD: `86ee6a59572dfbcc5a8527a5cb97e2093406b60a`.
+
+The original OneDrive checkout was not used. The virtual environment, Python caches and frontend `node_modules` are ignored. The benchmark report is an intentional tracked evaluation artifact. The remote branch has not been fetched or pushed because local completion criteria are not met; no force-push or merge was attempted.
+
+**The verification documentation is committed separately after the three repair commits. The final HEAD and Git status are reported in the completion response.**
+
+## Next action
+
+In an environment with npm registry access, run `npm ci`, `npm run typecheck`, and `npm run build`; then launch the isolated app and complete actual browser and viewport checks, including the M20 page. Update this report with those results. After all required checks pass, fetch the remote branch, verify it is a fast-forward, and push normally. If any check remains blocked or fails, keep the status **PARTIALLY COMPLETE — NOT VERIFIED**.
