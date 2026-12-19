@@ -264,6 +264,7 @@ export default function Home() {
       <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> {title.title}</div><div className="top-actions"><span className="live-pill"><i /> Local knowledge base</span><button className="avatar" aria-label="Sign out" onClick={signOut}>A</button></div></header>
       <div className="page-wrap">
         <div className="page-heading"><div><p className="eyebrow">CREATIVE INTELLIGENCE / {view.replaceAll("_", " ").toUpperCase()}</p><h1>{title.title}</h1><p className="muted">{title.description}</p></div>{view === "knowledge" && <button className="button primary" onClick={() => { setSelected(null); setEditorOpen(true); setEditingId(""); setForm(emptyKnowledge); }}>＋ New knowledge</button>}</div>
+        {view === "overview" && <p><a className="button primary" href="/creative-intelligence">Explore motion, interaction &amp; storytelling →</a></p>}
         {message && <div className="notice success" role="status">{message}<button onClick={() => setMessage("")}>×</button></div>}
         {error && <div className="notice error" role="alert">{error}<button onClick={() => setError("")}>×</button></div>}
         {view === "overview" && <section className="content-grid">

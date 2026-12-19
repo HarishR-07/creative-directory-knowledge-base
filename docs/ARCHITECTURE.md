@@ -8,6 +8,10 @@ The repository also contains a deterministic Creative Engine prototype: brand pr
 
 This repository will provide the internal, evidence-aware knowledge base that a future Creative Directory application can query. It will not generate complete customer websites, render previews, or produce website code.
 
+### M20 extension
+
+M20 adds typed motion, functional interaction, spatial-storytelling and experience-composition payloads to `DesignIntelligenceRecord.record_data`. They reuse source provenance, human review, audit attestation and approved-only retrieval; no new table or migration is required. Deterministic domain services return explainable M20 decisions, and a coordinator consumes the existing M18 typography and M19 visual-direction services while reporting conflicts and partial results. The UI previews are illustrative contract views, not production rendering or performance measurements. See `milestones/M20_FINAL_VERIFICATION.md` for implementation and verification status.
+
 ## Proposed system shape
 
 Start with a modular monolith maintained in one repository:

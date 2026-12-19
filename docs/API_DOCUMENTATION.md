@@ -26,6 +26,12 @@
 - URL/document extraction with verified SSRF protections.
 - Dashboard review queue and multi-user access control.
 
+### M20 motion, interaction and experience endpoints
+
+M20 adds authenticated `POST /api/v1/motion/recommend`, `POST /api/v1/interaction/recommend`, `POST /api/v1/spatial-storytelling/recommend`, and `POST /api/v1/experience/composition`. These accept `m20_request.v1` with a structured business context, declared engine capabilities, target device, performance budget, interaction needs and reduced-motion preference. Each response is `m20_recommendation.v1` and includes status, selected approved candidate where available, rationale, accessibility, performance, responsive behavior, limitations and evidence-bearing record provenance. `prefer_2d` is an explicit spatial approach; the response carries the alternative and explains when a 3D candidate is unsuitable or unsupported.
+
+`POST /api/v1/creative/experience` accepts `integrated_experience_request.v1`, containing an M18/M19 `visual_direction_request.v1` and an M20 request with matching context. It returns `integrated_experience_result.v1`: the existing visual direction result, four M20 decisions, cross-domain checks and conflicts. Mismatched briefs return a policy-restricted result. Partial results and insufficient approved knowledge remain explicit. These endpoints use the shared `/api/v1/visual/proposals` and review workflow; all recommendations retrieve only records with valid approved review attestations. The M20 contracts are stored in the existing design-intelligence JSON record envelope, so M20 does not add a database migration.
+
 Administrative writes must require authentication and authorization. Validate all request bodies with Pydantic and return stable error formats. Never expose secrets, raw internal exception details, or unreviewed knowledge through the future consumer retrieval API by default. Add OpenAPI documentation through FastAPI and keep this file aligned when endpoints are implemented.
 
 #### Complete website blueprint example

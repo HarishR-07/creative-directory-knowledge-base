@@ -15,6 +15,10 @@ def recommend_integrated(db, request):
     aligned = all(getattr(visual_context, field) == getattr(experience_context, field)
                   for field in ("business_category", "purpose", "audience", "personality"))
     aligned = aligned and request.visual.primary_conversion == experience_context.primary_conversion
+    visual_density = request.visual.content_density or visual_context.content_density
+    visual_complexity = request.visual.product_complexity or visual_context.product_complexity
+    aligned = aligned and visual_density == experience_context.content_density
+    aligned = aligned and visual_complexity == experience_context.product_complexity
     if not aligned:
         explanation = "M18/M19 and M20 requests must use the same audience, purpose, category, conversion and personality."
         visual = recommend_direction(db, request.visual)

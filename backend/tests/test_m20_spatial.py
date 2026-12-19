@@ -47,7 +47,7 @@ class SpatialSuitabilityTests(unittest.TestCase):
         self.assertEqual(result.alternative_text, "Use a labelled sequence of product photographs.")
 
     def test_unrelated_3d_candidate_is_rejected_in_favor_of_2d(self):
-        approve(self.db, self.source, spatial_data("brand_experience", "creative studio"))
+        approve(self.db, self.source, spatial_data("brand_experience", "creative-studio"))
         request = M20Request(context={"business_category": "healthcare", "purpose": "patient education"})
         result = recommend_spatial(self.db, request)
         self.assertEqual(result.status, "no_eligible_candidates")

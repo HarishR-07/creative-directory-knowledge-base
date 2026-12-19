@@ -1,7 +1,8 @@
 import unittest
 
-from app.m20.contracts import M20Request, parse_payload
+from app.m20.contracts import M20Request
 from app.m20.composition import recommend_composition
+from app.visual_intelligence.contracts import parse_payload
 from visual_fixtures import approve, database, typed
 
 

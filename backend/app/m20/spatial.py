@@ -45,6 +45,19 @@ def recommend_spatial(db, request: M20Request):
     prefer_2d = (request.performance_budget == "constrained" or
                  (request.target_device == "mobile" and request.performance_budget != "generous") or
                  request.context.product_complexity == "low")
+    if not prefer_2d:
+        supported = set(request.capabilities.supported)
+        capable = [row for row in rows if row[1].required_capabilities() <= supported]
+        if not capable:
+            row = rows[0]
+            return M20Recommendation(domain=Domain.SPATIAL_STORYTELLING, status="recommended",
+                selected=candidate(row), approach="prefer_2d", alternative_text=row[1].attributes.two_d_alternative,
+                reasons=["The requested 3D rendering capability is not declared; use the 2D alternative until the implementation engine supports it."],
+                performance=["The 2D alternative avoids adding an unsupported rendering dependency."],
+                accessibility=[row[1].attributes.text_equivalent, row[1].attributes.reduced_motion_alternative],
+                responsive=["Adapt the 2D alternative for " + request.target_device + "."],
+                limitations=["The creative 3D intent remains conditional on an explicitly declared engine capability."])
+        rows = capable
     if prefer_2d:
         chosen = candidate(rows[0])
         return M20Recommendation(domain=Domain.SPATIAL_STORYTELLING, status="recommended",

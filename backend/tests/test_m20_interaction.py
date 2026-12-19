@@ -1,6 +1,7 @@
 import unittest
 
-from app.m20.contracts import InteractionPayload, M20Request, parse_payload
+from app.m20.contracts import InteractionPayload, M20Request
+from app.visual_intelligence.contracts import parse_payload
 from app.m20.interaction import recommend_interaction
 from visual_fixtures import approve, database, typed
 
