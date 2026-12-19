@@ -94,6 +94,13 @@ def validate_evidence(db: Session, kind: str, record) -> None:
                 raise ReviewError("A source locator is required before approval")
         return
     if kind == "design":
+        from app.visual_intelligence.contracts import Domain
+        if record.domain in {d.value for d in Domain}:
+            from app.visual_intelligence.catalogue import validate_record as validate_visual
+            try:
+                validate_visual(db, record, approval=True)
+            except (ValueError, TypeError, KeyError) as error:
+                raise ReviewError(str(error)) from error
         from app.typography_catalogue import DOMAIN_KINDS, TypographyError, validate_record
         if record.domain in DOMAIN_KINDS:
             try:
@@ -169,6 +176,13 @@ def apply_review(db: Session, kind: str, record, decision: ReviewDecision, actor
             raise ReviewError("Approval requires source inspection, claim support, classification and limitations confirmations")
         validate_evidence(db, kind, record)
     if kind == "design" and previous == "approved" and decision.status == "archived":
+        from app.visual_intelligence.contracts import Domain
+        if record.domain in {d.value for d in Domain}:
+            from app.visual_intelligence.catalogue import ensure_no_dependents
+            try:
+                ensure_no_dependents(db, record.id)
+            except ValueError as error:
+                raise ReviewError(str(error), 409) from error
         from app.typography_catalogue import DOMAIN_KINDS, TypographyError, ensure_no_approved_dependents
         if record.domain in DOMAIN_KINDS:
             try:

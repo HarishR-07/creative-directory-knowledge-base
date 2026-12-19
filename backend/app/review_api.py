@@ -131,6 +131,9 @@ def update_evidence(kind: str, record_id: str, payload: EvidenceUpdate, db: DbSe
     if "evidence" in fields and payload.evidence is None:
         raise HTTPException(422, "Evidence must be an object")
     if isinstance(record, DesignIntelligenceRecord):
+        from app.visual_intelligence.contracts import Domain
+        if record.domain in {d.value for d in Domain}:
+            raise HTTPException(409, "Create a new visual proposal to revise typed evidence")
         from app.typography_catalogue import DOMAIN_KINDS, TypographyError, validate_typography_record
         if record.domain in DOMAIN_KINDS:
             try:

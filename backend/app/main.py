@@ -23,6 +23,7 @@ from app.creative_engine.blueprint import (
 from app.dashboard import router as dashboard_router
 from app.review_api import router as review_router
 from app.typography_api import router as typography_router
+from app.visual_api import router as visual_router
 from app.review_service import ReviewError, apply_review
 from app.db import get_db
 from app.auth import AdminUser, authenticate, authentication_configured, issue_access_token
@@ -53,6 +54,7 @@ app.add_middleware(RequestBodyLimitMiddleware, max_bytes=2_000_000)
 app.include_router(dashboard_router)
 app.include_router(review_router)
 app.include_router(typography_router)
+app.include_router(visual_router)
 DbSession = Annotated[Session, Depends(get_db)]
 
 
