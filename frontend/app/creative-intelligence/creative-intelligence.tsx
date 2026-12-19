@@ -6,6 +6,7 @@ import styles from "./creative-intelligence.module.css";
 
 type Candidate = { record_id: string; review_status: string; payload: { name: string; summary: string; intended_use: string[]; attributes: Record<string, unknown>;
   provenance: { limitations: string[]; confidence: string; sources: { url: string; locator: string }[] } };
+  score?: { dimension: string; matched: string[]; unknown: boolean }[];
   evidence: { id: string; path: string; basis: string; confidence: string; sources: { url: string; locator: string }[] }[] };
 type Decision = { status: string; approach: string; selected: Candidate | null; alternatives: Candidate[];
   reasons: string[]; accessibility: string[]; performance: string[]; responsive: string[];
@@ -18,6 +19,9 @@ function Evidence({ candidate }: { candidate: Candidate }) {
   const sources = candidate.evidence.flatMap(item => item.sources);
   return <details className={styles.evidence}><summary>Evidence · {candidate.payload.name}</summary>
     <p>{candidate.payload.summary}</p><p>Review status: {candidate.review_status} · Confidence: {candidate.payload.provenance.confidence}</p>
+    <ul>{candidate.evidence.map(item => <li key={item.id}>{item.path.replaceAll("_", " ")} · {item.basis.replaceAll("_", " ")}</li>)}</ul>
+    {!!candidate.score?.length && <><h4>Context matches</h4><ul>{candidate.score.map(part =>
+      <li key={part.dimension}>{part.dimension} · {part.unknown ? "Unknown" : part.matched.join(", ") || "No match"}</li>)}</ul></>}
     <ul>{sources.map((source, i) => <li key={`${source.url}-${i}`}><a href={source.url} target="_blank" rel="noreferrer">{source.locator}</a></li>)}</ul>
     <ul>{candidate.payload.provenance.limitations.map((item, i) => <li key={i}>{item}</li>)}</ul>
   </details>;
@@ -43,6 +47,7 @@ function DecisionPanel({ title, decision }: { title: string; decision: Decision 
     <header><p className={styles.eyebrow}>{title}</p><h2>{decision.approach.replaceAll("_", " ")}</h2>
       <span className={styles.status}>{decision.status.replaceAll("_", " ")}</span></header>
     <ul>{decision.reasons.map((reason, i) => <li key={i}>{reason}</li>)}</ul>
+    {!decision.selected && <p>No approved recommendation selected for this domain.</p>}
     {decision.alternative_text && <p><strong>2D alternative:</strong> {decision.alternative_text}</p>}
     {decision.selected && <><h3>{decision.selected.payload.name}</h3><p>{decision.selected.payload.summary}</p>
       <p>Suitable for: {decision.selected.payload.intended_use.join(", ") || "No narrower context declared"}</p>

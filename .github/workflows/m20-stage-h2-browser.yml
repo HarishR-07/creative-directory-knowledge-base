@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - codex/m20-motion-3d-intelligence
+      - codex/m21-creative-intelligence-quality
   pull_request:
     branches:
       - master

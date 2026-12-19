@@ -128,6 +128,10 @@ def build_design_system(brand, strategy, direction, evidence, constraints=None, 
             evidence_by_category.setdefault(item.category.casefold(), []).append(item.evidence_id)
 
     def evidence_for(*categories: str) -> list[str]:
+        # These token and composition choices are contextual proposals. Category
+        # matches alone do not establish support for the specific choice.
+        if contextual:
+            return []
         return sorted({identifier for category in categories for identifier in evidence_by_category.get(category, [])})
 
     attrs = {}
