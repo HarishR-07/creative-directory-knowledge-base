@@ -121,7 +121,14 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Work-led portfolio",
       "display_family": "Source Serif 4",
+      "body_family": "Source Sans 3",
+      "accent": "#70513C",
+      "asset_guidance": "Sequence verified exterior, interior and material details; label drawings and renders.",
+      "context_feedback": [
+        "Offer explicit project-gallery controls and a static sequence; keep enquiry separate from image navigation."
+      ],
       "context_composition": "Pair a large project image with a labelled project index and a plan/detail sequence."
     },
     {
@@ -235,7 +242,14 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Product system",
       "display_family": "Source Sans 3",
+      "body_family": "Source Sans 3",
+      "accent": "#315B68",
+      "asset_guidance": "Use verified product screens with non-sensitive sample data and text describing the workflow.",
+      "context_feedback": [
+        "Use inline form errors, explicit demo-request confirmation and immediate static state feedback."
+      ],
       "context_composition": "Lead with the stated workflow, then labelled product views, capabilities and the demo action."
     },
     {
@@ -349,7 +363,14 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Place-led experience",
       "display_family": "Source Serif 4",
+      "body_family": "Source Sans 3",
+      "accent": "#28634B",
+      "asset_guidance": "Use authorized property-specific room and setting photography with accurate room labels.",
+      "context_feedback": [
+        "Keep date and guest selections visible, explain booking errors and confirm only successful reservations."
+      ],
       "context_composition": "Introduce the property, compare confirmed room types, then expose dates and booking entry."
     },
     {
@@ -450,7 +471,12 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Structured learning system",
       "display_family": "system-ui",
+      "body_family": "system-ui",
+      "accent": "#315B68",
+      "asset_guidance": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.",
+      "context_feedback": [],
       "context_composition": null
     },
     {
@@ -551,7 +577,12 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Calm care pathway",
       "display_family": "system-ui",
+      "body_family": "system-ui",
+      "accent": "#315B68",
+      "asset_guidance": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.",
+      "context_feedback": [],
       "context_composition": null
     },
     {
@@ -652,7 +683,12 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Method-led expertise",
       "display_family": "system-ui",
+      "body_family": "system-ui",
+      "accent": "#9A4D24",
+      "asset_guidance": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.",
+      "context_feedback": [],
       "context_composition": null
     },
     {
@@ -753,7 +789,12 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Comparison-led commerce",
       "display_family": "system-ui",
+      "body_family": "system-ui",
+      "accent": "#9A4D24",
+      "asset_guidance": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.",
+      "context_feedback": [],
       "context_composition": null
     },
     {
@@ -854,7 +895,12 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Work-led portfolio",
       "display_family": "system-ui",
+      "body_family": "system-ui",
+      "accent": "#60459A",
+      "asset_guidance": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.",
+      "context_feedback": [],
       "context_composition": null
     },
     {
@@ -955,7 +1001,12 @@
       },
       "spatial_status": "insufficient_approved_knowledge",
       "spatial_approach": "prefer_2d",
+      "direction": "Method-led expertise",
       "display_family": "system-ui",
+      "body_family": "system-ui",
+      "accent": "#315B68",
+      "asset_guidance": "Use actual, authorized product/service imagery where available; otherwise use labeled illustration or neutral placeholders.",
+      "context_feedback": [],
       "context_composition": null
     }
   ]

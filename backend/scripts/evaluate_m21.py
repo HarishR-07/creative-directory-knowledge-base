@@ -86,7 +86,12 @@ def run():
                                     ("motion", "interaction", "spatial_storytelling", "composition")},
                                 "spatial_status": integrated.spatial_storytelling.status,
                                 "spatial_approach": integrated.spatial_storytelling.approach,
+                                "direction": response.selected_direction.name,
                                 "display_family": system.typography_roles[0].family,
+                                "body_family": system.typography_roles[1].family,
+                                "accent": next(t.value for t in system.color_tokens if t.role == "accent"),
+                                "asset_guidance": system.visual_asset_guidance["recommendation"],
+                                "context_feedback": [p.behavior for p in system.interaction_patterns if p.pattern == "context_feedback"],
                                 "context_composition": system.layout_tokens.get("context_composition")})
             return {"method": "Starter catalogue in isolated SQLite, no synthetic approvals. Structural checks are diagnostics, not creative quality scores. See the separate provisional review.",
                     "inventory": inventory, "cases": results}
