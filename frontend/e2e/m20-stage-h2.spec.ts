@@ -78,7 +78,7 @@ test("authenticates, reviews disposable records, and renders integrated M18/M19/
   await expect(page.locator("small").filter({ hasText: "Fixture Interface" }).first()).toBeVisible();
 
   await page.goto("/creative-intelligence");
-  await expect(page.getByRole("heading", { name: "Motion, interaction & storytelling" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design brief to blueprint" })).toBeVisible();
   await page.getByLabel("Business description").fill("Analytics data visualization for distributed product teams");
   await page.getByLabel("Performance budget").selectOption("generous");
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -132,7 +132,7 @@ for (const viewport of [
     expect(dashboardSize.document, `dashboard overflow at ${viewport.width}px`).toBeLessThanOrEqual(dashboardSize.viewport + 1);
     await page.screenshot({ path: join(screenshots, `${viewport.width}x${viewport.height}-dashboard.png`), fullPage: true });
     await page.goto("/creative-intelligence");
-    await expect(page.getByRole("heading", { name: "Motion, interaction & storytelling" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Design brief to blueprint" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Dashboard/ })).toBeVisible();
     await page.getByLabel("Business description").fill("Analytics data visualization for distributed product teams");
     await page.getByLabel("Target device").selectOption(viewport.width <= 390 ? "mobile" : viewport.width <= 768 ? "tablet" : "desktop");

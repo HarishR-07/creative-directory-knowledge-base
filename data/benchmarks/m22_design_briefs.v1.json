@@ -1,0 +1,531 @@
+{
+  "schema_version": "m22_design_briefs.v1",
+  "note": "Fictional internal scenarios. Names and business descriptions are not claims about real organizations.",
+  "cases": [
+    {
+      "id": "m22-01-saas",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Orbit Desk",
+        "industry": "saas",
+        "business_model": "Information and service website",
+        "business_description": "A workflow platform for small operations teams.",
+        "products_services": [
+          "Explain workflows and earn product demos."
+        ],
+        "target_audience": [
+          "operations managers"
+        ],
+        "brand_personality": [
+          "confident",
+          "clear",
+          "modern"
+        ],
+        "objectives": [
+          "Explain workflows and earn product demos."
+        ],
+        "desired_action": "Explain workflows and earn product demos.",
+        "preferences": [
+          "confident, clear, modern"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Product overview, demo request, responsive navigation"
+    },
+    {
+      "id": "m22-02-education",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Harbor Learning",
+        "industry": "education",
+        "business_model": "Information and service website",
+        "business_description": "An online provider of professional courses and certificates.",
+        "products_services": [
+          "Help visitors find relevant courses."
+        ],
+        "target_audience": [
+          "adult learners and employers"
+        ],
+        "brand_personality": [
+          "optimistic",
+          "clear",
+          "encouraging"
+        ],
+        "objectives": [
+          "Help visitors find relevant courses."
+        ],
+        "desired_action": "Help visitors find relevant courses.",
+        "preferences": [
+          "optimistic, clear, encouraging"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Course search, outcomes, accessible enquiry"
+    },
+    {
+      "id": "m22-03-healthcare",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Cedar Family Clinic",
+        "industry": "healthcare",
+        "business_model": "Information and service website",
+        "business_description": "A community clinic providing primary care and appointment services.",
+        "products_services": [
+          "Explain services and support appointment requests."
+        ],
+        "target_audience": [
+          "patients and caregivers"
+        ],
+        "brand_personality": [
+          "calm",
+          "trustworthy",
+          "welcoming"
+        ],
+        "objectives": [
+          "Explain services and support appointment requests."
+        ],
+        "desired_action": "Explain services and support appointment requests.",
+        "preferences": [
+          "calm, trustworthy, welcoming"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Service details, appointment request, readable forms"
+    },
+    {
+      "id": "m22-04-e-commerce",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Field & Found",
+        "industry": "e-commerce",
+        "business_model": "Information and service website",
+        "business_description": "A small retailer selling durable outdoor equipment.",
+        "products_services": [
+          "Help people compare products and shop."
+        ],
+        "target_audience": [
+          "weekend hikers and families"
+        ],
+        "brand_personality": [
+          "practical",
+          "warm",
+          "adventurous"
+        ],
+        "objectives": [
+          "Help people compare products and shop."
+        ],
+        "desired_action": "Help people compare products and shop.",
+        "preferences": [
+          "practical, warm, adventurous"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Product categories, comparison, cart and checkout"
+    },
+    {
+      "id": "m22-05-portfolio",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Mira Sen Studio",
+        "industry": "portfolio",
+        "business_model": "Information and service website",
+        "business_description": "An independent illustrator and art director.",
+        "products_services": [
+          "Show selected work and invite commissions."
+        ],
+        "target_audience": [
+          "publishers and cultural organizations"
+        ],
+        "brand_personality": [
+          "expressive",
+          "thoughtful",
+          "editorial"
+        ],
+        "objectives": [
+          "Show selected work and invite commissions."
+        ],
+        "desired_action": "Show selected work and invite commissions.",
+        "preferences": [
+          "expressive, thoughtful, editorial"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Project gallery, case study pages, contact form"
+    },
+    {
+      "id": "m22-06-finance",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Northline Credit Union",
+        "industry": "finance",
+        "business_model": "Information and service website",
+        "business_description": "A member-owned local financial cooperative.",
+        "products_services": [
+          "Explain accounts and build confidence in membership."
+        ],
+        "target_audience": [
+          "residents and small businesses"
+        ],
+        "brand_personality": [
+          "reassuring",
+          "clear",
+          "community-minded"
+        ],
+        "objectives": [
+          "Explain accounts and build confidence in membership."
+        ],
+        "desired_action": "Explain accounts and build confidence in membership.",
+        "preferences": [
+          "reassuring, clear, community-minded"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Account comparison, eligibility, secure sign-in route"
+    },
+    {
+      "id": "m22-07-agency",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Common Practice",
+        "industry": "agency",
+        "business_model": "Information and service website",
+        "business_description": "A digital product and service design consultancy.",
+        "products_services": [
+          "Show expertise and start qualified conversations."
+        ],
+        "target_audience": [
+          "public-interest and growth-stage teams"
+        ],
+        "brand_personality": [
+          "direct",
+          "collaborative",
+          "precise"
+        ],
+        "objectives": [
+          "Show expertise and start qualified conversations."
+        ],
+        "desired_action": "Show expertise and start qualified conversations.",
+        "preferences": [
+          "direct, collaborative, precise"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Services, case studies, project enquiry"
+    },
+    {
+      "id": "m22-08-hospitality",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Stillwater House",
+        "industry": "hospitality",
+        "business_model": "Information and service website",
+        "business_description": "A small lakeside hotel with dining and guided activities.",
+        "products_services": [
+          "Present the stay and make booking information clear."
+        ],
+        "target_audience": [
+          "couples and families planning a visit"
+        ],
+        "brand_personality": [
+          "relaxed",
+          "considered",
+          "welcoming"
+        ],
+        "objectives": [
+          "Present the stay and make booking information clear."
+        ],
+        "desired_action": "Present the stay and make booking information clear.",
+        "preferences": [
+          "relaxed, considered, welcoming"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Rooms, amenities, availability enquiry, location"
+    },
+    {
+      "id": "m22-09-non-profit",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Open Shelf Network",
+        "industry": "non-profit",
+        "business_model": "Information and service website",
+        "business_description": "A nonprofit coordinating neighborhood libraries and reading programs.",
+        "products_services": [
+          "Explain programs and make participation easy."
+        ],
+        "target_audience": [
+          "volunteers, donors and local families"
+        ],
+        "brand_personality": [
+          "inclusive",
+          "hopeful",
+          "community-led"
+        ],
+        "objectives": [
+          "Explain programs and make participation easy."
+        ],
+        "desired_action": "Explain programs and make participation easy.",
+        "preferences": [
+          "inclusive, hopeful, community-led"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Program discovery, volunteer and donation routes"
+    },
+    {
+      "id": "m22-10-technology",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Relay Robotics",
+        "industry": "technology",
+        "business_model": "Information and service website",
+        "business_description": "A robotics company building warehouse automation tools.",
+        "products_services": [
+          "Explain capabilities and support evaluation."
+        ],
+        "target_audience": [
+          "logistics teams and technical buyers"
+        ],
+        "brand_personality": [
+          "technical",
+          "dependable",
+          "forward-looking"
+        ],
+        "objectives": [
+          "Explain capabilities and support evaluation."
+        ],
+        "desired_action": "Explain capabilities and support evaluation.",
+        "preferences": [
+          "technical, dependable, forward-looking"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Use cases, system details, contact sales"
+    },
+    {
+      "id": "m22-11-architecture",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Atelier Coast",
+        "industry": "architecture",
+        "business_model": "Information and service website",
+        "business_description": "An architecture studio focused on adaptive reuse.",
+        "products_services": [
+          "Show built work and explain the studio process."
+        ],
+        "target_audience": [
+          "property owners and civic organizations"
+        ],
+        "brand_personality": [
+          "material",
+          "measured",
+          "contemporary"
+        ],
+        "objectives": [
+          "Show built work and explain the studio process."
+        ],
+        "desired_action": "Show built work and explain the studio process.",
+        "preferences": [
+          "material, measured, contemporary"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Projects, process, team and enquiry"
+    },
+    {
+      "id": "m22-12-government",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Civic Access Office",
+        "industry": "government",
+        "business_model": "Information and service website",
+        "business_description": "A municipal service helping residents complete common applications.",
+        "products_services": [
+          "Help residents find and complete services."
+        ],
+        "target_audience": [
+          "residents using desktop and mobile devices"
+        ],
+        "brand_personality": [
+          "plain",
+          "dependable",
+          "accessible"
+        ],
+        "objectives": [
+          "Help residents find and complete services."
+        ],
+        "desired_action": "Help residents find and complete services.",
+        "preferences": [
+          "plain, dependable, accessible"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Service finder, eligibility guidance, application links"
+    },
+    {
+      "id": "m22-13-food",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Juniper Table",
+        "industry": "food",
+        "business_model": "Information and service website",
+        "business_description": "A neighborhood restaurant with seasonal menus and private dining.",
+        "products_services": [
+          "Present menus and support reservations."
+        ],
+        "target_audience": [
+          "local diners and event organizers"
+        ],
+        "brand_personality": [
+          "sensory",
+          "relaxed",
+          "personal"
+        ],
+        "objectives": [
+          "Present menus and support reservations."
+        ],
+        "desired_action": "Present menus and support reservations.",
+        "preferences": [
+          "sensory, relaxed, personal"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Menu, hours, location, reservation enquiry"
+    },
+    {
+      "id": "m22-14-arts",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "West Gate Theatre",
+        "industry": "arts",
+        "business_model": "Information and service website",
+        "business_description": "A regional performing arts venue with year-round productions.",
+        "products_services": [
+          "Help audiences discover performances and tickets."
+        ],
+        "target_audience": [
+          "audiences, members and visiting artists"
+        ],
+        "brand_personality": [
+          "dramatic",
+          "accessible",
+          "welcoming"
+        ],
+        "objectives": [
+          "Help audiences discover performances and tickets."
+        ],
+        "desired_action": "Help audiences discover performances and tickets.",
+        "preferences": [
+          "dramatic, accessible, welcoming"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Event listings, access information, ticket links"
+    },
+    {
+      "id": "m22-15-legal",
+      "scenario_type": "fictional_internal_test_brief",
+      "brand": {
+        "name": "Morrow Legal Aid",
+        "industry": "legal",
+        "business_model": "Information and service website",
+        "business_description": "A nonprofit legal clinic supporting tenants and workers.",
+        "products_services": [
+          "Make services and next steps easy to understand."
+        ],
+        "target_audience": [
+          "people seeking free or low-cost legal help"
+        ],
+        "brand_personality": [
+          "clear",
+          "respectful",
+          "steady"
+        ],
+        "objectives": [
+          "Make services and next steps easy to understand."
+        ],
+        "desired_action": "Make services and next steps easy to understand.",
+        "preferences": [
+          "clear, respectful, steady"
+        ],
+        "restrictions": [],
+        "existing_visual_identity": {
+          "colors": [],
+          "notes": null,
+          "logo_reference": null
+        }
+      },
+      "functional_requirements": "Eligibility, service areas, intake instructions"
+    }
+  ]
+}

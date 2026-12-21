@@ -12,7 +12,10 @@ from app.creative_engine.context_profiles import brief_profile
 
 
 _HUE_CUES = (
-    (("warm", "welcoming", "approachable"), "#9A4D24", "Warmth or approachability was explicitly supplied"),
+    (("sensory", "material", "crafted", "measured"), "#70513C", "Material or crafted visual character was explicitly supplied"),
+    (("community-minded", "inclusive", "hopeful", "encouraging"), "#28634B", "Inclusive or community-led character was explicitly supplied"),
+    (("calm", "reassuring", "trustworthy", "steady", "dependable"), "#496B72", "Calm or dependable character was explicitly supplied"),
+    (("warm", "welcoming", "approachable", "personal", "relaxed"), "#9A4D24", "Warmth or approachability was explicitly supplied"),
     (("natural", "sustainable", "care"), "#28634B", "A natural, sustainability or care trait was explicitly supplied"),
     (("playful", "creative", "imaginative", "expressive"), "#60459A", "A playful or expressive trait was explicitly supplied"),
     (("bold", "energetic"), "#A53D2F", "A bold or energetic trait was explicitly supplied"),
